@@ -242,3 +242,12 @@ main .s-block--fixed-banner:has(source[srcset*="17095491"]){display:none!importa
 .pb-dropbar .mobile-bottom-bar__item{position:relative;z-index:1;overflow:hidden;border-radius:999px;transition:color .35s cubic-bezier(.22,1,.36,1)!important}
 .pb-dropbar .mobile-bottom-bar__item.is-active{background:transparent!important}
 .pb-dropbar .pb-ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(2,116,124,.55),rgba(2,116,124,0) 70%);pointer-events:none;z-index:-1}
+
+/* أزرار المشاكل على الموبايل: عمودين مرتبين بدل عمود طويل */
+@media(max-width:600px){
+#pb-chips .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+#pb-chips .chip{width:100%;justify-content:flex-start;gap:8px;padding:5px 10px 5px 5px;font-size:13.5px;line-height:1.25;text-align:start;min-height:46px}
+#pb-chips .chip img{width:36px;height:36px;flex:none}
+#pb-chips .chip:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:auto;min-width:50%}
+#pb-chips .chip:hover{transform:none}
+}
