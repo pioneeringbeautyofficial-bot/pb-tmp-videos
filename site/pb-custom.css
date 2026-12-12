@@ -532,3 +532,6 @@ html.dark .s-search-idle-category-name,html.dark .s-search-modal [class*=title],
 html.dark .s-search-idle-category-count{color:var(--dk-mu)!important}
 html.dark .s-search-panel [class*=title],html.dark .s-search-panel h3,html.dark .s-search-panel h4,html.dark .s-search-panel p,html.dark .s-search-panel span{color:var(--dk-tx)!important}
 html.dark .s-search-panel .s-search-idle-category-count{color:var(--dk-mu)!important}
+html.dark .s-quantity-input-increase-button{background:#02747C!important;color:#fff!important}
+html.dark .s-quantity-input-increase-button *{color:#fff!important}
+html.dark .s-quantity-input-decrease-button{background:rgba(255,255,255,.08)!important;color:var(--dk-mu)!important}
