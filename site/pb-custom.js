@@ -101,60 +101,37 @@
       if (io) { var io4 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { f.classList.add('in-view'); io4.disconnect(); } }, { threshold: .15 }); io4.observe(f); } else f.classList.add('in-view');
     });
 
-  /* بقعة مية تركواز تتحرك بين أزرار الشريط السفلي (فيزياء زنبرك: الطرف اللي قدّام يسبق، والتاني يلحقه) */
+  /* بقعة مية تركواز بتتنقل بين أزرار الشريط السفلي: بتمد ناحية الزرار الجديد وبعدين تنكمش عليه بنعومة */
   wait(function () { return document.querySelector('.mobile-bottom-bar__inner'); }, function (inner) {
     if (inner.querySelector('.pb-drop')) return;
     inner.classList.add('pb-dropbar');
     var drop = document.createElement('span'); drop.className = 'pb-drop'; inner.insertBefore(drop, inner.firstChild);
-    var L = 0, R = 0, vL = 0, vR = 0, Y = 0, H = 0, ready = false, raf = 0, still = 0, peek = null, peekT = null;
+    var cur = null, t1 = null, t2 = null, busy = false;
+    var SPRING = 'left .5s cubic-bezier(.3,1.3,.5,1), width .5s cubic-bezier(.3,1.3,.5,1), top .3s, height .3s';
+    var STRETCH = 'left .2s cubic-bezier(.4,0,.2,1), width .2s cubic-bezier(.4,0,.2,1)';
     function active() { return inner.querySelector('.mobile-bottom-bar__item.is-active'); }
-    function rectOf(it) { var a = inner.getBoundingClientRect(), r = it.getBoundingClientRect(); return { l: r.left - a.left, r: r.right - a.left, y: r.top - a.top, h: r.height }; }
-    function target() {
-      var a = active(); if (!a) return null; var t = rectOf(a);
-      if (peek && peek !== a) { var p = rectOf(peek), f = .55; t = { l: t.l + (Math.min(t.l, p.l) - t.l) * f, r: t.r + (Math.max(t.r, p.r) - t.r) * f, y: t.y, h: t.h }; }
-      return t;
-    }
-    function draw() {
-      var w = Math.max(0, R - L), speed = Math.abs(vL) + Math.abs(vR);
-      var sq = Math.min(.2, speed * .006);
-      drop.style.width = w + 'px'; drop.style.height = H + 'px';
-      drop.style.transform = 'translate3d(' + L + 'px,' + (Y + H * sq / 2) + 'px,0) scaleY(' + (1 - sq) + ')';
-    }
-    function step() {
-      raf = 0;
-      var t = target();
-      if (!t) { drop.style.opacity = '0'; return; }
-      drop.style.opacity = '1';
-      if (!ready) { L = t.l; R = t.r; Y = t.y; H = t.h; ready = true; draw(); return; }
-      var goingLeft = t.l < L - .5, goingRight = t.r > R + .5;
-      var kL = goingLeft ? .16 : .075, kR = goingRight ? .16 : .075, damp = .7;
-      vL = (vL + (t.l - L) * kL) * damp; vR = (vR + (t.r - R) * kR) * damp;
-      L += vL; R += vR; Y += (t.y - Y) * .3; H += (t.h - H) * .3;
-      draw();
-      var moving = Math.abs(vL) + Math.abs(vR) > .05 || Math.abs(t.l - L) > .3 || Math.abs(t.r - R) > .3;
-      still = moving ? 0 : still + 1;
-      if (still < 20) raf = requestAnimationFrame(step); else { L = t.l; R = t.r; vL = vR = 0; draw(); }
-    }
-    function kick() { still = 0; if (!raf) raf = requestAnimationFrame(step); }
-    function ripple(it, e) {
-      var r = it.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height) * 2.2;
-      s.className = 'pb-ripple'; s.style.width = s.style.height = d + 'px';
-      s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
-      it.appendChild(s);
-      s.animate([{ transform: 'scale(0)', opacity: .45 }, { transform: 'scale(1)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = function () { s.remove(); };
+    function rect(it) { return { l: it.offsetLeft, t: it.offsetTop, w: it.offsetWidth, h: it.offsetHeight }; }
+    function put(r, tr) { drop.style.transition = tr || 'none'; drop.style.left = r.l + 'px'; drop.style.top = r.t + 'px'; drop.style.width = r.w + 'px'; drop.style.height = r.h + 'px'; }
+    function settle(tr) { var a = active(); if (!a) { drop.style.opacity = '0'; cur = null; return; } drop.style.opacity = '1'; put(rect(a), tr); cur = a; }
+    function moveTo(a) {
+      if (!cur || !a || a === cur) { settle(cur ? SPRING : 'none'); return; }
+      var f = rect(cur), t = rect(a), l = Math.min(f.l, t.l), r = Math.max(f.l + f.w, t.l + t.w);
+      busy = true; clearTimeout(t1); clearTimeout(t2);
+      put({ l: l, t: t.t + 2, w: r - l, h: t.h - 4 }, STRETCH);   /* تتمد زي المية */
+      t1 = setTimeout(function () { settle(SPRING); }, 200);        /* وتنكمش على الزرار الجديد */
+      t2 = setTimeout(function () { busy = false; settle(SPRING); }, 760); /* تصحيح بعد ما اسم الزرار يكمل ظهوره */
     }
     inner.addEventListener('pointerdown', function (e) {
       var it = e.target.closest('.mobile-bottom-bar__item'); if (!it) return;
-      ripple(it, e);
-      if (it === active()) return;
-      /* البقعة تمد ناحية الزرار؛ لو ما بقاش هو النشط (بحث/حساب/قائمة) ترجع مكانها بنعومة */
-      peek = it; kick(); clearTimeout(peekT);
-      peekT = setTimeout(function () { peek = null; kick(); }, 260);
+      var r = it.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height) * 1.8;
+      s.className = 'pb-ripple'; s.style.width = s.style.height = d + 'px';
+      s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+      it.appendChild(s); setTimeout(function () { s.remove(); }, 650);
     }, { passive: true });
-    new MutationObserver(function () { peek = null; kick(); }).observe(inner, { subtree: true, attributes: true, attributeFilter: ['class'] });
-    if ('ResizeObserver' in window) { var ro = new ResizeObserver(kick); ro.observe(inner); [].forEach.call(inner.querySelectorAll('.mobile-bottom-bar__item'), function (i) { ro.observe(i); }); }
-    addEventListener('resize', kick);
-    kick(); setTimeout(kick, 600);
+    new MutationObserver(function () { var a = active(); if (a !== cur) moveTo(a); }).observe(inner, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    inner.addEventListener('transitionend', function (e) { if (!busy && e.target !== drop) settle(SPRING); });
+    addEventListener('resize', function () { settle('none'); });
+    settle('none'); setTimeout(function () { settle('none'); }, 700);
   });
 
   /* سكرول ناعم جدًا على الكمبيوتر (الموبايل سكروله ناعم أصلًا من النظام) */
