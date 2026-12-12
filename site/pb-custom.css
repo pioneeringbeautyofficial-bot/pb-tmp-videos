@@ -378,16 +378,17 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 /* العناصر جوه الكارت: من غير خلفية ولا إطار، بفاصل أبيض شفاف */
 .bottom-sheet .account-sheet__list-item,.bottom-sheet .account-sheet__contact-item{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .bottom-sheet .account-sheet__list>*+*{border-top:1px solid rgba(255,255,255,.5)!important}
-.bottom-sheet .account-sheet__user-menu,.bottom-sheet .account-sheet__user-menu>*,.bottom-sheet .account-sheet__user-menu ul,.bottom-sheet .account-sheet__user-menu li,.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown,.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item a{background:transparent!important;box-shadow:none!important;border-radius:0!important}
-.bottom-sheet .account-sheet__user-menu,.bottom-sheet .account-sheet__user-menu>*,.bottom-sheet .account-sheet__user-menu ul{border:0!important;margin:0!important}
-.bottom-sheet .account-sheet__user-menu li,.bottom-sheet .account-sheet__user-menu a{border-color:rgba(255,255,255,.5)!important}
-.bottom-sheet .account-sheet__user-menu-card:has(.s-user-menu-dropdown-item) .account-sheet__user-menu-placeholder{display:none!important}
-.bottom-sheet .account-sheet__user-menu-card a:active,.bottom-sheet .account-sheet__list-item:active,.bottom-sheet .account-sheet__contact-item:active{background:rgba(255,255,255,.25)!important}
+.bottom-sheet .account-sheet__user-menu .s-user-menu-inline{border:0!important;border-radius:0!important;margin:0!important;background:transparent!important;box-shadow:none!important}
+.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item{background:transparent!important;border-color:rgba(255,255,255,.5)!important}
+.bottom-sheet .account-sheet__user-menu-placeholder{background:transparent!important;border:0!important;margin:0!important}
+.bottom-sheet .account-sheet__user-menu-placeholder-row{border-color:rgba(255,255,255,.5)!important}
+.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-link:hover{background:transparent!important}
+.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-link:active,.bottom-sheet .account-sheet__list-item:active,.bottom-sheet .account-sheet__contact-item:active{background:rgba(255,255,255,.25)!important}
 /* ألوان الكلام والأيقونات */
-.bottom-sheet .account-sheet__user-menu a,.bottom-sheet .account-sheet__list-label,.bottom-sheet .account-sheet__contact-label,.bottom-sheet .account-sheet__login-title{color:#05363A!important}
+.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-link,.bottom-sheet .account-sheet__list-label,.bottom-sheet .account-sheet__contact-label,.bottom-sheet .account-sheet__login-title{color:#05363A!important}
 .bottom-sheet .account-sheet__list-value,.bottom-sheet .account-sheet__contact-value{color:#3E6E72!important}
-.bottom-sheet .account-sheet__list-icon,.bottom-sheet .account-sheet__list-chevron,.bottom-sheet .account-sheet__contact-item>i,.bottom-sheet .account-sheet__user-menu a i,.bottom-sheet .account-sheet__user-menu a svg{color:#02747C!important}
-.bottom-sheet .account-sheet__user-menu [class*=logout],.bottom-sheet .account-sheet__user-menu [class*=logout] *{color:#D2392B!important}
+.bottom-sheet .account-sheet__list-icon,.bottom-sheet .account-sheet__list-chevron,.bottom-sheet .account-sheet__contact-item>i,.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-prefix,.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-link:after{color:#02747C!important}
+.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-logout .s-user-menu-dropdown-item-link,.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-logout .s-user-menu-dropdown-item-prefix{color:#D2392B!important}
 /* الفوتر جوه القايمة: نفس عرض باقي الكروت ومحاذاتها */
 .bottom-sheet .store-footer--sheet{margin:0!important;width:auto!important;left:auto!important;right:auto!important}
 .bottom-sheet .store-footer--sheet .store-footer__inner{padding:0!important;border:0!important}
