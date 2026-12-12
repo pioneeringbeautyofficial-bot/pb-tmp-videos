@@ -240,7 +240,8 @@ main .s-block--fixed-banner:has(source[srcset*="17095491"]){display:none!importa
 .pb-dropbar{position:relative!important}
 .pb-dropbar .mobile-bottom-bar__item{position:relative;z-index:1;overflow:hidden;border-radius:999px;-webkit-tap-highlight-color:transparent}
 .pb-dropbar .mobile-bottom-bar__item.is-active{transition:color .3s cubic-bezier(.22,1,.36,1),background-color .28s ease,padding .32s cubic-bezier(.22,1,.36,1)!important}
-.pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active{background-color:rgba(2,116,124,.18)!important}
+.pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active{background-color:transparent!important;color:#02747C!important}
+.pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active *{color:#02747C!important}
 .pb-lens{position:absolute;left:0;top:0;z-index:3;pointer-events:none;border-radius:999px;opacity:0;will-change:transform,opacity;
  background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,rgba(2,116,124,.14));
  backdrop-filter:blur(1.5px) saturate(190%) brightness(1.06);-webkit-backdrop-filter:blur(1.5px) saturate(190%) brightness(1.06);

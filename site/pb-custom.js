@@ -113,13 +113,13 @@
     function items() { return [].slice.call(inner.querySelectorAll('.mobile-bottom-bar__item')); }
     function active() { return inner.querySelector('.mobile-bottom-bar__item.is-active'); }
     function itemAt(x) { var best = null, bd = 1e9; items().forEach(function (it) { var r = it.getBoundingClientRect(), c = r.left + r.width / 2, d = Math.abs(c - x); if (d < bd) { bd = d; best = it; } }); return best; }
-    var X = 0, V = 0, TX = 0, W = 56, H = 44, Y = 0, raf = 0, down = false, pressed = null, pid = null, startX = 0, moved = false, settleT = null;
-    function geom(it) { var ir = inner.getBoundingClientRect(), r = it.getBoundingClientRect(); return { cx: r.left + r.width / 2 - ir.left, cy: r.top + r.height / 2 - ir.top, w: Math.max(r.width, r.height) + 14, h: r.height + 10 }; }
+    var X = 0, V = 0, TX = 0, W = 64, H = 44, Y = 0, raf = 0, down = false, pressed = null, pid = null, startX = 0, moved = false, settleT = null, holdT = null, lifted = false;
+    function geom(it) { var ir = inner.getBoundingClientRect(), ic = it.querySelector('.mobile-bottom-bar__icon') || it, r = ic.getBoundingClientRect(), b = it.getBoundingClientRect(); return { cx: r.left + r.width / 2 - ir.left, cy: b.top + b.height / 2 - ir.top, w: 64, h: b.height + 12 }; }
     function draw() { var st = Math.min(.28, Math.abs(V) * .012); lens.style.transform = 'translate3d(' + (X - W / 2) + 'px,' + (Y - H / 2) + 'px,0) scale(' + (1 + st) + ',' + (1 - st * .55) + ')'; }
     function loop() {
       raf = 0; var k = down ? .32 : .2, d = down ? .62 : .72;
       V = (V + (TX - X) * k) * d; X += V; draw();
-      if (Math.abs(V) > .05 || Math.abs(TX - X) > .3) raf = requestAnimationFrame(loop); else { X = TX; V = 0; draw(); if (!down) land(); }
+      if (Math.abs(V) > .05 || Math.abs(TX - X) > .3) raf = requestAnimationFrame(loop); else { X = TX; V = 0; draw(); if (!down && lifted) land(); }
     }
     function kick() { if (!raf) raf = requestAnimationFrame(loop); }
     function lift(it, cx) {
@@ -127,16 +127,17 @@
       var g = geom(it); W = g.w; H = g.h; Y = g.cy;
       lens.style.width = W + 'px'; lens.style.height = H + 'px';
       if (!inner.classList.contains('pb-lifted')) { var a = active(), ga = a ? geom(a) : g; X = ga.cx; V = 0; }
-      TX = cx; inner.classList.add('pb-lifted'); lens.classList.remove('out'); lens.classList.add('on'); kick();
+      TX = cx; lifted = true; inner.classList.add('pb-lifted'); lens.classList.remove('out'); lens.classList.add('on'); kick();
     }
     function land() {
-      settleT = setTimeout(function () { lens.classList.add('out'); lens.classList.remove('on'); inner.classList.remove('pb-lifted'); }, 60);
+      settleT = setTimeout(function () { lifted = false; lens.classList.add('out'); lens.classList.remove('on'); inner.classList.remove('pb-lifted'); }, 60);
     }
     inner.style.touchAction = 'pan-y';
     inner.addEventListener('pointerdown', function (e) {
       var it = e.target.closest('.mobile-bottom-bar__item'); if (!it) return;
       down = true; pressed = it; pid = e.pointerId; startX = e.clientX; moved = false;
-      var ir = inner.getBoundingClientRect(); lift(it, geom(it).cx);
+      /* زي Apple: الضغطة العادية بتنقل الاختيار بس؛ الفقاعة بتطلع لو ضغطتي مطوّل أو زحلقتي صباعك */
+      clearTimeout(holdT); holdT = setTimeout(function () { if (down && !lifted) lift(pressed, geom(pressed).cx); }, 220);
       /* نور بيطلع من تحت الصباع */
       var r = it.getBoundingClientRect(), s = document.createElement('span'), dd = Math.max(r.width, r.height) * 1.8;
       s.className = 'pb-ripple'; s.style.width = s.style.height = dd + 'px';
@@ -147,11 +148,13 @@
       if (!down || e.pointerId !== pid) return;
       if (Math.abs(e.clientX - startX) > 8) moved = true;
       if (!moved) return;
+      if (!lifted) { clearTimeout(holdT); lift(pressed, geom(pressed).cx); }
       var ir = inner.getBoundingClientRect(), x = Math.max(ir.left + W / 2 - 6, Math.min(ir.right - W / 2 + 6, e.clientX));
       TX = x - ir.left; kick();
     }, { passive: true });
     function release(e, cancel) {
-      if (!down || (e && e.pointerId !== pid)) return; down = false;
+      if (!down || (e && e.pointerId !== pid)) return; down = false; clearTimeout(holdT);
+      if (!lifted) return;
       var target = moved && e && !cancel ? itemAt(e.clientX) : pressed;
       if (target) { var g = geom(target); TX = g.cx; Y = g.cy; kick(); }
       if (moved && target && target !== pressed && !cancel) { setTimeout(function () { target.click(); }, 0); }
