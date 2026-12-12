@@ -366,3 +366,6 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 
 /* البانرات المقفولة: بتبين الجزء الشمال من الصورة (المنتج/الكرسي) من غير كلام مقصوص، والصورة المفتوحة كاملة زي ما هي */
 #pb-acc .sl img{left:0!important;right:auto!important;transform:translateZ(0)!important}
+/* شريط الشراء الثابت في صفحة المنتج فوق محتوى الفوتر */
+.sticky-product-bar{z-index:60!important}
+.sticky-product-bar salla-add-product-button .s-button-primary{background:linear-gradient(180deg,#02747C,#02646B)!important}
