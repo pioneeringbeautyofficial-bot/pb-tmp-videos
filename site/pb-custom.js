@@ -6,7 +6,7 @@
 
   function wait(test, cb, ms) {
     var t0 = Date.now();
-    (function loop() { var r = test(); if (r) return cb(r); if (Date.now() - t0 < (ms || 15000)) setTimeout(loop, 250); })();
+    (function loop() { var r = test(); if (r) return cb(r); if (Date.now() - t0 < (ms || 90000)) setTimeout(loop, 250); })();
   }
   function big(src, w) { return (src || '').replace(/width=\d+/, 'width=' + (w || 1600)); }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
@@ -120,6 +120,9 @@
   var BA_BEFORE = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@ac466bc/ba/before.mp4';
   var BA_AFTER = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@ac466bc/ba/after.mp4';
 
+  var building = false;
+  function buildHome() {
+  building = true;
   wait(function () {
     var main = document.querySelector('main');
     var heroImg = main && [].slice.call(main.querySelectorAll('img')).find(function (i) { return /photos-slider-0/.test(i.alt); });
@@ -282,5 +285,16 @@
       if (c.id === 'pb-acc' ||  c.style.display === 'none') return;
       if (c.getBoundingClientRect().top > innerHeight * .6) reveal(c);
     });
+    building = false;
   });
+  }
+  buildHome();
+  /* لو الثيم أعاد رسم الصفحة ومسح الأقسام، نبنيها تاني */
+  var t0 = Date.now();
+  var dog = setInterval(function () {
+    if (Date.now() - t0 > 60000) return clearInterval(dog);
+    if (building || document.getElementById('pb-acc')) return;
+    ['pb-chips', 'pb-ba', 'pb-rail'].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
+    buildHome();
+  }, 1000);
 })();
