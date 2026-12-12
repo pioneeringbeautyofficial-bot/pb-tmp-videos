@@ -116,12 +116,13 @@
       var w = f.width, h = f.height, x0 = f.left - ir.left, y0 = f.top - ir.top;
       g.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + w + 'px;height:' + h + 'px';
       inner.insertBefore(g, inner.firstChild);
-      var dx = (t.left + t.width / 2) - (f.left + f.width / 2), sx = Math.max(.45, t.height / w);
+      var dx = (t.left + t.width / 2) - (f.left + f.width / 2), st = Math.min(1.45, (Math.abs(dx) * .55 + w) / w);
       var an = g.animate([
         { transform: 'translate3d(0,0,0) scale(1,1)', opacity: 1 },
-        { transform: 'translate3d(' + dx * .5 + 'px,0,0) scale(' + Math.min(1.35, (Math.abs(dx) * .5 + w) / w) + ',.8)', opacity: .95, offset: .45 },
-        { transform: 'translate3d(' + dx + 'px,0,0) scale(' + (t.width / w) + ',1)', opacity: 0 }
-      ], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+        { transform: 'translate3d(' + dx * .5 + 'px,0,0) scale(' + st + ',.8)', opacity: 1, offset: .45 },
+        { transform: 'translate3d(' + dx * 1.04 + 'px,0,0) scale(.96,1.04)', opacity: 1, offset: .78 },
+        { transform: 'translate3d(' + dx + 'px,0,0) scale(1,1)', opacity: 0 }
+      ], { duration: 620, easing: 'cubic-bezier(.45,0,.2,1)' });
       an.onfinish = an.oncancel = function () { g.remove(); };
     }
     /* لو فيه قايمة أو بحث أو حسابي مفتوح، والضغط على زرار تاني، نقفله الأول */
