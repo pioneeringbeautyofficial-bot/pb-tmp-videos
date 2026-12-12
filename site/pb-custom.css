@@ -397,3 +397,13 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 .bottom-sheet .store-footer--sheet .store-footer__bottom{margin:14px 0 8px!important;padding:16px!important}
 .bottom-sheet .store-footer--sheet .store-footer__bottom,.bottom-sheet .store-footer--sheet .store-footer__bottom *{color:#05363A}
 .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown,.bottom-sheet .account-sheet__user-menu [class*="dropdown-menu"]{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+/* صفحة السلة: كروت ليكويد جلاس مدوّرة */
+.mobile-page-title{background:rgba(252,248,244,.55)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.7)!important}
+body.cart main .cart-item,body.cart main .shadow-default{position:relative;border-radius:24px!important;background:radial-gradient(120% 70% at 90% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),linear-gradient(160deg,rgba(2,116,124,.16),rgba(2,116,124,.06) 55%,rgba(159,211,214,.16))!important;-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 10px 30px rgba(2,116,124,.12),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(2,116,124,.12)!important}
+body.cart main .cart-item{padding:14px!important;margin-bottom:16px!important}
+body.cart main .cart-item img{border-radius:16px!important}
+body.cart main .shadow-default form,body.cart main .shadow-default .border-t,body.cart main .shadow-default .border-b{border-color:rgba(255,255,255,.6)!important}
+body.cart main .form-input{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:999px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.cart main .s-quantity-input-container{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.cart main .s-button-primary{border-radius:999px!important;background:linear-gradient(180deg,rgba(18,140,148,.92),rgba(2,100,108,.92))!important;border:0!important;box-shadow:0 6px 16px rgba(2,116,124,.25),inset 0 1.5px 0 rgba(255,255,255,.45)!important}
+body.cart main form .s-button-primary,body.cart main form button[type=submit]{border-radius:999px!important}
