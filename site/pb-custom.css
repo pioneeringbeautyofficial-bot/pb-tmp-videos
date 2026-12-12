@@ -276,8 +276,8 @@ html.lenis{scroll-behavior:auto!important}
 }
 
 /* ---------- ليكويد جلاس لكل النوافذ والقوائم (بحث، دخول، القائمة، حسابي) ---------- */
-.s-modal-overlay{background:rgba(30,58,60,.16)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.s-modal-body{background:rgba(255,255,255,.58)!important;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 24px 60px rgba(30,58,60,.18),inset 0 1.5px 0 rgba(255,255,255,.95)!important;border-radius:28px!important}
+.s-modal-overlay{background:rgba(30,58,60,.14)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.s-modal-body{background:rgba(252,248,244,.74)!important;color:#1E3A3C;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 24px 60px rgba(30,58,60,.18),inset 0 1.5px 0 rgba(255,255,255,.95)!important;border-radius:28px!important}
 .s-modal-body .s-modal-header,.s-modal-body .s-modal-footer,.s-search-panel,.s-search-results,.s-search-container{background:transparent!important}
 .s-search-input{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:999px!important;box-shadow:inset 0 1px 3px rgba(30,58,60,.06)}
 .s-search-input:focus{background:rgba(255,255,255,.8)!important;box-shadow:0 0 0 3px rgba(2,116,124,.15)!important}
@@ -285,10 +285,12 @@ html.lenis{scroll-behavior:auto!important}
 .s-search-product,.s-search-result-item{border-radius:16px!important}
 
 /* القائمة الجانبية وورقة حسابي على الموبايل */
-.site-nav-drawer,.bottom-sheet{background:rgba(252,248,244,.62)!important;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 -10px 40px rgba(30,58,60,.12),inset 0 1.5px 0 rgba(255,255,255,.9)}
+.site-nav-drawer,.bottom-sheet{background:rgba(252,248,244,.74)!important;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 -10px 40px rgba(30,58,60,.12),inset 0 1.5px 0 rgba(255,255,255,.9)}
 .bottom-sheet .account-sheet__login-card,.bottom-sheet .account-sheet__list-item,.bottom-sheet .account-sheet__contact-item,.bottom-sheet .store-footer__brand,.bottom-sheet .store-footer__bottom{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 .site-nav-drawer-root,.bottom-sheet-root{background:rgba(30,58,60,.12)}
 
 /* أي قائمة منسدلة على الكمبيوتر */
 .s-user-menu-dropdown,.s-dropdown,.s-dropdown-menu,[class*="dropdown-menu"],[class*="submenu"],[class*="sub-menu"]{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.85)!important;border-radius:20px!important;box-shadow:0 18px 44px rgba(30,58,60,.16)!important}
 html.dark .s-modal-body,html.dark .site-nav-drawer,html.dark .bottom-sheet{background:rgba(20,32,34,.6)!important;border-color:rgba(255,255,255,.12)!important}
+
+.s-search-panel [class*=title],.s-search-panel h3,.s-search-panel h4,.s-search-panel p,.s-search-panel span{color:#1E3A3C}
