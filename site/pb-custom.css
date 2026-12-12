@@ -320,3 +320,10 @@ html.dark .s-modal-body,html.dark .site-nav-drawer,html.dark .bottom-sheet{backg
 .s-product-card-vertical .s-product-card-content-title a{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .s-product-card-vertical .s-product-card-content-footer{margin-top:auto!important}
 .s-product-card-vertical{background:#fff!important}
+
+/* البحث على الموبايل: نافذة على قد المحتوى بدل ما تملى الشاشة، والشريط اللي تحت يفضل ظاهر */
+@media(max-width:768px){
+salla-modal.s-search-modal .s-modal-wrapper{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 0!important}
+salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!important;max-height:calc(100dvh - 150px)!important;width:100%!important;margin:0!important;overflow:auto!important;border-radius:26px!important}
+.mobile-bottom-bar{z-index:1001!important}
+}

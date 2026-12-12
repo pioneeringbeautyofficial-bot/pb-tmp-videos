@@ -106,21 +106,39 @@
     if (inner.querySelector('.pb-drop')) return;
     inner.classList.add('pb-dropbar');
     var drop = document.createElement('span'); drop.className = 'pb-drop'; inner.insertBefore(drop, inner.firstChild);
-    var cur = null, t1 = null, t2 = null, busy = false;
-    var SPRING = 'left .5s cubic-bezier(.3,1.3,.5,1), width .5s cubic-bezier(.3,1.3,.5,1), top .3s, height .3s';
-    var STRETCH = 'left .2s cubic-bezier(.4,0,.2,1), width .2s cubic-bezier(.4,0,.2,1)';
+    var cur = null, busy = false;
     function active() { return inner.querySelector('.mobile-bottom-bar__item.is-active'); }
     function rect(it) { return { l: it.offsetLeft, t: it.offsetTop, w: it.offsetWidth, h: it.offsetHeight }; }
     function put(r, tr) { drop.style.transition = tr || 'none'; drop.style.left = r.l + 'px'; drop.style.top = r.t + 'px'; drop.style.width = r.w + 'px'; drop.style.height = r.h + 'px'; }
     function settle(tr) { var a = active(); if (!a) { drop.style.opacity = '0'; cur = null; return; } drop.style.opacity = '1'; put(rect(a), tr); cur = a; }
+    var raf = 0;
     function moveTo(a) {
-      if (!cur || !a || a === cur) { settle(cur ? SPRING : 'none'); return; }
-      var f = rect(cur), t = rect(a), l = Math.min(f.l, t.l), r = Math.max(f.l + f.w, t.l + t.w);
-      busy = true; clearTimeout(t1); clearTimeout(t2);
-      put({ l: l, t: t.t + 2, w: r - l, h: t.h - 4 }, STRETCH);   /* تتمد زي المية */
-      t1 = setTimeout(function () { settle(SPRING); }, 200);        /* وتنكمش على الزرار الجديد */
-      t2 = setTimeout(function () { busy = false; settle(SPRING); }, 760); /* تصحيح بعد ما اسم الزرار يكمل ظهوره */
+      /* انتقال واحد ناعم: البقعة بتتحرك من مكانها لمكان الزرار الجديد وهي بتتابعه وهو بيكبر، وبتترقق شوية في النص زي نقطة المية */
+      cancelAnimationFrame(raf); busy = true;
+      var from = { l: drop.offsetLeft, w: drop.offsetWidth }, t0 = performance.now(), D = 560;
+      drop.style.transition = 'none'; drop.style.opacity = '1';
+      (function step(now) {
+        var a2 = active(); if (!a2) { busy = false; return; }
+        var t = rect(a2), p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+        drop.style.left = (from.l + (t.l - from.l) * e) + 'px';
+        drop.style.width = (from.w + (t.w - from.w) * e) + 'px';
+        drop.style.top = t.t + 'px'; drop.style.height = t.h + 'px';
+        drop.style.transform = 'scaleY(' + (1 - .12 * Math.sin(Math.PI * p)) + ')';
+        if (now - t0 < D + 320) raf = requestAnimationFrame(step); else { busy = false; cur = a2; drop.style.transform = ''; settle('none'); }
+      })(t0);
+      cur = a;
     }
+    /* لو فيه قايمة أو بحث أو حسابي مفتوح، والضغط على زرار تاني، نقفله الأول */
+    inner.addEventListener('click', function (e) {
+      var it = e.target.closest('.mobile-bottom-bar__item'); if (!it) return;
+      var id = it.getAttribute('data-testid') || '';
+      var nav = document.querySelector('.site-nav-drawer-root.is-open'), sheet = document.querySelector('.bottom-sheet-root.is-open');
+      var srch = document.querySelector('salla-modal.s-search-modal:not(.s-hidden) .s-modal-body');
+      if (nav && !/categories/.test(id)) { var c = inner.querySelector('[data-testid$="categories"]'); if (c) c.click(); }
+      if (sheet && !/account/.test(id)) { var ac = inner.querySelector('[data-testid$="account"]'); if (ac) ac.click(); }
+      if (srch && !/search/.test(id)) { var ov = document.querySelector('salla-modal.s-search-modal .s-modal-overlay'); if (ov) ov.click(); }
+      if (/home/.test(id) && /^\/(ar|en)?\/?$/.test(location.pathname)) { if (window.__pbLenis) window.__pbLenis.scrollTo(0, { duration: 1.1 }); else scrollTo({ top: 0, behavior: 'smooth' }); }
+    }, true);
     inner.addEventListener('pointerdown', function (e) {
       var it = e.target.closest('.mobile-bottom-bar__item'); if (!it) return;
       var r = it.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height) * 1.8;
@@ -129,7 +147,7 @@
       it.appendChild(s); setTimeout(function () { s.remove(); }, 650);
     }, { passive: true });
     new MutationObserver(function () { var a = active(); if (a !== cur) moveTo(a); }).observe(inner, { subtree: true, attributes: true, attributeFilter: ['class'] });
-    inner.addEventListener('transitionend', function (e) { if (!busy && e.target !== drop) settle(SPRING); });
+    inner.addEventListener('transitionend', function (e) { if (!busy && e.target !== drop) settle('none'); });
     addEventListener('resize', function () { settle('none'); });
     settle('none'); setTimeout(function () { settle('none'); }, 700);
   });
