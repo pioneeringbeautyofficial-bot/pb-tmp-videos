@@ -10,6 +10,7 @@
   }
   function big(src, w) { return (src || '').replace(/width=\d+/, 'width=' + (w || 1600)); }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function vis(n) { if (document.hidden || !n) return false; var r = n.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
   function topBlock(node, root) { while (node && node.parentElement && node.parentElement !== root) node = node.parentElement; return node; }
 
   /* زجاج سائل للشريط السفلي والهيدر */
@@ -95,6 +96,7 @@
         '<div class="mark" aria-hidden="true">PRO<span>OJON</span></div>' +
         '<div class="copy">جميع الحقوق محفوظة · الجمال الرائد PIONEERING BEAUTY © ' + new Date().getFullYear() + '</div></section>');
       footer.parentElement.insertBefore(f, footer);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { f.classList.toggle('pb-vis', es[0].isIntersecting); }).observe(f); else f.classList.add('pb-vis');
       footer.style.display = 'none';
       if (io) { var io4 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { f.classList.add('in-view'); io4.disconnect(); } }, { threshold: .15 }); io4.observe(f); } else f.classList.add('in-view');
     });
@@ -144,7 +146,7 @@
       function size() { var w = hero.clientWidth - 24 - 20; hero.style.setProperty('--ow', (w * 6 / 8) + 'px'); }
       size(); window.addEventListener('resize', size);
       function go(n) { if (n === cur) return; sl[cur].classList.remove('on'); sl[n].classList.add('on'); cur = n; }
-      function start() { clearInterval(timer); timer = setInterval(function () { go((cur + 1) % sl.length); }, 4000); }
+      function start() { clearInterval(timer); timer = setInterval(function () { if (!vis(hero)) return; go((cur + 1) % sl.length); }, 4000); }
       sl.forEach(function (s, i) {
         s.addEventListener('mouseenter', function () { clearInterval(timer); go(i); });
         s.addEventListener('click', function (e) {
@@ -201,6 +203,7 @@
     function lightStep() {
       var li = ul.querySelectorAll('li'); if (!li.length) return;
       var r = ul.getBoundingClientRect(), a = innerHeight * .85, b = innerHeight * .3;
+      if (r.bottom < 0 || r.top > innerHeight) return;
       var p = Math.max(0, Math.min(.999, (a - (r.top + r.height / 2)) / (a - b)));
       var n = Math.floor(p * li.length);
       li.forEach(function (x, i) { x.classList.toggle('on', i === n); });
@@ -232,7 +235,7 @@
       '<div class="dots">' + R.map(function (_, i) { return '<b class="' + (i ? '' : 'on') + '"></b>'; }).join('') + '</div></div>');
     chips.appendChild(rvBox);
     var rk = 0, rvs = rvBox.querySelectorAll('.rv'), rds = rvBox.querySelectorAll('.dots b');
-    setInterval(function () { if (rvBox.matches(':hover')) return; rvs[rk].classList.remove('on'); rds[rk].classList.remove('on'); rk = (rk + 1) % rvs.length; rvs[rk].classList.add('on'); rds[rk].classList.add('on'); }, 5000);
+    setInterval(function () { if (rvBox.matches(':hover') || !vis(rvBox)) return; rvs[rk].classList.remove('on'); rds[rk].classList.remove('on'); rk = (rk + 1) % rvs.length; rvs[rk].classList.add('on'); rds[rk].classList.add('on'); }, 5000);
 
 
     /* قبل وبعد بالسحب — يظهر فقط بعد وضع روابط صور حقيقية في BA_BEFORE و BA_AFTER */
@@ -274,7 +277,7 @@
     SL.forEach(function (s) { var a = el('<a class="cd"><img alt="" loading="lazy"></a>'); a.href = '/ar/-/' + s[1]; a.querySelector('img').src = CDN + s[0]; tr.appendChild(a); });
     var step = function (d) { var c = tr.querySelector('.cd'); var w = c ? c.getBoundingClientRect().width + 16 : 300; tr.scrollBy({ left: d * w, behavior: 'smooth' }); };
     rail.querySelector('.nx').onclick = function () { step(-1); }; rail.querySelector('.pv').onclick = function () { step(1); };
-    var auto = setInterval(function () { if (rail.matches(':hover')) return; var max = tr.scrollWidth - tr.clientWidth; if (Math.abs(tr.scrollLeft) >= max - 4) tr.scrollTo({ left: 0, behavior: 'smooth' }); else step(-1); }, 3800);
+    var auto = setInterval(function () { if (rail.matches(':hover') || !vis(rail)) return; var max = tr.scrollWidth - tr.clientWidth; if (Math.abs(tr.scrollLeft) >= max - 4) tr.scrollTo({ left: 0, behavior: 'smooth' }); else step(-1); }, 3800);
     tr.addEventListener('pointerdown', function () { clearInterval(auto); }, { once: true });
     var oldSteps = [].slice.call(container.querySelectorAll('.s-block--enhanced-square-banners, .s-block--photos-slider-with-text'));
     if (oldSteps.length) { container.insertBefore(rail, oldSteps[0]); oldSteps.forEach(function (b) { b.style.display = 'none'; }); }
