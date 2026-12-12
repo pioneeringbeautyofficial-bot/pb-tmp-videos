@@ -295,7 +295,6 @@ html.lenis{scroll-behavior:auto!important}
 
 /* القائمة الجانبية وورقة حسابي على الموبايل */
 .site-nav-drawer,.bottom-sheet{background:rgba(252,248,244,.42)!important;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 -10px 40px rgba(30,58,60,.12),inset 0 1.5px 0 rgba(255,255,255,.9)}
-.bottom-sheet .account-sheet__login-card,.bottom-sheet .account-sheet__list-item,.bottom-sheet .account-sheet__contact-item,.bottom-sheet .store-footer__brand,.bottom-sheet .store-footer__bottom{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 .site-nav-drawer-root,.bottom-sheet-root{background:rgba(30,58,60,.12)}
 
 /* أي قائمة منسدلة على الكمبيوتر */
@@ -373,11 +372,26 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 .sticky-product-bar .s-quantity-input-container{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.8)!important}
 .sticky-product-bar .s-fast-checkout-button{background:rgba(255,255,255,.4)!important}
 .sticky-product-bar salla-add-product-button .s-button-primary{background:linear-gradient(180deg,rgba(18,140,148,.9),rgba(2,100,108,.9))!important;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);box-shadow:0 6px 16px rgba(2,116,124,.28),inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12)!important}
-/* قايمة حسابي (بعد تسجيل الدخول): ليكويد جلاس متلوّن بتركواز اللوجو */
-.bottom-sheet .account-sheet__user-menu-card{position:relative;overflow:hidden;border-radius:22px!important;background:linear-gradient(160deg,rgba(2,116,124,.30),rgba(2,116,124,.14) 55%,rgba(159,211,214,.22))!important;-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 10px 30px rgba(2,116,124,.18),inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(2,116,124,.2)!important}
-.bottom-sheet .account-sheet__user-menu-card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 60% at 85% 0%,rgba(255,255,255,.38),transparent 60%)}
-.bottom-sheet .account-sheet__user-menu-card *{background-color:transparent!important;border-color:rgba(255,255,255,.38)!important;box-shadow:none!important}
-.bottom-sheet .account-sheet__user-menu-card,.bottom-sheet .account-sheet__user-menu-card a,.bottom-sheet .account-sheet__user-menu-card span{color:#05363A}
-.bottom-sheet .account-sheet__user-menu-card i,.bottom-sheet .account-sheet__user-menu-card svg{color:#02747C!important}
-.bottom-sheet .account-sheet__user-menu-card [class*=logout],.bottom-sheet .account-sheet__user-menu-card [class*=logout] *{color:#D2392B!important}
-.bottom-sheet .account-sheet__user-menu-card a:active,.bottom-sheet .account-sheet__user-menu-card button:active{background-color:rgba(255,255,255,.22)!important}
+/* قايمة حسابي كلها: كروت ليكويد جلاس متلوّنة بتركواز اللوجو، كل مجموعة في كارت واحد بفواصل رفيعة */
+.bottom-sheet .account-sheet__user-menu-card,.bottom-sheet .account-sheet__login-card,.bottom-sheet .account-sheet__list,.bottom-sheet .store-footer--sheet .store-footer__brand,.bottom-sheet .store-footer--sheet .store-footer__bottom{position:relative;overflow:hidden;border-radius:22px!important;background:radial-gradient(120% 70% at 90% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 60%),linear-gradient(160deg,rgba(2,116,124,.24),rgba(2,116,124,.10) 55%,rgba(159,211,214,.20))!important;-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,.62)!important;box-shadow:0 8px 26px rgba(2,116,124,.14),inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(2,116,124,.16)!important;transform:translateZ(0)}
+.bottom-sheet .account-sheet__user-menu-card,.bottom-sheet .account-sheet__login-card,.bottom-sheet .account-sheet__list{margin:0 0 14px!important}
+/* العناصر جوه الكارت: من غير خلفية ولا إطار، بفاصل أبيض شفاف */
+.bottom-sheet .account-sheet__list-item,.bottom-sheet .account-sheet__contact-item{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.bottom-sheet .account-sheet__list>*+*{border-top:1px solid rgba(255,255,255,.5)!important}
+.bottom-sheet .account-sheet__user-menu,.bottom-sheet .account-sheet__user-menu>*,.bottom-sheet .account-sheet__user-menu ul,.bottom-sheet .account-sheet__user-menu li,.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown,.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item a{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.bottom-sheet .account-sheet__user-menu,.bottom-sheet .account-sheet__user-menu>*,.bottom-sheet .account-sheet__user-menu ul{border:0!important;margin:0!important}
+.bottom-sheet .account-sheet__user-menu li,.bottom-sheet .account-sheet__user-menu a{border-color:rgba(255,255,255,.5)!important}
+.bottom-sheet .account-sheet__user-menu-card:has(.s-user-menu-dropdown-item) .account-sheet__user-menu-placeholder{display:none!important}
+.bottom-sheet .account-sheet__user-menu-card a:active,.bottom-sheet .account-sheet__list-item:active,.bottom-sheet .account-sheet__contact-item:active{background:rgba(255,255,255,.25)!important}
+/* ألوان الكلام والأيقونات */
+.bottom-sheet .account-sheet__user-menu a,.bottom-sheet .account-sheet__list-label,.bottom-sheet .account-sheet__contact-label,.bottom-sheet .account-sheet__login-title{color:#05363A!important}
+.bottom-sheet .account-sheet__list-value,.bottom-sheet .account-sheet__contact-value{color:#3E6E72!important}
+.bottom-sheet .account-sheet__list-icon,.bottom-sheet .account-sheet__list-chevron,.bottom-sheet .account-sheet__contact-item>i,.bottom-sheet .account-sheet__user-menu a i,.bottom-sheet .account-sheet__user-menu a svg{color:#02747C!important}
+.bottom-sheet .account-sheet__user-menu [class*=logout],.bottom-sheet .account-sheet__user-menu [class*=logout] *{color:#D2392B!important}
+/* الفوتر جوه القايمة: نفس عرض باقي الكروت ومحاذاتها */
+.bottom-sheet .store-footer--sheet{margin:0!important;width:auto!important;left:auto!important;right:auto!important}
+.bottom-sheet .store-footer--sheet .store-footer__inner{padding:0!important;border:0!important}
+.bottom-sheet .store-footer--sheet .container{padding:0!important;max-width:none!important;width:100%!important}
+.bottom-sheet .store-footer--sheet .store-footer__brand{margin:0!important}
+.bottom-sheet .store-footer--sheet .store-footer__bottom{margin:14px 0 8px!important;padding:16px!important}
+.bottom-sheet .store-footer--sheet .store-footer__bottom,.bottom-sheet .store-footer--sheet .store-footer__bottom *{color:#05363A}
