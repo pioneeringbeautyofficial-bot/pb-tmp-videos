@@ -259,3 +259,19 @@ html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto!important}
 .lenis [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-smooth iframe{pointer-events:none}
+
+/* مكان كارت المنتج: فوق الفيديو في الموبايل، وعلى يمينه في الكمبيوتر */
+@media(max-width:768px){
+#pb-ba{display:flex;flex-direction:column}
+#pb-ba h2{order:-3}#pb-ba .sub{order:-2}
+#pb-ba .prod{order:-1;margin:0 auto 14px}
+}
+@media(min-width:769px){
+#pb-ba{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:32px}
+#pb-ba h2,#pb-ba .sub{grid-column:1 / -1}
+#pb-ba .prod{grid-column:1;grid-row:3;margin:0;width:260px;max-width:none;flex-direction:column;align-items:stretch;text-align:center;gap:12px;padding:18px}
+#pb-ba .prod img{width:100%;height:auto;aspect-ratio:1;border-radius:18px}
+#pb-ba .prod .tx{align-items:center}
+#pb-ba .prod .go{text-align:center}
+#pb-ba .box{grid-column:2;grid-row:3;margin:0}
+}
