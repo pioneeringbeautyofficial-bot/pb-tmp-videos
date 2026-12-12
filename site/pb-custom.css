@@ -349,6 +349,6 @@ html.pb-attop .site-header__bar.is-scrolled{animation:none!important}
 
 /* البانرات اللي فوق على الموبايل: أعلى شوية، والكلام يفضل باين كامل */
 @media(max-width:768px){
-#pb-acc{height:calc(var(--ow,70vw) / 1.85 + 24px)!important}
-#pb-acc .sl:nth-child(1) img,#pb-acc .sl:nth-child(3) img{object-position:100% 50%!important}
+#pb-acc{height:calc(var(--ow,70vw) / 1.58 + 24px)!important}
+#pb-acc .sl img{object-position:50% 50%!important}
 }
