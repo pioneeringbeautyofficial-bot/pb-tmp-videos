@@ -373,3 +373,11 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 .sticky-product-bar .s-quantity-input-container{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.8)!important}
 .sticky-product-bar .s-fast-checkout-button{background:rgba(255,255,255,.4)!important}
 .sticky-product-bar salla-add-product-button .s-button-primary{background:linear-gradient(180deg,rgba(18,140,148,.9),rgba(2,100,108,.9))!important;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);box-shadow:0 6px 16px rgba(2,116,124,.28),inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12)!important}
+/* قايمة حسابي (بعد تسجيل الدخول): ليكويد جلاس متلوّن بتركواز اللوجو */
+.bottom-sheet .account-sheet__user-menu-card{position:relative;overflow:hidden;border-radius:22px!important;background:linear-gradient(160deg,rgba(2,116,124,.30),rgba(2,116,124,.14) 55%,rgba(159,211,214,.22))!important;-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 10px 30px rgba(2,116,124,.18),inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(2,116,124,.2)!important}
+.bottom-sheet .account-sheet__user-menu-card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 60% at 85% 0%,rgba(255,255,255,.38),transparent 60%)}
+.bottom-sheet .account-sheet__user-menu-card *{background-color:transparent!important;border-color:rgba(255,255,255,.38)!important;box-shadow:none!important}
+.bottom-sheet .account-sheet__user-menu-card,.bottom-sheet .account-sheet__user-menu-card a,.bottom-sheet .account-sheet__user-menu-card span{color:#05363A}
+.bottom-sheet .account-sheet__user-menu-card i,.bottom-sheet .account-sheet__user-menu-card svg{color:#02747C!important}
+.bottom-sheet .account-sheet__user-menu-card [class*=logout],.bottom-sheet .account-sheet__user-menu-card [class*=logout] *{color:#D2392B!important}
+.bottom-sheet .account-sheet__user-menu-card a:active,.bottom-sheet .account-sheet__user-menu-card button:active{background-color:rgba(255,255,255,.22)!important}
