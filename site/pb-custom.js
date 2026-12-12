@@ -136,8 +136,17 @@
         { transform: 'translate3d(' + (dx * .45) + 'px,0,0) scale(' + (1 + (sx - 1) * .45 + .06) + ',.86)', offset: .45 },
         { transform: 'translate3d(0,0,0) scale(1,1)' }
       ], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
-      anim.onfinish = function () { anim = null; busy = false; settle('none'); };
+      anim.onfinish = function () { anim = null; busy = false; glide(); };
       cur = a;
+    }
+    /* تصحيح ناعم لو مكان الزرار اتغير بعد الحركة */
+    function glide() {
+      var a = active(); if (!a || anim) return;
+      var T = rect(a), ir = inner.getBoundingClientRect(), dr = drop.getBoundingClientRect(), F = { l: dr.left - ir.left, w: dr.width };
+      if (Math.abs(F.l - T.l) < 1 && Math.abs(F.w - T.w) < 1) { put(T, 'none'); return; }
+      put(T, 'none');
+      anim = drop.animate([{ transform: 'translate3d(' + (F.l - T.l) + 'px,0,0) scale(' + (F.w / T.w) + ',1)' }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' });
+      anim.onfinish = function () { anim = null; };
     }
     /* لو فيه قايمة أو بحث أو حسابي مفتوح، والضغط على زرار تاني، نقفله الأول */
     inner.addEventListener('click', function (e) {
@@ -158,7 +167,8 @@
       it.appendChild(s); setTimeout(function () { s.remove(); }, 650);
     }, { passive: true });
     new MutationObserver(function () { var a = active(); if (a !== cur) moveTo(a); }).observe(inner, { subtree: true, attributes: true, attributeFilter: ['class'] });
-    inner.addEventListener('transitionend', function (e) { if (!busy && e.target !== drop) settle('none'); });
+    inner.addEventListener('transitionend', function (e) { if (!busy && e.target !== drop) glide(); });
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (!busy) glide(); }).observe(inner);
     addEventListener('resize', function () { settle('none'); });
     settle('none'); setTimeout(function () { settle('none'); }, 700);
   });
