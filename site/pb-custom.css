@@ -535,3 +535,5 @@ html.dark .s-search-panel .s-search-idle-category-count{color:var(--dk-mu)!impor
 html.dark .s-quantity-input-increase-button{background:#02747C!important;color:#fff!important}
 html.dark .s-quantity-input-increase-button *{color:#fff!important}
 html.dark .s-quantity-input-decrease-button{background:rgba(255,255,255,.08)!important;color:var(--dk-mu)!important}
+html.dark .s-quantity-input-increase-button svg,html.dark .s-quantity-input-increase-button path{fill:#fff!important}
+html.dark .s-quantity-input-decrease-button svg,html.dark .s-quantity-input-decrease-button path{fill:var(--dk-mu)!important}
