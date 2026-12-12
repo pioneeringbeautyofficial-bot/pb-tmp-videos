@@ -435,8 +435,21 @@
   }
   buildHome();
   /* لو الثيم أعاد رسم الصفحة ومسح الأقسام، أو الزائر رجع للرئيسية من صفحة تانية، نبنيها تاني */
+  var PBH = ['pb-acc', 'pb-chips', 'pb-ba', 'pb-rail'];
+  /* روابط أقسامنا تفتح الصفحة فتح كامل بدل تنقّل الثيم الداخلي، عشان الصفحة الرئيسية ما تفضلش فوق صفحة المنتج */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('#pb-acc a[href], #pb-chips a[href], #pb-ba a[href], #pb-rail a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    var u = new URL(a.href, location.href); if (u.origin !== location.origin) return;
+    e.preventDefault(); e.stopImmediatePropagation(); location.assign(u.href);
+  }, true);
   setInterval(function () {
-    if (!isHomeNow() || document.getElementById('pb-acc')) return;
+    if (!isHomeNow()) {
+      /* خرجنا من الرئيسية بتنقّل داخلي: نشيل أقسام الرئيسية من الصفحة */
+      PBH.forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
+      building = false; return;
+    }
+    if (document.getElementById('pb-acc')) return;
     if (building && Date.now() - bStart < 6000) return;
     ['pb-chips', 'pb-ba', 'pb-rail'].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
     building = false; buildHome();
