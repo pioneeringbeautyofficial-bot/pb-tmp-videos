@@ -253,7 +253,7 @@
     var main = document.querySelector('main');
     var heroImg = main && (main.querySelector('.s-block--photos-slider') || [].slice.call(main.querySelectorAll('img')).find(function (i) { return /photos-slider-0/.test(i.alt); }));
     var head = main && [].slice.call(main.querySelectorAll('h1,h2,h3,h4,div,span')).find(function (e) { return e.children.length === 0 && /هل تعاني من/.test(e.textContent); });
-    return heroImg && head && head.closest('section,div') && head.parentElement.querySelectorAll ? { main: main, heroImg: heroImg, head: head } : null;
+    return heroImg ? { main: main, heroImg: heroImg, head: head || null } : null;
   }, function (o) {
     if (document.getElementById('pb-acc')) { building = false; return; }
     var main = o.main;
@@ -299,7 +299,14 @@
 
     /* 4) شعرك يعاني من وش؟ */
     var head = o.head;
-    var icons = {};
+    var IC = 'https://cdn.files.salla.network/homepage/760854332/';
+    var icons = {
+      'تساقطالشعر': IC + '78b8bc34-5ca2-4720-b973-cc2f47e8e681-standard.webp',
+      'تالفومجعّد': IC + '0ccc88d9-68a7-414e-8976-b3b730f4b533-standard.webp',
+      'قشرةوترسبات': IC + '6fc8d504-d342-4df4-bbe2-cc228910189f-standard.webp',
+      'جفافوهيشان': IC + 'cd615cb1-5aa6-42f1-b6c5-c6f6c26c0d4f-standard.webp',
+      'مصبوغ': IC + '5a179497-50a8-4efb-9c56-bf791f7506b8-standard.webp'
+    };
     if (head) {
       var probBlock = topBlock(head, container);
       probBlock.querySelectorAll('a').forEach(function (a) {
