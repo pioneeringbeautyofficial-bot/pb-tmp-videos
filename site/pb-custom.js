@@ -102,51 +102,27 @@
       if (io) { var io4 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { f.classList.add('in-view'); io4.disconnect(); } }, { threshold: .15 }); io4.observe(f); } else f.classList.add('in-view');
     });
 
-  /* بقعة مية تركواز بتتنقل بين أزرار الشريط السفلي: بتمد ناحية الزرار الجديد وبعدين تنكمش عليه بنعومة */
+  /* بقعة مية تركواز: الخلفية التركواز للزرار النشط بتاعة الثيم نفسه، ولما الزرار يتغير بتطلع نقطة مية من الزرار القديم وتجري للجديد وتدوب فيه (transform بس، فمفيش تقطيع) */
   wait(function () { return document.querySelector('.mobile-bottom-bar__inner'); }, function (inner) {
-    if (inner.querySelector('.pb-drop')) return;
+    if (inner.classList.contains('pb-dropbar')) return;
     inner.classList.add('pb-dropbar');
-    var drop = document.createElement('span'); drop.className = 'pb-drop'; inner.insertBefore(drop, inner.firstChild);
-    var cur = null, busy = false;
     function active() { return inner.querySelector('.mobile-bottom-bar__item.is-active'); }
-    function rect(it) { return { l: it.offsetLeft, t: it.offsetTop, w: it.offsetWidth, h: it.offsetHeight }; }
-    function put(r, tr) { drop.style.transition = tr || 'none'; drop.style.left = r.l + 'px'; drop.style.top = r.t + 'px'; drop.style.width = r.w + 'px'; drop.style.height = r.h + 'px'; }
-    function settle(tr) { var a = active(); if (!a) { drop.style.opacity = '0'; cur = null; return; } drop.style.opacity = '1'; put(rect(a), tr); cur = a; }
-    /* بنحسب مكان الزرار الجديد بعد ما يخلص يكبر (على نسخة مخفية من الشريط)، وبعدين البقعة تتحرك بـ transform بس، فالحركة تمشي على كارت الشاشة من غير تقطيع */
-    function finalRect(a) {
-      var id = a.getAttribute('data-testid'), c = inner.cloneNode(true);
-      c.classList.add('pb-measure'); c.style.cssText += ';position:absolute;visibility:hidden;pointer-events:none;left:' + inner.offsetLeft + 'px;top:' + inner.offsetTop + 'px;width:' + inner.offsetWidth + 'px;';
-      [].forEach.call(c.querySelectorAll('.mobile-bottom-bar__item'), function (x) { x.classList.toggle('is-active', x.getAttribute('data-testid') === id); });
-      inner.parentElement.appendChild(c);
-      var t = c.querySelector('[data-testid="' + id + '"]'), r = t ? { l: t.offsetLeft, t: t.offsetTop, w: t.offsetWidth, h: t.offsetHeight } : rect(a);
-      c.remove(); return r;
-    }
-    var anim = null;
+    var cur = active();
     function moveTo(a) {
-      if (!a) { settle('none'); return; }
-      var ir = inner.getBoundingClientRect(), dr = drop.getBoundingClientRect();
-      var F = { l: dr.left - ir.left, w: dr.width }, T = finalRect(a);
-      if (anim) anim.cancel();
-      busy = true; drop.style.opacity = '1';
-      put(T, 'none');
-      if (!F.w) { busy = false; cur = a; return; }
-      var dx = F.l - T.l, sx = F.w / T.w;
-      anim = drop.animate([
-        { transform: 'translate3d(' + dx + 'px,0,0) scale(' + sx + ',1)' },
-        { transform: 'translate3d(' + (dx * .45) + 'px,0,0) scale(' + (1 + (sx - 1) * .45 + .06) + ',.86)', offset: .45 },
-        { transform: 'translate3d(0,0,0) scale(1,1)' }
-      ], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
-      anim.onfinish = function () { anim = null; busy = false; glide(); };
-      cur = a;
-    }
-    /* تصحيح ناعم لو مكان الزرار اتغير بعد الحركة */
-    function glide() {
-      var a = active(); if (!a || anim) return;
-      var T = rect(a), ir = inner.getBoundingClientRect(), dr = drop.getBoundingClientRect(), F = { l: dr.left - ir.left, w: dr.width };
-      if (Math.abs(F.l - T.l) < 1 && Math.abs(F.w - T.w) < 1) { put(T, 'none'); return; }
-      put(T, 'none');
-      anim = drop.animate([{ transform: 'translate3d(' + (F.l - T.l) + 'px,0,0) scale(' + (F.w / T.w) + ',1)' }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' });
-      anim.onfinish = function () { anim = null; };
+      var from = cur; cur = a;
+      if (!from || !a || from === a) return;
+      var ir = inner.getBoundingClientRect(), f = from.getBoundingClientRect(), t = a.getBoundingClientRect();
+      var g = document.createElement('span'); g.className = 'pb-drop';
+      var w = f.width, h = f.height, x0 = f.left - ir.left, y0 = f.top - ir.top;
+      g.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + w + 'px;height:' + h + 'px';
+      inner.insertBefore(g, inner.firstChild);
+      var dx = (t.left + t.width / 2) - (f.left + f.width / 2), sx = Math.max(.45, t.height / w);
+      var an = g.animate([
+        { transform: 'translate3d(0,0,0) scale(1,1)', opacity: 1 },
+        { transform: 'translate3d(' + dx * .5 + 'px,0,0) scale(' + Math.min(1.35, (Math.abs(dx) * .5 + w) / w) + ',.8)', opacity: .95, offset: .45 },
+        { transform: 'translate3d(' + dx + 'px,0,0) scale(' + (t.width / w) + ',1)', opacity: 0 }
+      ], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+      an.onfinish = an.oncancel = function () { g.remove(); };
     }
     /* لو فيه قايمة أو بحث أو حسابي مفتوح، والضغط على زرار تاني، نقفله الأول */
     inner.addEventListener('click', function (e) {
@@ -167,10 +143,6 @@
       it.appendChild(s); setTimeout(function () { s.remove(); }, 650);
     }, { passive: true });
     new MutationObserver(function () { var a = active(); if (a !== cur) moveTo(a); }).observe(inner, { subtree: true, attributes: true, attributeFilter: ['class'] });
-    inner.addEventListener('transitionend', function (e) { if (!busy && e.target !== drop) glide(); });
-    if ('ResizeObserver' in window) new ResizeObserver(function () { if (!busy) glide(); }).observe(inner);
-    addEventListener('resize', function () { settle('none'); });
-    settle('none'); setTimeout(function () { settle('none'); }, 700);
   });
 
   /* سكرول ناعم جدًا على الكمبيوتر (الموبايل سكروله ناعم أصلًا من النظام) */
