@@ -294,3 +294,17 @@ html.lenis{scroll-behavior:auto!important}
 html.dark .s-modal-body,html.dark .site-nav-drawer,html.dark .bottom-sheet{background:rgba(20,32,34,.6)!important;border-color:rgba(255,255,255,.12)!important}
 
 .s-search-panel [class*=title],.s-search-panel h3,.s-search-panel h4,.s-search-panel p,.s-search-panel span{color:#1E3A3C}
+
+/* ---------- حركة ناعمة لفتح وقفل النوافذ (البحث، الدخول...) ---------- */
+@keyframes pbModalIn{0%{opacity:0;transform:translate3d(0,-22px,0) scale(.94)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes pbModalOut{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(0,-12px,0) scale(.97)}}
+@keyframes pbFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pbFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes pbRiseIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.s-modal-body.s-modal-entering{animation:pbModalIn .62s cubic-bezier(.2,1.18,.35,1) both!important;transform-origin:50% 0;will-change:transform,opacity}
+.s-modal-body.s-modal-leaving{animation:pbModalOut .28s cubic-bezier(.4,0,1,1) both!important}
+.s-modal-overlay.s-modal-entering{animation:pbFadeIn .45s ease-out both!important}
+.s-modal-overlay.s-modal-overlay-leaving,.s-modal-overlay.s-modal-leaving{animation:pbFadeOut .28s ease-in both!important}
+.s-modal-body.s-modal-entering .s-search-input-row{animation:pbRiseIn .5s .08s cubic-bezier(.22,1,.36,1) both}
+.s-modal-body.s-modal-entering .s-search-panel>*:not(.s-search-input-row){animation:pbRiseIn .55s .16s cubic-bezier(.22,1,.36,1) both}
+@media(prefers-reduced-motion:reduce){.s-modal-body,.s-modal-overlay,.s-modal-body *{animation-duration:.01s!important}}
