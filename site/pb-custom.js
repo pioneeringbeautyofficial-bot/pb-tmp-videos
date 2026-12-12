@@ -28,7 +28,7 @@
 
   /* ظهور تدريجي */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('pb-in'); else { e.target.setAttribute('data-from', e.boundingClientRect.top < 0 ? 'top' : 'bottom'); e.target.classList.remove('pb-in'); } });
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pb-in'); io.unobserve(e.target); } });
   }, { threshold: .1 }) : null;
   function reveal(node) { if (!node || node.classList.contains('pb-reveal')) return; node.classList.add('pb-reveal'); if (io) io.observe(node); else node.classList.add('pb-in'); }
 
@@ -327,12 +327,7 @@
       var vB = mkV(BA_BEFORE), vA = mkV(BA_AFTER);
       ba.querySelector('.bf').appendChild(vB); af.appendChild(vA);
       if ('IntersectionObserver' in window) {
-        /* الفيديوهين بيشتغلوا بس والقسم قدامك والصفحة واقفة؛ أثناء السكرول بيقفوا عشان السكرول يفضل ناعم */
-        var inV = false, scT = null, scrolling = false;
-        var playAll = function () { if (!inV || scrolling || document.hidden) return; [vB, vA].forEach(function (v) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }); };
-        var pauseAll = function () { [vB, vA].forEach(function (v) { if (!v.paused) v.pause(); }); };
-        new IntersectionObserver(function (es) { inV = es[0].intersectionRatio >= .5; if (inV) playAll(); else pauseAll(); }, { threshold: [0, .5, 1] }).observe(box);
-        addEventListener('scroll', function () { if (!scrolling) { scrolling = true; pauseAll(); } clearTimeout(scT); scT = setTimeout(function () { scrolling = false; playAll(); }, 220); }, { passive: true });
+        new IntersectionObserver(function (es) { es.forEach(function (e) { [vB, vA].forEach(function (v) { if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }); }, { threshold: .25 }).observe(ba);
       }
       var pos = 50, drag = false, anim;
       var setP = function (v) { pos = Math.max(0, Math.min(100, v)); af.style.clipPath = 'inset(0 0 0 ' + pos + '%)'; ln.style.left = pos + '%'; hd.style.left = pos + '%'; };

@@ -20,12 +20,10 @@ html{scroll-behavior:smooth}
 
 /* ---------- ظهور الأقسام أثناء التمرير ---------- */
 .pb-reveal{opacity:0;transform:translate3d(0,40px,0);transition:opacity .9s var(--pb-ease),transform 1s var(--pb-ease)}
-.pb-reveal[data-from=top]{transform:translate3d(0,-40px,0)}
 .pb-reveal.pb-in{opacity:1;transform:none}
 @supports (animation-timeline:view()){
- @keyframes pbIn{from{opacity:0;transform:translate3d(0,48px,0)}to{opacity:1;transform:none}}
- @keyframes pbOut{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(0,-48px,0)}}
- .pb-reveal{opacity:1;transform:none;transition:none;animation:pbIn linear both,pbOut linear forwards;animation-timeline:view(),view();animation-range:entry 0% entry 220px,cover calc(100% - 220px) cover 100%}
+ @keyframes pbIn{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
+ .pb-reveal{opacity:1;transform:none;transition:none;animation:pbIn linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
 }
 @media(prefers-reduced-motion:reduce){.pb-reveal,.pb-reveal.pb-in{opacity:1!important;transform:none!important;animation:none!important;filter:none!important}}
 
