@@ -368,4 +368,8 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 #pb-acc .sl img{left:0!important;right:auto!important;transform:translateZ(0)!important}
 /* شريط الشراء الثابت في صفحة المنتج فوق محتوى الفوتر */
 .sticky-product-bar{z-index:60!important}
-.sticky-product-bar salla-add-product-button .s-button-primary{background:linear-gradient(180deg,#02747C,#02646B)!important}
+/* شريط الشراء: ليكويد جلاس ببلور قوي عشان اللي وراه ما يتقراش */
+.sticky-product-bar.sticky-product-bar{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(252,248,244,.48))!important;-webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);border:1px solid rgba(255,255,255,.75)!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(10,40,44,.16),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.35)!important;transform:translateZ(0)}
+.sticky-product-bar .s-quantity-input-container{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.8)!important}
+.sticky-product-bar .s-fast-checkout-button{background:rgba(255,255,255,.4)!important}
+.sticky-product-bar salla-add-product-button .s-button-primary{background:linear-gradient(180deg,rgba(18,140,148,.9),rgba(2,100,108,.9))!important;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);box-shadow:0 6px 16px rgba(2,116,124,.28),inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12)!important}
