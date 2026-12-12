@@ -197,3 +197,10 @@ salla-add-product-button[product-status="sale"] .s-button-primary .s-button-text
 #pb-ba .box{aspect-ratio:9/14;max-width:min(520px,92vw);max-height:82vh;background:#222}
 #pb-ba .im video{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:768px){#pb-ba .box{aspect-ratio:9/14}}
+
+/* ---------- الهيدر الزجاجي على الديسكتوب: القائمة كاملة جوه الكبسولة ---------- */
+@media (min-width:1024px){
+.site-header__bar.is-scrolled{width:min(1240px,94%)!important}
+.site-header__bar.is-scrolled .site-header__bar-inner{padding-inline:26px!important;gap:22px!important;max-width:none!important;width:100%!important}
+.site-header__bar.is-scrolled .site-header__mainmenu{flex:1 1 auto;min-width:0}
+}
