@@ -235,3 +235,10 @@ main .s-block--fixed-banner:has(source[srcset*="17095491"]){display:none!importa
 #pb-ba .prod .tx span{font-size:13px;opacity:.75}
 #pb-ba .prod .go{flex:none;background:var(--pb-te);color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:999px;white-space:nowrap}
 @media(max-width:480px){#pb-ba .prod .tx span{display:none}}
+
+/* بقعة المية في الشريط السفلي */
+.pb-dropbar{position:relative!important;isolation:isolate}
+.pb-dropbar .pb-drop{position:absolute;top:0;left:0;z-index:0;border-radius:999px;pointer-events:none;background:radial-gradient(120% 140% at 30% 20%,#1a9aa2 0%,#02747C 55%,#015A60 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.18),0 6px 16px rgba(2,116,124,.28);will-change:transform,width,height;transition:opacity .3s}
+.pb-dropbar .mobile-bottom-bar__item{position:relative;z-index:1;overflow:hidden;border-radius:999px;transition:color .35s cubic-bezier(.22,1,.36,1)!important}
+.pb-dropbar .mobile-bottom-bar__item.is-active{background:transparent!important}
+.pb-dropbar .pb-ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(2,116,124,.55),rgba(2,116,124,0) 70%);pointer-events:none;z-index:-1}
