@@ -273,5 +273,5 @@ html.lenis{scroll-behavior:auto!important}
 #pb-ba .prod img{width:100%;height:auto;aspect-ratio:1;border-radius:18px}
 #pb-ba .prod .tx{align-items:center}
 #pb-ba .prod .go{text-align:center}
-#pb-ba .box{grid-column:2;grid-row:3;margin:0}
+#pb-ba .box{grid-column:2;grid-row:3;margin:0;width:min(520px,82vh * 9 / 14)}
 }
