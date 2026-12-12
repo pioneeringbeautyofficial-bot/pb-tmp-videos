@@ -317,6 +317,6 @@ html.dark .s-modal-body,html.dark .site-nav-drawer,html.dark .bottom-sheet{backg
 .s-product-card-vertical .s-product-card-content{flex:1 1 auto;display:flex!important;flex-direction:column!important}
 .s-product-card-vertical .s-product-card-content-title{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45!important;min-height:4.35em}
 .s-product-card-vertical .s-product-card-content-footer{margin-top:auto!important}
-.s-product-card-vertical .s-product-card-image img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.s-product-card-vertical .s-product-card-image{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
 .s-product-card-vertical .s-product-card-content{background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,.55) 26px,rgba(255,255,255,.92) 56px,#fff 92px)!important;border:0!important;box-shadow:none!important}
 .s-product-card-vertical{background:#fff!important}
