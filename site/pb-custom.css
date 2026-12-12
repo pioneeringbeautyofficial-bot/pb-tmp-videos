@@ -342,7 +342,6 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 @media(max-width:768px){#pb-chips .panel .im{max-width:420px}}
 
 /* الهيدر على الموبايل: قريب من أول الصفحة بيمشي مع الصفحة، وبعدها بيظهر ككبسولة ثابتة */
-html.pb-attop .site-header__bar.is-scrolled{animation:none!important}
 .site-header__bar.is-scrolled{animation:none!important}
 .site-header__bar.pb-hdr-in{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .35s ease!important}
 .site-header__bar{will-change:transform}

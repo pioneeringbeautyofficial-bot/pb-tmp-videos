@@ -200,22 +200,26 @@
   })();
 
 
-  /* الهيدر (موبايل وكمبيوتر): أول 90 بكسل بيتحرك مع الصفحة، وبعدها بينزل ككبسولة بحركة transform بس */
-  (function () {
-    var tick = false, was = true, locked = false;
-    function upd() {
-      tick = false; var bar = document.querySelector('.site-header__bar'); if (!bar) return;
-      /* نثبت ارتفاع مكان الهيدر عشان الصفحة ما تتنطّش لما الهيدر يتحول لكبسولة */
-      var outer = bar.parentElement; if (!locked && outer && !bar.classList.contains('is-scrolled') && outer.offsetHeight) { outer.style.minHeight = outer.offsetHeight + 'px'; locked = true; }
-      var y = scrollY, top = y < 90;
-      document.documentElement.classList.toggle('pb-attop', top);
-      if (top && bar.classList.contains('is-scrolled')) { bar.style.transform = 'translate3d(0,' + (-y * 1.15) + 'px,0)'; bar.style.opacity = String(Math.max(0, 1 - y / 80)); }
-      else if (bar.style.transform) { bar.classList.remove('pb-hdr-in'); if (was && y >= 90) { bar.style.transform = 'translate3d(0,-90px,0)'; bar.style.opacity = '0'; void bar.offsetWidth; bar.classList.add('pb-hdr-in'); } bar.style.transform = ''; bar.style.opacity = ''; setTimeout(function () { bar.classList.remove('pb-hdr-in'); }, 500); }
-      was = top;
+  /* الهيدر (موبايل وكمبيوتر): أول 90 بكسل بيفضل في مكانه وبيتحرك مع الصفحة عادي،
+     وبعدها بينزل من فوق ككبسولة ثابتة بحركة transform بس (من غير ما الصفحة تتنطّ أو عرضه يتحرك) */
+  wait(function () { return document.querySelector('.site-header__bar'); }, function (bar) {
+    var outer = bar.parentElement, TH = 90, tick = false;
+    function lock() { if (outer && !bar.classList.contains('is-scrolled') && outer.offsetHeight && !outer.style.minHeight) outer.style.minHeight = outer.offsetHeight + 'px'; }
+    function enforce() {
+      var top = scrollY < TH, has = bar.classList.contains('is-scrolled');
+      if (top && has) bar.classList.remove('is-scrolled');
+      else if (!top && !has) {
+        bar.classList.remove('pb-hdr-in'); bar.style.transform = 'translate3d(0,-120%,0)'; bar.style.opacity = '0';
+        bar.classList.add('is-scrolled'); void bar.offsetWidth;
+        bar.classList.add('pb-hdr-in'); bar.style.transform = ''; bar.style.opacity = '';
+        setTimeout(function () { bar.classList.remove('pb-hdr-in'); }, 550);
+      }
     }
-    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
-  })();
+    lock();
+    new MutationObserver(function () { enforce(); }).observe(bar, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; lock(); enforce(); }); } }, { passive: true });
+    enforce();
+  });
   /* الصفحة الرئيسية: الكود بيشتغل حتى لو الزائر دخلها من صفحة تانية من غير ريفرش */
   /* إخفاء البانرات الأصلية (الرئيسي والصالونات) في كل المقاسات لأنها صارت داخل البانر المتحرك */
   (function () { var st = document.createElement('style'); st.textContent = 'main .s-block--photos-slider{display:none!important}main .s-block--fixed-banner:has(img[src*="17095491"]),main .s-block--fixed-banner:has([style*="17095491"]),main .s-block--fixed-banner:has(source[srcset*="17095491"]){display:none!important}'; document.head.appendChild(st); })();
