@@ -134,8 +134,8 @@
       var id = it.getAttribute('data-testid') || '';
       var nav = document.querySelector('.site-nav-drawer-root.is-open'), sheet = document.querySelector('.bottom-sheet-root.is-open');
       var srch = document.querySelector('salla-modal.s-search-modal:not(.s-hidden) .s-modal-body');
-      if (nav && !/categories/.test(id)) { var c = inner.querySelector('[data-testid$="categories"]'); if (c) c.click(); }
-      if (sheet && !/account/.test(id)) { var ac = inner.querySelector('[data-testid$="account"]'); if (ac) ac.click(); }
+      if (nav && !/categories/.test(id)) { var c = document.querySelector('.site-nav-drawer button[aria-label="إغلاق"]'); if (c) c.click(); }
+      if (sheet && !/account/.test(id)) { var ac = document.querySelector('.bottom-sheet .bottom-sheet__close'); if (ac) ac.click(); }
       if (srch && !/search/.test(id)) { var ov = document.querySelector('salla-modal.s-search-modal .s-modal-overlay'); if (ov) ov.click(); }
       if (/home/.test(id) && /^\/(ar|en)?\/?$/.test(location.pathname)) { if (window.__pbLenis) window.__pbLenis.scrollTo(0, { duration: 1.1 }); else scrollTo({ top: 0, behavior: 'smooth' }); }
     }, true);
