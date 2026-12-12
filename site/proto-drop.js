@@ -6,7 +6,11 @@
     var L = 0, R = 0, vL = 0, vR = 0, Y = 0, H = 0, ready = false, raf = 0, still = 0, peek = null, peekT = null;
     function active() { return inner.querySelector('.mobile-bottom-bar__item.is-active'); }
     function rectOf(it) { var a = inner.getBoundingClientRect(), r = it.getBoundingClientRect(); return { l: r.left - a.left, r: r.right - a.left, y: r.top - a.top, h: r.height }; }
-    function target() { var it = peek || active(); return it ? rectOf(it) : null; }
+    function target() {
+      var a = active(); if (!a) return null; var t = rectOf(a);
+      if (peek && peek !== a) { var p = rectOf(peek), f = .55; t = { l: t.l + (Math.min(t.l, p.l) - t.l) * f, r: t.r + (Math.max(t.r, p.r) - t.r) * f, y: t.y, h: t.h }; }
+      return t;
+    }
     function draw() {
       var w = Math.max(0, R - L), speed = Math.abs(vL) + Math.abs(vR);
       var sq = Math.min(.2, speed * .006);
@@ -20,13 +24,13 @@
       drop.style.opacity = '1';
       if (!ready) { L = t.l; R = t.r; Y = t.y; H = t.h; ready = true; draw(); return; }
       var goingLeft = t.l < L - .5, goingRight = t.r > R + .5;
-      var kL = goingLeft ? .2 : .085, kR = goingRight ? .2 : .085, damp = .74;
+      var kL = goingLeft ? .16 : .075, kR = goingRight ? .16 : .075, damp = .7;
       vL = (vL + (t.l - L) * kL) * damp; vR = (vR + (t.r - R) * kR) * damp;
       L += vL; R += vR; Y += (t.y - Y) * .3; H += (t.h - H) * .3;
       draw();
       var moving = Math.abs(vL) + Math.abs(vR) > .05 || Math.abs(t.l - L) > .3 || Math.abs(t.r - R) > .3;
       still = moving ? 0 : still + 1;
-      if (still < 20) raf = requestAnimationFrame(step);
+      if (still < 20) raf = requestAnimationFrame(step); else { L = t.l; R = t.r; vL = vR = 0; draw(); }
     }
     function kick() { still = 0; if (!raf) raf = requestAnimationFrame(step); }
     function ripple(it, e) {
