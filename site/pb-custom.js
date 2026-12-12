@@ -157,6 +157,30 @@
     kick(); setTimeout(kick, 600);
   });
 
+  /* سكرول ناعم جدًا على الكمبيوتر (الموبايل سكروله ناعم أصلًا من النظام) */
+  (function () {
+    if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js';
+    s.onload = function () {
+      if (!window.Lenis || window.__pbLenis) return;
+      var lenis = new Lenis({
+        lerp: .085, wheelMultiplier: .95, smoothWheel: true, autoRaf: true, anchors: true, allowNestedScroll: true,
+        prevent: function (n) { return !!(n.closest && n.closest('[role="dialog"],dialog,[aria-modal="true"],.s-modal,.s-drawer,salla-modal,.drawer,.modal,[data-lenis-prevent]')); }
+      });
+      window.__pbLenis = lenis;
+      /* لو اتفتحت نافذة أو قائمة جانبية تقفل سكرول الصفحة، نوقف الناعم ونرجّعه بعدها */
+      function chk() {
+        var b = getComputedStyle(document.body).overflowY, h = document.documentElement.style.overflow || document.body.style.overflow;
+        if (b === 'hidden' || /hidden/.test(h)) lenis.stop(); else lenis.start();
+      }
+      var mo = new MutationObserver(chk);
+      mo.observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    };
+    document.head.appendChild(s);
+  })();
+
   if (!isHome) return;
   /* إخفاء البانرات الأصلية (الرئيسي والصالونات) في كل المقاسات لأنها صارت داخل البانر المتحرك */
   (function () { var st = document.createElement('style'); st.textContent = 'main .s-block--photos-slider{display:none!important}main .s-block--fixed-banner:has(img[src*="17095491"]),main .s-block--fixed-banner:has([style*="17095491"]),main .s-block--fixed-banner:has(source[srcset*="17095491"]){display:none!important}'; document.head.appendChild(st); })();
@@ -207,7 +231,7 @@
         s.addEventListener('mouseenter', function () { clearInterval(timer); go(i); });
         s.addEventListener('click', function (e) {
           if (i !== cur) { e.preventDefault(); go(i); start(); return; }
-          if (i === 0) { var c = document.getElementById('pb-chips'); if (c) { e.preventDefault(); c.scrollIntoView({ behavior: 'smooth' }); } }
+          if (i === 0) { var c = document.getElementById('pb-chips'); if (c) { e.preventDefault(); if (window.__pbLenis) window.__pbLenis.scrollTo(c, { offset: -80, duration: 1.4 }); else c.scrollIntoView({ behavior: 'smooth' }); } }
         });
       });
       hero.addEventListener('mouseleave', start); start();
