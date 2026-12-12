@@ -1,7 +1,8 @@
 /* PROOJON / الجمال الرائد — حركة وتصميم (نسخة تجريبية) */
 (function () {
   if (window.__pbCustom) return; window.__pbCustom = 1;
-  var isHome = /^\/(ar|en)?\/?$/.test(location.pathname);
+  function isHomeNow() { return /^\/(ar|en)?\/?$/.test(location.pathname); }
+  var isHome = isHomeNow();
   var WA = 'https://wa.me/966545259481';
 
   function wait(test, cb, ms) {
@@ -191,7 +192,7 @@
     addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     upd();
   })();
-  if (!isHome) return;
+  /* الصفحة الرئيسية: الكود بيشتغل حتى لو الزائر دخلها من صفحة تانية من غير ريفرش */
   /* إخفاء البانرات الأصلية (الرئيسي والصالونات) في كل المقاسات لأنها صارت داخل البانر المتحرك */
   (function () { var st = document.createElement('style'); st.textContent = 'main .s-block--photos-slider{display:none!important}main .s-block--fixed-banner:has(img[src*="17095491"]),main .s-block--fixed-banner:has([style*="17095491"]),main .s-block--fixed-banner:has(source[srcset*="17095491"]){display:none!important}'; document.head.appendChild(st); })();
 
@@ -215,14 +216,18 @@
   var BA_AFTER = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@ac466bc/ba/after.mp4';
 
   var building = false;
+  var bStart = 0;
   function buildHome() {
-  building = true;
+  if (!isHomeNow()) return;
+  building = true; bStart = Date.now();
   wait(function () {
+    if (!isHomeNow() || document.getElementById('pb-acc')) return null;
     var main = document.querySelector('main');
-    var heroImg = main && [].slice.call(main.querySelectorAll('img')).find(function (i) { return /photos-slider-0/.test(i.alt); });
+    var heroImg = main && (main.querySelector('.s-block--photos-slider') || [].slice.call(main.querySelectorAll('img')).find(function (i) { return /photos-slider-0/.test(i.alt); }));
     var head = main && [].slice.call(main.querySelectorAll('h1,h2,h3,h4,div,span')).find(function (e) { return e.children.length === 0 && /هل تعاني من/.test(e.textContent); });
     return heroImg && head && head.closest('section,div') && head.parentElement.querySelectorAll ? { main: main, heroImg: heroImg, head: head } : null;
   }, function (o) {
+    if (document.getElementById('pb-acc')) { building = false; return; }
     var main = o.main;
     var heroBlock = topBlock(o.heroImg, main);
     var container = heroBlock.parentElement;
@@ -384,12 +389,11 @@
   });
   }
   buildHome();
-  /* لو الثيم أعاد رسم الصفحة ومسح الأقسام، نبنيها تاني */
-  var t0 = Date.now();
-  var dog = setInterval(function () {
-    if (Date.now() - t0 > 60000) return clearInterval(dog);
-    if (building || document.getElementById('pb-acc')) return;
+  /* لو الثيم أعاد رسم الصفحة ومسح الأقسام، أو الزائر رجع للرئيسية من صفحة تانية، نبنيها تاني */
+  setInterval(function () {
+    if (!isHomeNow() || document.getElementById('pb-acc')) return;
+    if (building && Date.now() - bStart < 6000) return;
     ['pb-chips', 'pb-ba', 'pb-rail'].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
-    buildHome();
-  }, 1000);
+    building = false; buildHome();
+  }, 700);
 })();
