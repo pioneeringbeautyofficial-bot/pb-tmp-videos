@@ -264,7 +264,8 @@ html.lenis{scroll-behavior:auto!important}
 @media(max-width:768px){
 #pb-ba{display:flex;flex-direction:column}
 #pb-ba h2{order:-3}#pb-ba .sub{order:-2}
-#pb-ba .prod{order:-1;margin:0 auto 14px}
+#pb-ba .prod{order:-1;margin:0 auto 14px;width:min(520px,92vw,82vh * 9 / 14)}
+#pb-ba .box{width:min(520px,92vw,82vh * 9 / 14)}
 }
 @media(min-width:769px){
 #pb-ba{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:32px}
