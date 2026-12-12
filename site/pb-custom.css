@@ -364,5 +364,5 @@ html.pb-attop .site-header__bar.is-scrolled{animation:none!important}
 }
 
 
-/* البانرات المقفولة: بتبين أول الصورة من اليمين (مكان العنوان) بدل نصها، والصورة بتتفرد من اليمين للشمال وهي بتفتح */
-#pb-acc .sl img{left:auto!important;right:0!important;transform:translateZ(0)!important}
+/* البانرات المقفولة: بتبين الجزء الشمال من الصورة (المنتج/الكرسي) من غير كلام مقصوص، والصورة المفتوحة كاملة زي ما هي */
+#pb-acc .sl img{left:0!important;right:auto!important;transform:translateZ(0)!important}
