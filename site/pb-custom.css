@@ -214,3 +214,6 @@ salla-add-product-button[product-status="sale"] .s-button-primary .s-button-text
 #pb-acc{contain:layout paint}
 
 .s-product-card-vertical{contain:layout paint}
+
+/* الشريط العلوي (روابط السياسات واللغة) كريمي زي باقي الموقع */
+html:not(.dark) .site-header__topnav{background:#FCF8F4!important;border-bottom:1px solid rgba(30,58,60,.06)!important}
