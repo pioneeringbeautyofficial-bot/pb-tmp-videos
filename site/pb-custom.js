@@ -251,6 +251,22 @@
         });
       });
       hero.addEventListener('mouseleave', start); start();
+      /* سوايب: يمين = البانر اللي بعده، شمال = اللي قبله (الاتجاه العربي) */
+      var sx = 0, sy = 0, swiped = false, tracking = false;
+      hero.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; tracking = true; swiped = false; }, { passive: true });
+      hero.addEventListener('touchmove', function (e) {
+        if (!tracking) return; var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2 && e.cancelable) e.preventDefault();
+      }, { passive: false });
+      hero.addEventListener('touchend', function (e) {
+        if (!tracking) return; tracking = false;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        swiped = true; setTimeout(function () { swiped = false; }, 400);
+        go(dx > 0 ? (cur + 1) % sl.length : (cur - 1 + sl.length) % sl.length); start();
+      }, { passive: true });
+      hero.addEventListener('click', function (e) { if (swiped) { e.preventDefault(); e.stopPropagation(); } }, true);
+      hero.style.touchAction = 'pan-y';
     })();
 
     /* 4) شعرك يعاني من وش؟ */
