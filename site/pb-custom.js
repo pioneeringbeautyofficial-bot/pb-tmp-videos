@@ -102,29 +102,63 @@
       if (io) { var io4 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { f.classList.add('in-view'); io4.disconnect(); } }, { threshold: .15 }); io4.observe(f); } else f.classList.add('in-view');
     });
 
-  /* بقعة مية تركواز: الخلفية التركواز للزرار النشط بتاعة الثيم نفسه، ولما الزرار يتغير بتطلع نقطة مية من الزرار القديم وتجري للجديد وتدوب فيه (transform بس، فمفيش تقطيع) */
+  /* الشريط السفلي بطريقة Apple (iOS 26 Liquid Glass):
+     - أول ما الصباع يلمس: الاختيار "بيتشال" ويتحول لفقاعة زجاج شفافة أكبر شوية فوق الزرار، ونور خفيف بيطلع من مكان الصباع
+     - لو سحبتي الصباع على الشريط: الفقاعة بتمشي ورا الصباع بمرونة زي الچيل وبتمطّ مع السرعة
+     - لما تشيلي الصباع: الفقاعة بتتزحلق بزنبرك للزرار اللي سبتي عليه، وبتتجسّد فيه وترجع تركواز */
   wait(function () { return document.querySelector('.mobile-bottom-bar__inner'); }, function (inner) {
     if (inner.classList.contains('pb-dropbar')) return;
     inner.classList.add('pb-dropbar');
+    var lens = document.createElement('span'); lens.className = 'pb-lens'; inner.appendChild(lens);
+    function items() { return [].slice.call(inner.querySelectorAll('.mobile-bottom-bar__item')); }
     function active() { return inner.querySelector('.mobile-bottom-bar__item.is-active'); }
-    var cur = active();
-    function moveTo(a) {
-      var from = cur; cur = a;
-      if (!from || !a || from === a) return;
-      var ir = inner.getBoundingClientRect(), f = from.getBoundingClientRect(), t = a.getBoundingClientRect();
-      var g = document.createElement('span'); g.className = 'pb-drop';
-      var w = f.width, h = f.height, x0 = f.left - ir.left, y0 = f.top - ir.top;
-      g.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + w + 'px;height:' + h + 'px';
-      inner.insertBefore(g, inner.firstChild);
-      var dx = (t.left + t.width / 2) - (f.left + f.width / 2), st = Math.min(1.45, (Math.abs(dx) * .55 + w) / w);
-      var an = g.animate([
-        { transform: 'translate3d(0,0,0) scale(1,1)', opacity: 1 },
-        { transform: 'translate3d(' + dx * .5 + 'px,0,0) scale(' + st + ',.8)', opacity: 1, offset: .45 },
-        { transform: 'translate3d(' + dx * 1.04 + 'px,0,0) scale(.96,1.04)', opacity: 1, offset: .78 },
-        { transform: 'translate3d(' + dx + 'px,0,0) scale(1,1)', opacity: 0 }
-      ], { duration: 620, easing: 'cubic-bezier(.45,0,.2,1)' });
-      an.onfinish = an.oncancel = function () { g.remove(); };
+    function itemAt(x) { var best = null, bd = 1e9; items().forEach(function (it) { var r = it.getBoundingClientRect(), c = r.left + r.width / 2, d = Math.abs(c - x); if (d < bd) { bd = d; best = it; } }); return best; }
+    var X = 0, V = 0, TX = 0, W = 56, H = 44, Y = 0, raf = 0, down = false, pressed = null, pid = null, startX = 0, moved = false, settleT = null;
+    function geom(it) { var ir = inner.getBoundingClientRect(), r = it.getBoundingClientRect(); return { cx: r.left + r.width / 2 - ir.left, cy: r.top + r.height / 2 - ir.top, w: Math.max(r.width, r.height) + 14, h: r.height + 10 }; }
+    function draw() { var st = Math.min(.28, Math.abs(V) * .012); lens.style.transform = 'translate3d(' + (X - W / 2) + 'px,' + (Y - H / 2) + 'px,0) scale(' + (1 + st) + ',' + (1 - st * .55) + ')'; }
+    function loop() {
+      raf = 0; var k = down ? .32 : .2, d = down ? .62 : .72;
+      V = (V + (TX - X) * k) * d; X += V; draw();
+      if (Math.abs(V) > .05 || Math.abs(TX - X) > .3) raf = requestAnimationFrame(loop); else { X = TX; V = 0; draw(); if (!down) land(); }
     }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    function lift(it, cx) {
+      clearTimeout(settleT);
+      var g = geom(it); W = g.w; H = g.h; Y = g.cy;
+      lens.style.width = W + 'px'; lens.style.height = H + 'px';
+      if (!inner.classList.contains('pb-lifted')) { var a = active(), ga = a ? geom(a) : g; X = ga.cx; V = 0; }
+      TX = cx; inner.classList.add('pb-lifted'); lens.classList.remove('out'); lens.classList.add('on'); kick();
+    }
+    function land() {
+      settleT = setTimeout(function () { lens.classList.add('out'); lens.classList.remove('on'); inner.classList.remove('pb-lifted'); }, 60);
+    }
+    inner.style.touchAction = 'pan-y';
+    inner.addEventListener('pointerdown', function (e) {
+      var it = e.target.closest('.mobile-bottom-bar__item'); if (!it) return;
+      down = true; pressed = it; pid = e.pointerId; startX = e.clientX; moved = false;
+      var ir = inner.getBoundingClientRect(); lift(it, geom(it).cx);
+      /* نور بيطلع من تحت الصباع */
+      var r = it.getBoundingClientRect(), s = document.createElement('span'), dd = Math.max(r.width, r.height) * 1.8;
+      s.className = 'pb-ripple'; s.style.width = s.style.height = dd + 'px';
+      s.style.left = (e.clientX - r.left - dd / 2) + 'px'; s.style.top = (e.clientY - r.top - dd / 2) + 'px';
+      it.appendChild(s); setTimeout(function () { s.remove(); }, 650);
+    }, { passive: true });
+    addEventListener('pointermove', function (e) {
+      if (!down || e.pointerId !== pid) return;
+      if (Math.abs(e.clientX - startX) > 8) moved = true;
+      if (!moved) return;
+      var ir = inner.getBoundingClientRect(), x = Math.max(ir.left + W / 2 - 6, Math.min(ir.right - W / 2 + 6, e.clientX));
+      TX = x - ir.left; kick();
+    }, { passive: true });
+    function release(e, cancel) {
+      if (!down || (e && e.pointerId !== pid)) return; down = false;
+      var target = moved && e && !cancel ? itemAt(e.clientX) : pressed;
+      if (target) { var g = geom(target); TX = g.cx; Y = g.cy; kick(); }
+      if (moved && target && target !== pressed && !cancel) { setTimeout(function () { target.click(); }, 0); }
+      if (cancel) { var a = active(); if (a) { TX = geom(a).cx; kick(); } }
+    }
+    addEventListener('pointerup', function (e) { release(e, false); }, { passive: true });
+    addEventListener('pointercancel', function (e) { release(e, true); }, { passive: true });
     /* لو فيه قايمة أو بحث أو حسابي مفتوح، والضغط على زرار تاني، نقفله الأول */
     inner.addEventListener('click', function (e) {
       var it = e.target.closest('.mobile-bottom-bar__item'); if (!it) return;
@@ -136,14 +170,6 @@
       if (srch && !/search/.test(id)) { var ov = document.querySelector('salla-modal.s-search-modal .s-modal-overlay'); if (ov) ov.click(); }
       if (/home/.test(id) && /^\/(ar|en)?\/?$/.test(location.pathname)) { if (window.__pbLenis) window.__pbLenis.scrollTo(0, { duration: 1.1 }); else scrollTo({ top: 0, behavior: 'smooth' }); }
     }, true);
-    inner.addEventListener('pointerdown', function (e) {
-      var it = e.target.closest('.mobile-bottom-bar__item'); if (!it) return;
-      var r = it.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height) * 1.8;
-      s.className = 'pb-ripple'; s.style.width = s.style.height = d + 'px';
-      s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
-      it.appendChild(s); setTimeout(function () { s.remove(); }, 650);
-    }, { passive: true });
-    new MutationObserver(function () { var a = active(); if (a !== cur) moveTo(a); }).observe(inner, { subtree: true, attributes: true, attributeFilter: ['class'] });
   });
 
   /* سكرول ناعم جدًا على الكمبيوتر (الموبايل سكروله ناعم أصلًا من النظام) */
