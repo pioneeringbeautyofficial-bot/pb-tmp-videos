@@ -526,3 +526,5 @@ html.dark .s-add-product-toast__image{background:#1A2A2C!important;border-color:
 html.dark .s-add-product-toast__button--outline{background:rgba(255,255,255,.07)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
 html.dark .s-add-product-toast__button--outline *{color:var(--dk-tx)!important}
 html.dark li.group.shadow-2xl.rounded-xl{background:rgba(12,24,26,.75)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
+html.dark salla-add-product-button:not([product-status="sale"]) button{background:rgba(255,255,255,.07)!important;color:var(--dk-mu)!important;border:1px solid var(--dk-bd)!important}
+html.dark salla-add-product-button:not([product-status="sale"]) button *{color:var(--dk-mu)!important}
