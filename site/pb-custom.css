@@ -448,6 +448,7 @@ html.dark .site-header__bar{background:rgba(14,28,30,.55)!important;border-color
 html.dark .site-header__bar a,html.dark .site-header__bar button,html.dark .site-header__bar svg,html.dark .site-header__bar i{color:var(--dk-tx)!important}
 html.dark .mobile-bottom-bar .pb-glass,html.dark .mobile-bottom-bar.pb-glass{background:rgba(14,28,30,.58)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
 html.dark .mobile-bottom-bar__item:not(.is-active),html.dark .mobile-bottom-bar__item:not(.is-active) *{color:#CFE6E7!important}
+html.dark .mobile-bottom-bar__item.is-active{background-color:#02747C!important}
 html.dark .mobile-bottom-bar__item.is-active,html.dark .mobile-bottom-bar__item.is-active *{color:#fff!important}
 html.dark .pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active,html.dark .pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active *{color:var(--dk-ac)!important}
 html.dark .pb-lens{background:linear-gradient(180deg,rgba(127,211,216,.22),rgba(2,116,124,.18))!important;border-color:rgba(159,211,214,.35)!important}
@@ -483,7 +484,9 @@ html.dark .s-product-card-vertical .s-product-card-content{background:linear-gra
 html.dark .s-product-card-vertical .s-product-card-content-title,html.dark .s-product-card-vertical .s-product-card-content-title a,html.dark .s-product-card-vertical [class*=content-title]{color:var(--dk-tx)!important}
 html.dark .s-product-card-vertical .s-product-card-price,html.dark .s-product-card-vertical [class*=price],html.dark .s-product-card-vertical [class*=price] *{color:var(--dk-tx)!important}
 html.dark .s-product-card-vertical .s-product-card-wishlist-btn{background:rgba(14,28,30,.7)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
+html.dark .s-button-primary{background:linear-gradient(180deg,rgba(18,140,148,.95),rgba(2,100,108,.95))!important;border-color:transparent!important}
 html.dark .s-button-primary,html.dark .s-button-primary *{color:#fff!important}
+html.dark .account-sheet__login{background:linear-gradient(180deg,rgba(18,140,148,.95),rgba(2,100,108,.95))!important;color:#fff!important}
 /* شريط الشراء في صفحة المنتج */
 html.dark .sticky-product-bar.sticky-product-bar{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important;color:var(--dk-tx)!important}
 html.dark .sticky-product-bar *:not(.s-button-primary):not(.s-button-primary *):not(.s-quantity-input-button):not(.s-quantity-input-button *){color:var(--dk-tx)!important}
