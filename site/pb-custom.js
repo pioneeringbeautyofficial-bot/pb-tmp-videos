@@ -28,7 +28,7 @@
 
   /* ظهور تدريجي */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pb-in'); io.unobserve(e.target); } });
+    es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('pb-in'); else { e.target.setAttribute('data-from', e.boundingClientRect.top < 0 ? 'top' : 'bottom'); e.target.classList.remove('pb-in'); } });
   }, { threshold: .1 }) : null;
   function reveal(node) { if (!node || node.classList.contains('pb-reveal')) return; node.classList.add('pb-reveal'); if (io) io.observe(node); else node.classList.add('pb-in'); }
 
