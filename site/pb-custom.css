@@ -530,3 +530,5 @@ html.dark salla-add-product-button:not([product-status="sale"]) button{backgroun
 html.dark salla-add-product-button:not([product-status="sale"]) button *{color:var(--dk-mu)!important}
 html.dark .s-search-idle-category-name,html.dark .s-search-modal [class*=title],html.dark .s-search-modal [class*=name]{color:var(--dk-tx)!important}
 html.dark .s-search-idle-category-count{color:var(--dk-mu)!important}
+html.dark .s-search-panel [class*=title],html.dark .s-search-panel h3,html.dark .s-search-panel h4,html.dark .s-search-panel p,html.dark .s-search-panel span{color:var(--dk-tx)!important}
+html.dark .s-search-panel .s-search-idle-category-count{color:var(--dk-mu)!important}
