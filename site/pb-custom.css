@@ -30,11 +30,10 @@ html{scroll-behavior:smooth}
 
 /* ---------- البانر الرئيسي: 3 بانرات جنب بعض (أكورديون) ---------- */
 #pb-acc{display:flex;gap:10px;padding:12px;direction:rtl;height:calc(var(--ow, 70vw) / 2.2 + 24px);min-height:150px}
-#pb-acc .sl{position:relative;flex:1 1 0;min-width:0;border-radius:22px;overflow:hidden;display:block;background:#0d3134;transition:flex-grow .9s cubic-bezier(.65,0,.35,1),box-shadow .6s}
+#pb-acc .sl{position:relative;flex:1 1 0;min-width:0;border-radius:22px;overflow:hidden;display:block;background:#FCF8F4;contain:paint;transform:translateZ(0);transition:flex-grow .9s cubic-bezier(.65,0,.35,1),box-shadow .6s}
 #pb-acc .sl.on{flex-grow:6;box-shadow:0 18px 40px rgba(30,58,60,.18)}
-#pb-acc .sl img{position:absolute;top:0;left:50%;height:100%;width:var(--ow);max-width:none;transform:translateX(-50%);object-fit:cover;transition:filter .9s}
-#pb-acc .sl:not(.on) img{filter:brightness(.7) saturate(.9)}
-#pb-acc .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.25),transparent 40%);transition:opacity .6s}
+#pb-acc .sl img{position:absolute;top:0;left:50%;height:100%;width:var(--ow);max-width:none;transform:translate3d(-50%,0,0);object-fit:cover;will-change:transform;backface-visibility:hidden}
+#pb-acc .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,.22));transition:opacity .8s;will-change:opacity}
 #pb-acc .sl.on::after{opacity:0}
 #pb-acc .bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:4px;height:36px;border-radius:4px;background:rgba(255,255,255,.85);z-index:2;transition:opacity .4s}
 #pb-acc .sl.on .bar{opacity:0}
@@ -203,4 +202,11 @@ salla-add-product-button[product-status="sale"] .s-button-primary .s-button-text
 .site-header__bar.is-scrolled{width:min(1240px,94%)!important}
 .site-header__bar.is-scrolled .site-header__bar-inner{padding-inline:26px!important;gap:22px!important;max-width:none!important;width:100%!important}
 .site-header__bar.is-scrolled .site-header__mainmenu{flex:1 1 auto;min-width:0}
+}
+
+/* ارتفاع الهيدر على الديسكتوب */
+@media (min-width:1024px){
+.site-header__bar .site-header__bar-inner{min-height:64px!important;height:64px!important}
+.site-header__bar .site-header__mainmenu,.site-header__bar .site-header__mainmenu>*{height:100%!important;min-height:0!important}
+.site-header__bar .site-header__brand img{height:40px!important;width:auto!important}
 }
