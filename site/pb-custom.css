@@ -106,7 +106,7 @@ html{scroll-behavior:smooth}
 #pb-rv .dots b.on{width:20px;background:var(--pb-te)}
 
 /* ---------- هيدر زجاج سائل عائم يصغر مع التمرير ---------- */
-.site-header__bar{margin:10px 12px 0;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.3)!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 32px rgba(40,40,40,.12),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)!important;transition:width .5s var(--pb-ease),top .5s var(--pb-ease),height .45s var(--pb-ease)}
+.site-header__bar{margin:10px 12px 0;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.3)!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 32px rgba(40,40,40,.12),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)!important;transition:none}
 .site-header__bar *{background-color:transparent!important;box-shadow:none!important;border-color:transparent!important}
 .site-header__bar.is-scrolled{position:fixed!important;top:8px!important;left:0!important;right:0!important;margin:0 auto!important;width:min(560px,86%)!important;z-index:60;animation:pbHdrIn .55s var(--pb-ease)}
 @keyframes pbHdrIn{from{transform:translateY(-14px) scale(.96);opacity:.4}to{transform:none;opacity:1}}
@@ -342,10 +342,10 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 @media(max-width:768px){#pb-chips .panel .im{max-width:420px}}
 
 /* الهيدر على الموبايل: قريب من أول الصفحة بيمشي مع الصفحة، وبعدها بيظهر ككبسولة ثابتة */
-@media(max-width:1023px){
 html.pb-attop .site-header__bar.is-scrolled{animation:none!important}
-.site-header__bar.pb-hdr-in{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s}
-}
+.site-header__bar.is-scrolled{animation:none!important}
+.site-header__bar.pb-hdr-in{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .35s ease!important}
+.site-header__bar{will-change:transform}
 
 /* لمعة PROOJON في الفوتر بتشتغل على كل المتصفحات */
 #pb-foot .mark{position:relative}

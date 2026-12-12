@@ -200,12 +200,14 @@
   })();
 
 
-  /* الهيدر على الموبايل: أول 90 بكسل بيتحرك مع الصفحة بدل ما يقعد فوق البانر */
+  /* الهيدر (موبايل وكمبيوتر): أول 90 بكسل بيتحرك مع الصفحة، وبعدها بينزل ككبسولة بحركة transform بس */
   (function () {
-    var mq = matchMedia('(max-width:1023px)'), tick = false, was = true;
+    var tick = false, was = true, locked = false;
     function upd() {
       tick = false; var bar = document.querySelector('.site-header__bar'); if (!bar) return;
-      var y = scrollY, top = mq.matches && y < 90;
+      /* نثبت ارتفاع مكان الهيدر عشان الصفحة ما تتنطّش لما الهيدر يتحول لكبسولة */
+      var outer = bar.parentElement; if (!locked && outer && !bar.classList.contains('is-scrolled') && outer.offsetHeight) { outer.style.minHeight = outer.offsetHeight + 'px'; locked = true; }
+      var y = scrollY, top = y < 90;
       document.documentElement.classList.toggle('pb-attop', top);
       if (top && bar.classList.contains('is-scrolled')) { bar.style.transform = 'translate3d(0,' + (-y * 1.15) + 'px,0)'; bar.style.opacity = String(Math.max(0, 1 - y / 80)); }
       else if (bar.style.transform) { bar.classList.remove('pb-hdr-in'); if (was && y >= 90) { bar.style.transform = 'translate3d(0,-90px,0)'; bar.style.opacity = '0'; void bar.offsetWidth; bar.classList.add('pb-hdr-in'); } bar.style.transform = ''; bar.style.opacity = ''; setTimeout(function () { bar.classList.remove('pb-hdr-in'); }, 500); }
