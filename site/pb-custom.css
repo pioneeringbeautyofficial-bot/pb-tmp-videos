@@ -356,3 +356,6 @@ html.pb-attop .site-header__bar.is-scrolled{animation:none!important}
 #pb-acc .sl:nth-child(2) img{object-position:85% 50%!important}
 }
 
+
+/* البانرات المقفولة: بتبين أول الصورة من اليمين (مكان العنوان) بدل نصها، والصورة بتتفرد من اليمين للشمال وهي بتفتح */
+#pb-acc .sl img{left:auto!important;right:0!important;transform:translateZ(0)!important}
