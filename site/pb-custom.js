@@ -233,8 +233,8 @@
     var container = heroBlock.parentElement;
 
     /* 1) البانر الرئيسي: 3 بانرات جنب بعض، واحد يتفرد والباقي يقفلوا بالدور */
-    var MB = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@3f7df23/site/';
-    var HS = [[IMG.hero, '#pb-chips', '80% 50%', MB + 'hero_m.jpg'], [IMG.home, '/ar/-/c1673626576', '50% 45%', ''], [IMG.salon, WA, '80% 50%', MB + 'salon_m.jpg']];
+    var MB = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@27d40f1/site/';
+    var HS = [[IMG.hero, '#pb-chips', '80% 50%', MB + 'hero_m2.jpg'], [IMG.home, '/ar/-/c1673626576', '50% 45%', ''], [IMG.salon, WA, '80% 50%', MB + 'salon_m.jpg']];
     var hero = el('<section id="pb-acc">' + HS.map(function (s, i) { return '<a class="sl' + (i ? '' : ' on') + '" href="' + s[1] + '"><picture>' + (s[3] ? '<source media="(max-width:768px)" srcset="' + s[3] + '">' : '') + '<img alt="" src="' + s[0] + '" style="object-position:' + s[2] + '"></picture><span class="bar"></span></a>'; }).join('') + '</section>');
     container.insertBefore(hero, heroBlock); heroBlock.style.display = 'none';
     (function () {
