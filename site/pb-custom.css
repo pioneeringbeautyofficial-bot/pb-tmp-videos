@@ -159,8 +159,7 @@ salla-add-product-button[product-status="sale"] .s-button-primary .s-button-text
 #pb-foot .pay{background:#fff;border-radius:12px;padding:6px 12px;height:40px;display:inline-flex;align-items:center;gap:8px}
 #pb-foot .pay img{height:22px;width:auto;max-width:80px;object-fit:contain}
 #pb-foot .pay.gen svg{width:22px;height:22px}#pb-foot .pay.gen small{font-size:12px;color:#1E3A3C;font-weight:600}
-#pb-foot .mark{direction:ltr;text-align:center;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:clamp(70px,17vw,260px);line-height:.85;letter-spacing:-.02em;margin-top:26px;color:transparent;-webkit-text-stroke:1px rgba(159,211,214,.35);background:linear-gradient(100deg,transparent 35%,rgba(159,211,214,.5) 50%,transparent 65%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:pbShine 6s ease-in-out infinite;user-select:none}
-#pb-foot .mark span{font-weight:400}
+#pb-foot .mark{direction:ltr;margin-top:26px;user-select:none;padding:0 2vw}#pb-foot .mark svg{display:block;width:100%;height:auto;overflow:visible}
 @keyframes pbShine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
 #pb-foot .copy{text-align:center;font-size:12px;opacity:.55;padding:14px 0 calc(22px + env(safe-area-inset-bottom));position:relative;z-index:2}
 @media(max-width:900px){#pb-foot .in{grid-template-columns:1fr 1fr;gap:26px}#pb-foot .brand{grid-column:1/-1}}
@@ -213,5 +212,5 @@ salla-add-product-button[product-status="sale"] .s-button-primary .s-button-text
 
 /* أداء: حركة أنعم */
 #pb-acc{contain:layout paint}
-#pb-foot:not(.pb-vis) .mark{animation-play-state:paused!important}
+
 .s-product-card-vertical{contain:layout paint}
