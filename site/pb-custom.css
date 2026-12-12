@@ -33,9 +33,7 @@ html{scroll-behavior:smooth}
 #pb-acc .sl{position:relative;flex:1 1 0;min-width:0;border-radius:22px;overflow:hidden;display:block;background:#FCF8F4;contain:paint;transform:translateZ(0);transition:flex-grow .9s cubic-bezier(.65,0,.35,1)}
 #pb-acc .sl.on{flex-grow:6}
 #pb-acc .sl img{position:absolute;top:0;left:50%;height:100%;width:var(--ow);max-width:none;transform:translate3d(-50%,0,0);object-fit:cover;will-change:transform;backface-visibility:hidden}
-#pb-acc .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,.22));transition:opacity .8s;will-change:opacity}
-#pb-acc .sl.on::after{opacity:0}
-#pb-acc .bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:4px;height:36px;border-radius:4px;background:rgba(255,255,255,.85);z-index:2;transition:opacity .4s}
+#pb-acc .bar{box-shadow:none;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:4px;height:36px;border-radius:4px;background:rgba(255,255,255,.85);z-index:2;transition:opacity .4s}
 #pb-acc .sl.on .bar{opacity:0}
 
 /* ---------- شعرك يعاني من وش؟ ---------- */
