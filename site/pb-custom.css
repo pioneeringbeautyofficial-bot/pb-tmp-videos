@@ -332,7 +332,7 @@ html.dark .s-modal-body,html.dark .site-nav-drawer,html.dark .bottom-sheet{backg
 @media(max-width:768px){
 salla-modal.s-search-modal .s-modal-wrapper{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 0!important}
 salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!important;max-height:calc(100dvh - 150px)!important;width:100%!important;margin:0!important;overflow:auto!important;border-radius:26px!important}
-.mobile-bottom-bar{z-index:1001!important}
+body:has(salla-modal.s-search-modal:not(.s-hidden)) .mobile-bottom-bar{z-index:1001!important}
 }
 
 /* صورة المنتج في لوحة المشاكل: تظهر كاملة من غير قص */
@@ -407,3 +407,5 @@ body.cart main .form-input{background:rgba(255,255,255,.6)!important;border:1px 
 body.cart main .s-quantity-input-container{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 body.cart main .s-button-primary{border-radius:999px!important;background:linear-gradient(180deg,rgba(18,140,148,.92),rgba(2,100,108,.92))!important;border:0!important;box-shadow:0 6px 16px rgba(2,116,124,.25),inset 0 1.5px 0 rgba(255,255,255,.45)!important}
 body.cart main form .s-button-primary,body.cart main form button[type=submit]{border-radius:999px!important}
+/* صفحة المنتج: مسافة تحت الفوتر عشان آخر سطر ما يلزقش في شريط الشراء */
+body.is-sticky-product-bar #pb-foot{padding-bottom:28px!important}
