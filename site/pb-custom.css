@@ -215,3 +215,11 @@ salla-add-product-button[product-status="sale"] .s-button-primary .s-button-text
 
 /* الشريط العلوي (روابط السياسات واللغة) كريمي زي باقي الموقع */
 html:not(.dark) .site-header__topnav{background:#FCF8F4!important;border-bottom:1px solid rgba(30,58,60,.06)!important}
+
+/* إخفاء الأقسام الأصلية من أول لحظة (قبل ما الكود يبني الجديدة) عشان ما تظهرش للحظة مع الريفرش */
+main .s-block--photos-slider,
+main .s-block--main-links,
+main .s-block--enhanced-square-banners,
+main .s-block--photos-slider-with-text,
+main .s-block--fixed-banner:has(img[src*="17095491"]),
+main .s-block--fixed-banner:has(source[srcset*="17095491"]){display:none!important}
