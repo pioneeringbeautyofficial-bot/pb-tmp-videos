@@ -238,7 +238,7 @@ main .s-block--fixed-banner:has(source[srcset*="17095491"]){display:none!importa
 
 /* بقعة المية في الشريط السفلي */
 .pb-dropbar{position:relative!important}
-.pb-dropbar .pb-drop{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;background:#02747C;box-shadow:0 4px 12px rgba(2,116,124,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.pb-dropbar .pb-drop{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;transform-origin:0 50%;will-change:transform;background:#02747C;box-shadow:0 4px 12px rgba(2,116,124,.28),inset 0 1px 0 rgba(255,255,255,.35)}
 .pb-dropbar .mobile-bottom-bar__item{position:relative;z-index:1;overflow:hidden;border-radius:999px;-webkit-tap-highlight-color:transparent}
 .pb-dropbar .mobile-bottom-bar__item.is-active{background:transparent!important;box-shadow:none!important}
 .pb-dropbar .pb-ripple{position:absolute;border-radius:50%;background:rgba(2,116,124,.22);pointer-events:none;z-index:-1;animation:pbRip .6s cubic-bezier(.22,1,.36,1) forwards}
@@ -354,3 +354,5 @@ html.pb-attop .site-header__bar.is-scrolled{animation:none!important}
 #pb-acc .sl:nth-child(1) img{object-position:50% 50%!important}
 #pb-acc .sl:nth-child(2) img{object-position:85% 50%!important}
 }
+
+.pb-measure,.pb-measure *{transition:none!important;animation:none!important}

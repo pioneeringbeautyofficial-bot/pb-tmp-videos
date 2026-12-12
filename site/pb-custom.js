@@ -112,21 +112,31 @@
     function rect(it) { return { l: it.offsetLeft, t: it.offsetTop, w: it.offsetWidth, h: it.offsetHeight }; }
     function put(r, tr) { drop.style.transition = tr || 'none'; drop.style.left = r.l + 'px'; drop.style.top = r.t + 'px'; drop.style.width = r.w + 'px'; drop.style.height = r.h + 'px'; }
     function settle(tr) { var a = active(); if (!a) { drop.style.opacity = '0'; cur = null; return; } drop.style.opacity = '1'; put(rect(a), tr); cur = a; }
-    var raf = 0;
+    /* بنحسب مكان الزرار الجديد بعد ما يخلص يكبر (على نسخة مخفية من الشريط)، وبعدين البقعة تتحرك بـ transform بس، فالحركة تمشي على كارت الشاشة من غير تقطيع */
+    function finalRect(a) {
+      var id = a.getAttribute('data-testid'), c = inner.cloneNode(true);
+      c.classList.add('pb-measure'); c.style.cssText += ';position:absolute;visibility:hidden;pointer-events:none;left:' + inner.offsetLeft + 'px;top:' + inner.offsetTop + 'px;width:' + inner.offsetWidth + 'px;';
+      [].forEach.call(c.querySelectorAll('.mobile-bottom-bar__item'), function (x) { x.classList.toggle('is-active', x.getAttribute('data-testid') === id); });
+      inner.parentElement.appendChild(c);
+      var t = c.querySelector('[data-testid="' + id + '"]'), r = t ? { l: t.offsetLeft, t: t.offsetTop, w: t.offsetWidth, h: t.offsetHeight } : rect(a);
+      c.remove(); return r;
+    }
+    var anim = null;
     function moveTo(a) {
-      /* انتقال واحد ناعم: البقعة بتتحرك من مكانها لمكان الزرار الجديد وهي بتتابعه وهو بيكبر، وبتترقق شوية في النص زي نقطة المية */
-      cancelAnimationFrame(raf); busy = true;
-      var from = { l: drop.offsetLeft, w: drop.offsetWidth }, t0 = performance.now(), D = 560;
-      drop.style.transition = 'none'; drop.style.opacity = '1';
-      (function step(now) {
-        var a2 = active(); if (!a2) { busy = false; return; }
-        var t = rect(a2), p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
-        drop.style.left = (from.l + (t.l - from.l) * e) + 'px';
-        drop.style.width = (from.w + (t.w - from.w) * e) + 'px';
-        drop.style.top = t.t + 'px'; drop.style.height = t.h + 'px';
-        drop.style.transform = 'scaleY(' + (1 - .12 * Math.sin(Math.PI * p)) + ')';
-        if (now - t0 < D + 320) raf = requestAnimationFrame(step); else { busy = false; cur = a2; drop.style.transform = ''; settle('none'); }
-      })(t0);
+      if (!a) { settle('none'); return; }
+      var ir = inner.getBoundingClientRect(), dr = drop.getBoundingClientRect();
+      var F = { l: dr.left - ir.left, w: dr.width }, T = finalRect(a);
+      if (anim) anim.cancel();
+      busy = true; drop.style.opacity = '1';
+      put(T, 'none');
+      if (!F.w) { busy = false; cur = a; return; }
+      var dx = F.l - T.l, sx = F.w / T.w;
+      anim = drop.animate([
+        { transform: 'translate3d(' + dx + 'px,0,0) scale(' + sx + ',1)' },
+        { transform: 'translate3d(' + (dx * .45) + 'px,0,0) scale(' + (1 + (sx - 1) * .45 + .06) + ',.86)', offset: .45 },
+        { transform: 'translate3d(0,0,0) scale(1,1)' }
+      ], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
+      anim.onfinish = function () { anim = null; busy = false; settle('none'); };
       cur = a;
     }
     /* لو فيه قايمة أو بحث أو حسابي مفتوح، والضغط على زرار تاني، نقفله الأول */
