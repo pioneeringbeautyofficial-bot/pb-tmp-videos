@@ -396,3 +396,4 @@ salla-modal.s-search-modal .s-modal-body{height:auto!important;min-height:0!impo
 .bottom-sheet .store-footer--sheet .store-footer__brand{margin:0!important}
 .bottom-sheet .store-footer--sheet .store-footer__bottom{margin:14px 0 8px!important;padding:16px!important}
 .bottom-sheet .store-footer--sheet .store-footer__bottom,.bottom-sheet .store-footer--sheet .store-footer__bottom *{color:#05363A}
+.bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown,.bottom-sheet .account-sheet__user-menu [class*="dropdown-menu"]{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
