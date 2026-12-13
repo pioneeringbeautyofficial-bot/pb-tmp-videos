@@ -669,3 +669,8 @@ html:not(.pb-ready) body::after{content:"";position:fixed;left:50%;top:45%;width
 .pb-reveal{opacity:1!important}
 .pb-reveal:not(.pb-in){transform:translate3d(0,28px,0)}
 .s-product-card-vertical .s-product-card-content{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* no white cards while images load */
+.s-product-card-vertical .s-product-card-image img{mix-blend-mode:normal!important}
+.s-product-card-vertical .s-product-card-image{background:#EDE6DD!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-image,:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-image .s-skeleton-pulse{background:#1A2C2E!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical{background:#0F1E20!important}
