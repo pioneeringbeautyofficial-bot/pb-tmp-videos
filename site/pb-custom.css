@@ -660,7 +660,7 @@ html:not(.pb-ready) body::after{content:"";position:fixed;left:50%;top:45%;width
 :is(html.dark,html[data-color-scheme="dark"]):not(.pb-ready) body::after{border-color:rgba(127,211,216,.18);border-top-color:#7FD3D8}
 @media(prefers-reduced-motion:reduce){html.pb-ready.pb-fadein main{animation:none}}
 /* card images: full image, no bottom crop */
-.s-product-card-vertical .s-product-card-image{-webkit-mask-image:none!important;mask-image:none!important;height:auto!important}
-.s-product-card-vertical .s-product-card-image>a>div,.s-product-card-vertical .s-product-card-image .relative.overflow-hidden{aspect-ratio:805/1000!important;height:auto!important}
+.s-product-card-vertical .s-product-card-image{-webkit-mask-image:none!important;mask-image:none!important;height:auto!important;padding:0!important;aspect-ratio:805/1000!important}
+.s-product-card-vertical .s-product-card-image>a,.s-product-card-vertical .s-product-card-image .relative.overflow-hidden{position:absolute!important;inset:0!important;height:100%!important;aspect-ratio:auto!important}
 .s-product-card-vertical .s-product-card-image img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important}
 .s-product-card-vertical .s-product-card-content{margin-top:-14px!important}
