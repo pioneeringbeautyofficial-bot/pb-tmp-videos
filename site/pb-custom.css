@@ -112,7 +112,7 @@ html{scroll-behavior:smooth}
 @keyframes pbHdrIn{from{transform:translateY(-14px) scale(.96);opacity:.4}to{transform:none;opacity:1}}
 
 /* ---------- خلفية كريمي (الوضع الفاتح فقط) ---------- */
-html:not(.dark),html:not(.dark) body,html:not(.dark) .app-inner,html:not(.dark) main,html:not(.dark) .s-block,html:not(.dark) #pb-chips,html:not(.dark) #pb-rail,html:not(.dark) #pb-ba{background-color:#FCF8F4!important}
+html:not(.dark):not([data-color-scheme="dark"]),html:not(.dark):not([data-color-scheme="dark"]) body,html:not(.dark):not([data-color-scheme="dark"]) .app-inner,html:not(.dark):not([data-color-scheme="dark"]) main,html:not(.dark):not([data-color-scheme="dark"]) .s-block,html:not(.dark):not([data-color-scheme="dark"]) #pb-chips,html:not(.dark):not([data-color-scheme="dark"]) #pb-rail,html:not(.dark):not([data-color-scheme="dark"]) #pb-ba{background-color:#FCF8F4!important}
 
 /* ---------- بطاقة المنتج: جزء زجاجي + مسافات + أيقونة سلة ---------- */
 .s-product-card-vertical{background:transparent!important;box-shadow:none}
@@ -214,7 +214,7 @@ salla-add-product-button[product-status="sale"] .s-button-primary .s-button-text
 .s-product-card-vertical{contain:layout paint}
 
 /* الشريط العلوي (روابط السياسات واللغة) كريمي زي باقي الموقع */
-html:not(.dark) .site-header__topnav{background:#FCF8F4!important;border-bottom:1px solid rgba(30,58,60,.06)!important}
+html:not(.dark):not([data-color-scheme="dark"]) .site-header__topnav{background:#FCF8F4!important;border-bottom:1px solid rgba(30,58,60,.06)!important}
 
 /* إخفاء الأقسام الأصلية من أول لحظة (قبل ما الكود يبني الجديدة) عشان ما تظهرش للحظة مع الريفرش */
 main .s-block--photos-slider,
