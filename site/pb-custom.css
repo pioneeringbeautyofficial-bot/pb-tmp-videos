@@ -546,7 +546,8 @@ html.dark .s-quantity-input-decrease-button svg,html.dark .s-quantity-input-decr
 .pbmap .r1c{stroke:#E6DCD0}.pbmap .r1{stroke:#fff}
 .pbmap .r3c{stroke:#9FD3D6}.pbmap .r3{stroke:#DDF1F2}
 .pbmap .r4c{stroke:#015A60}.pbmap .r4{stroke:#02747C}
-.pbmap .pbml{font:700 6.5px 'IBM Plex Sans Arabic',sans-serif;fill:#2E5A5D;paint-order:stroke;stroke:#FCF8F4;stroke-width:2.4px;stroke-linejoin:round}
+.pbmap .pbml{font:700 5.2px 'IBM Plex Sans Arabic',sans-serif;fill:#2E5A5D;paint-order:stroke;stroke:#FCF8F4;stroke-width:2.2px;stroke-linejoin:round}
+.pbmap .pbps{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.72)}
 .pbmap .drop{fill:#02747C;stroke:#fff;stroke-width:1.5}
 .pbmap .pls{fill:rgba(2,116,124,.22);stroke:rgba(2,116,124,.5);stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:pbPulse 2.6s cubic-bezier(.2,.6,.3,1) infinite}
 .pbmap .pls.p2{animation-delay:1.3s}
@@ -567,6 +568,8 @@ html.dark .s-quantity-input-decrease-button svg,html.dark .s-quantity-input-decr
 #pb-acc .sl-map .wa{background:rgba(255,255,255,.6);color:#05363A!important;border:1px solid rgba(255,255,255,.9)}
 @media(max-width:768px){
 #pb-acc .sl-map.on .pbmap{transform:translateX(-17%)}
+.pbmap .pbml{font-size:15px}
+.pbmap .pbps{transform:scale(1.7)}
 #pb-acc .sl-map .mcard{right:8px;width:58%;padding:9px 10px;border-radius:16px}
 #pb-acc .sl-map .mk,#pb-acc .sl-map .mb{display:none}
 #pb-acc .sl-map h3{font-size:15px;margin:0 0 2px}

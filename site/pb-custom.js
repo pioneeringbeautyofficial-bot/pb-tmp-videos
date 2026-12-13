@@ -277,7 +277,7 @@
       '<a class="wa" href="' + WA + '" target="_blank" rel="noopener" aria-label="واتساب">' + WAICON + '<span>واتساب</span></a></div></div>' +
       '<span class="bar"></span></div>');
     hero.appendChild(ms);
-    fetch('https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@568be7e/site/map.svg').then(function (r) { return r.text(); }).then(function (t) { if (/^<svg/.test(t.trim())) ms.querySelector('.mwrap').innerHTML = t; }).catch(function () {});
+    fetch('https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@58241df/site/map.svg').then(function (r) { return r.text(); }).then(function (t) { if (/^<svg/.test(t.trim())) ms.querySelector('.mwrap').innerHTML = t; }).catch(function () {});
     (function () {
       var sl = [].slice.call(hero.querySelectorAll('.sl')), cur = 0, timer;
       function size() { var n = sl.length, w = hero.clientWidth - 24 - 10 * (n - 1); hero.style.setProperty('--ow', (w * 0.75) + 'px'); hero.style.setProperty('--g', 3 * (n - 1)); }
