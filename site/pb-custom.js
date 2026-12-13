@@ -578,3 +578,45 @@
   }
   run(); setInterval(run, 800);
 })();
+
+/* فتح صفحة المنتج: يطلع لأول الصفحة (الصورة) فورًا + دخول ناعم + صورة راونديد */
+(function () {
+  if (window.__pbRoute) return; window.__pbRoute = 1;
+  var st = document.createElement('style');
+  st.textContent = '@keyframes pbPgFade{from{opacity:0}to{opacity:1}}@keyframes pbPgImg{from{opacity:0;transform:translate3d(0,22px,0) scale(.97)}to{opacity:1;transform:none}}@keyframes pbPgUp{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}'
+    + 'html.pb-enter main{animation:pbPgFade .35s ease both}'
+    + 'html.pb-enter .details-slider{animation:pbPgImg .6s cubic-bezier(.2,.75,.25,1) both}'
+    + 'html.pb-enter main h1{animation:pbPgUp .55s cubic-bezier(.2,.75,.25,1) .08s both}'
+    + '@media(prefers-reduced-motion:reduce){html.pb-enter main,html.pb-enter .details-slider,html.pb-enter main h1{animation:none}}'
+    + '.details-slider .swiper{border-radius:28px!important;overflow:hidden!important;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}'
+    + '@media(max-width:768px){.details-slider{display:block;padding:10px 10px 0!important;box-sizing:border-box}.details-slider .swiper{border-radius:26px!important}}';
+  document.head.appendChild(st);
+  function isP(p) { return /\/p\d+\/?$/.test(p); }
+  function toTop() {
+    if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (e) {}
+    window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
+  }
+  function enter() {
+    var h = document.documentElement; h.classList.remove('pb-enter'); void h.offsetWidth; h.classList.add('pb-enter');
+    clearTimeout(enter.t); enter.t = setTimeout(function () { h.classList.remove('pb-enter'); }, 800);
+  }
+  var last = location.pathname;
+  function onRoute(pop) {
+    var p = location.pathname; if (p === last) return; last = p;
+    if (!isP(p)) return;
+    var oldH = (document.querySelector('main h1') || {}).textContent || '';
+    if (!pop) toTop();
+    var n = 0;
+    (function w() {
+      var h1 = document.querySelector('main h1'), ok = h1 && h1.textContent !== oldH && document.querySelector('.details-slider');
+      if (ok || n++ > 90) { if (!pop) toTop(); enter(); return; }
+      requestAnimationFrame(w);
+    })();
+  }
+  ['pushState', 'replaceState'].forEach(function (k) {
+    var o = history[k];
+    history[k] = function () { var r = o.apply(this, arguments); setTimeout(function () { onRoute(false); }, 0); return r; };
+  });
+  addEventListener('popstate', function () { setTimeout(function () { onRoute(true); }, 0); });
+  if (isP(location.pathname)) { if (!location.hash) toTop(); enter(); }
+})();
