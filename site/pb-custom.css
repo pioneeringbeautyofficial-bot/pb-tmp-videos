@@ -594,3 +594,14 @@ html.dark #pb-acc .sl-map h3,html.dark #pb-acc .sl-map .mp,html.dark #pb-acc .sl
 html.dark #pb-acc .sl-map .wa{background:rgba(255,255,255,.08);border-color:var(--dk-bd);color:var(--dk-tx)!important}
 
 #pb-acc .sl-map.on{cursor:pointer}
+
+/* عنوان قسم المشاكل: منع التداخل مع السطر اللي تحته */
+#pb-chips h2{line-height:1.4!important;margin:0 0 8px!important;padding-bottom:2px}
+#pb-chips .sub{line-height:1.6;position:relative;z-index:1}
+/* اختيار المنتج داخل لوحة الحل */
+#pb-chips .pp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#pb-chips .pp button{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--pb-ink,#1E3A3C);background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(30,58,60,.08),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);transition:background .3s,color .3s,box-shadow .3s}
+#pb-chips .pp button.on{background:#02747C;color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 6px 18px rgba(2,116,124,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+html.dark #pb-chips .pp button{color:var(--dk-tx)!important;background:rgba(255,255,255,.06)!important;border-color:var(--dk-bd)!important;box-shadow:none!important}
+html.dark #pb-chips .pp button.on{background:#02747C!important;color:#fff!important}
+@media(max-width:768px){#pb-chips .pp{justify-content:center}}

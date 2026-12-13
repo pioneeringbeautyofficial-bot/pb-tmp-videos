@@ -237,6 +237,10 @@
     thermal: { href: '/ar/proojon-thermal-matiz-progress/p157593386', title: 'بروتين ثرمال', img: 'https://cdn.salla.sa/BrwEml/7d5c0e17-e0ba-4507-8e03-73b34ac7959b-805.6640625x1000-z5lvOejCpX0ZDU5AUDhvDZlkjwFxvpPo6tnILBXB.jpg' },
     botox: { href: '/ar/proojon-b-tox-6/p535162571', title: 'بوتكس 6', img: 'https://cdn.salla.sa/BrwEml/20a8a075-5aca-4d96-8d9f-bca7c62e3c83-805.6640625x1000-h5IyoNiU2i4l4CqridBQrzce9KK0NIx0S2xu49xr.jpg' }
   };
+  P.healthy = { href: '/ar/proojon-healthy-hair/p280527145', title: 'أمبولات هيلثي هير', img: 'https://cdn.salla.sa/BrwEml/e3fe94c8-9c55-4066-ae20-0b498137b75e-402.83203125x500-7RnEdIvhfpf2xICeZVhHwhg1x3fbKxDvSe8Uzpwg.jpg' };
+  P.revita = { href: '/ar/proojon-revita-complex/p493505165', title: 'ريفيتا كومبلكس', img: 'https://cdn.salla.sa/BrwEml/71fdd279-ae35-4dd5-a61c-32464a2e1979-460.0079586152x500-BXBG5X18EiDP9D2vpnhsozIUAMm4jMHquG3GXTC5.jpg' };
+  P.anabolic = { href: '/ar/proojon-magic-anabolic-blue-mask/p538423999', title: 'ماجيك أنابوليك الأزرق', img: 'https://cdn.salla.sa/BrwEml/e311dd26-4832-47a2-9744-29195debf8a3-402.77777777778x500-rQRjyyiyCIP3y0pc1NJ4D3mRa1M3LAhUg7CiIqHx.png' };
+  P.stem = { href: '/ar/proojon-green-apple-stem-cells/p658096330', title: 'أمبولات جرين آبل بالخلايا الجذعية', img: 'https://cdn.salla.sa/BrwEml/5a155e41-37f3-42ae-b065-e9f498c0417a-402.83203125x500-jUsnduDBJWNsFRVDDrzvvYbMmoFUXGk4Gk6jHfOQ.jpg' };
   P.gold = { href: '/ar/-/p1976805872', title: 'ماسك باور جولد', img: 'https://cdn.salla.sa/BrwEml/e84189e7-b10d-44b7-ae16-2e1f410f24fa-402.77777777778x500-XNI6wemI5pVo9753TDpSGMrrDnFIbLlhLwwf5e28.png' };
   function find(k) { return P[k]; }
   /* ضعي هنا روابط صورتي قبل وبعد الحقيقيتين (بموافقة العميلة)، وسيظهر القسم تلقائيًا */
@@ -329,13 +333,23 @@
       });
       probBlock.style.display = 'none';
     }
+    var D = {
+      vita: 'بخاخ للفروة بالمنثول والشاي الأخضر والفيتامينات، يساعد على تقليل الدهون والشعر الساقط.',
+      healthy: 'أمبولات بإكليل الجبل والبانثينول وحمض الهيالورونيك، تنشّط الفروة وتقوّي البصيلات وتحفّز نمو الشعر.',
+      detox: 'شامبو وماسك بالنعناع والشاي الأخضر يزيلان القشرة والدهون وبقايا الحنة والصبغة.',
+      revita: 'بلسم بخاخ يُترك على الشعر، يفك التشابك فورًا ويقلل الهيشان ويحمي من حرارة السشوار.',
+      anabolic: 'ماسك بزيت التين الشوكي والبروتين، يرطّب بعمق ويرمّم الشعر بعد الصبغة وسحب اللون.',
+      stem: 'أمبولات بخلايا التفاح الأخضر الجذعية، تغذّي البصيلات وتمنح الشعر نعومة ولمعان.',
+      botox: 'بوتكس يفرد مع كثافة وحجم للشعر التالف والمجعّد.'
+    };
+    var NAME = { vita: 'فيتا شاين', healthy: 'هيلثي هير', anabolic: 'أنابوليك', stem: 'خلايا جذعية' };
     var T = [
-      ['تساقط الشعر', find('vita'), 'بخاخ للفروة بالمنثول والشاي الأخضر والفيتامينات، يساعد على تقليل الدهون والشعر الساقط.'],
-      ['قشرة وترسبات', find('detox'), 'شامبو وماسك بالنعناع والشاي الأخضر يزيلان القشرة والدهون وبقايا الحنة والصبغة.'],
-      ['جفاف وهيشان', find('argan'), 'سيروم مركز لتغذية الشعر الجاف ومنحه لمعانًا.'],
-      ['شعر مصبوغ', find('thermal'), 'بروتين حراري يفرد الشعر ويساعد على حماية لون الصبغة.'],
-      ['تالف ومجعّد', find('botox'), 'بوتكس يفرد مع كثافة وحجم للشعر التالف والمجعّد.']
-    ].filter(function (t) { return t[1]; });
+      ['تساقط الشعر', ['vita', 'healthy']],
+      ['قشرة وترسبات', ['detox']],
+      ['جفاف وهيشان', ['revita']],
+      ['شعر مصبوغ', ['anabolic', 'stem']],
+      ['تالف ومجعّد', ['botox']]
+    ].map(function (t) { return [t[0], t[1].filter(function (k) { return P[k]; })]; }).filter(function (t) { return t[1].length; });
     function iconFor(label) {
       var k = label.replace(/^شعر\s*/, '').replace(/\s/g, '');
       if (icons[k]) return icons[k];
@@ -343,7 +357,7 @@
       return m ? icons[m] : '';
     }
     var chips = el('<section id="pb-chips"><h2>شعرك يعاني من وش؟</h2><div class="sub">اختاري مشكلتك ويظهر لك الحل</div><div class="row"></div>' +
-      '<div class="panel"><div class="im"><img alt=""></div><div class="tx"><h3></h3><p></p><ol class="steps"></ol><a class="pb-btn" href="#">شوفي المنتج</a></div></div></section>');
+      '<div class="panel"><div class="im"><img alt=""></div><div class="tx"><div class="pp"></div><h3></h3><p></p><ol class="steps"></ol><a class="pb-btn" href="#">شوفي المنتج</a></div></div></section>');
     var row = chips.querySelector('.row'), panel = chips.querySelector('.panel');
     T.forEach(function (t, i) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (i ? '' : ' on');
@@ -353,11 +367,13 @@
       row.appendChild(b);
     });
     var STEPS = {
-      'تساقط الشعر': [['رشّي على الفروة', 'بعد غسل الشعر'], ['دلّكي بلطف', 'لتوزيع المنتج على الفروة'], ['اتركيه من غير شطف', 'وجفّفي الشعر بشكل طبيعي']],
-      'قشرة وترسبات': [['الشامبو', 'دلّكي الفروة واتركيه ١٠ دقائق ثم اشطفي'], ['الماسك', 'اتركيه ٢٠ دقيقة ثم اشطفي جيدًا']],
-      'جفاف وهيشان': [['ضعي بضع قطرات', 'على يديكِ وافركيهما معًا'], ['وزّعيه على الأطراف', 'على أطراف الشعر بالكامل'], ['دلّكي حتى يُمتص', 'ولا تشطفيه']],
-      'شعر مصبوغ': [['ضعي البروتين', 'واتركيه من ٥٠ إلى ٦٠ دقيقة'], ['جففي بالسشوار', 'ثم مرّري المكواة حوالي ١٠ مرات']],
-      'تالف ومجعّد': [['ضعي البوتكس', 'واتركيه من ٤٠ إلى ٦٠ دقيقة'], ['مرّري المكواة', 'من ٦ إلى ١٠ مرات']]
+      vita: [['رشّي على الفروة', 'بعد غسل الشعر'], ['دلّكي بلطف', 'لتوزيع المنتج على الفروة'], ['اتركيه من غير شطف', 'وجفّفي الشعر بشكل طبيعي']],
+      healthy: [['ضعي كمية صغيرة', 'على الفروة بعد الغسل والتنشيف بالمنشفة'], ['دلّكي الفروة بلطف', 'لمدة ٢ إلى ٣ دقائق'], ['اتركيه من غير شطف', 'ويمكن استخدامه مع الديرما بن']],
+      detox: [['الشامبو', 'دلّكي الفروة واتركيه ١٠ دقائق ثم اشطفي'], ['الماسك', 'اتركيه ٢٠ دقيقة ثم اشطفي جيدًا']],
+      revita: [['رشّيه على شعر نظيف ورطب', 'بعد الشامبو'], ['وزّعيه على الطول والأطراف', 'بالتساوي'], ['اتركيه من غير شطف', 'وصفّفي بالسشوار أو خليه ينشف طبيعي']],
+      anabolic: [['وزّعي الماسك', 'على الشعر والفروة بعد الشامبو'], ['اتركيه من ٢٠ إلى ٤٠ دقيقة', 'مع تغطية الشعر'], ['اشطفيه بماء فاتر', 'ثم جففي بالسشوار']],
+      stem: [['امزجي ٥ سم من المنتج', 'مع ٥٠ مل ماء بارد'], ['وزّعيه على الفروة والشعر', 'مع تدليك لطيف'], ['اتركيه ٤٠ دقيقة', 'ثم اشطفي مع إبقاء ١٠٪ تقريبًا']],
+      botox: [['ضعي البوتكس', 'واتركيه من ٤٠ إلى ٦٠ دقيقة'], ['مرّري المكواة', 'من ٦ إلى ١٠ مرات']]
     };
     var ul = chips.querySelector('.steps');
     /* الخطوات تضيء مع التمرير */
@@ -378,12 +394,24 @@
       ul.innerHTML = s.map(function (x) { return '<li>' + x[0] + '<small>' + x[1] + '</small></li>'; }).join('');
       lightStep();
     }
-    function show(i) {
-      var t = T[i]; panel.classList.add('sw');
+    var pp = chips.querySelector('.pp');
+    function fill(k) {
+      var pr = P[k]; panel.classList.add('sw');
+      pp.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); });
       setTimeout(function () {
-        panel.querySelector('img').src = t[1].img; panel.style.setProperty('--pbg', 'url("' + t[1].img + '")'); panel.querySelector('h3').textContent = t[1].title;
-        panel.querySelector('p').textContent = t[2]; panel.querySelector('a').href = t[1].href; panel.classList.remove('sw'); fillSteps(t[0]);
+        panel.querySelector('img').src = pr.img; panel.style.setProperty('--pbg', 'url("' + pr.img + '")'); panel.querySelector('h3').textContent = pr.title;
+        panel.querySelector('p').textContent = D[k] || ''; panel.querySelector('a.pb-btn').href = pr.href; panel.classList.remove('sw'); fillSteps(k);
       }, 260);
+    }
+    function show(i) {
+      var ks = T[i][1]; pp.innerHTML = '';
+      pp.style.display = ks.length > 1 ? '' : 'none';
+      if (ks.length > 1) ks.forEach(function (k) {
+        var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = NAME[k] || P[k].title;
+        b.onclick = function () { if (!b.classList.contains('on')) fill(k); };
+        pp.appendChild(b);
+      });
+      fill(ks[0]);
     }
     if (T.length) { container.insertBefore(chips, heroBlock); show(0); }
 
