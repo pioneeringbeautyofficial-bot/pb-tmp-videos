@@ -402,7 +402,7 @@
       var pr = P[k]; panel.classList.add('sw');
       pp.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); });
       setTimeout(function () {
-        panel.querySelector('img').src = pr.img; panel.style.setProperty('--pbg', 'url("' + pr.img + '")'); panel.querySelector('h3').textContent = pr.title;
+        var pim = panel.querySelector('img'); pim.src = pr.img.replace(/\/BrwEml\/[0-9a-f-]{36}-[\d.]+x[\d.]+-/, '/BrwEml/'); pim.onerror = function () { pim.onerror = null; pim.src = pr.img; }; panel.style.setProperty('--pbg', 'url("' + pr.img + '")'); panel.querySelector('h3').textContent = pr.title;
         panel.querySelector('p').textContent = D[k] || ''; panel.querySelector('a.pb-btn').href = pr.href; panel.classList.remove('sw'); fillSteps(k);
       }, 260);
     }
