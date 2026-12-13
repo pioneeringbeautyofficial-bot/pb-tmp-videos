@@ -629,7 +629,7 @@
   st.textContent = '#pb-ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);width:28px;height:28px;margin-left:-14px;z-index:0;pointer-events:none;opacity:0}'
     + '#pb-ptr line{stroke:#8E8E93;stroke-width:2.6;stroke-linecap:round}html.dark #pb-ptr line{stroke:#AEAEB2}'
     + '#pb-ptr.go svg{animation:pbIosSpin .8s steps(8) infinite}@keyframes pbIosSpin{to{transform:rotate(360deg)}}'
-    + 'html.pb-ptr-on body{overscroll-behavior-y:none}';
+    + 'html,body{overscroll-behavior-y:none}';
   document.head.appendChild(st);
   var NS = 'http://www.w3.org/2000/svg', el = document.createElement('div'); el.id = 'pb-ptr';
   var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 28 28'); svg.style.width = svg.style.height = '28px';
@@ -660,8 +660,11 @@
     if (y0 === null) return;
     var dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
     if (!on) {
-      if (dy > 6 && dy > dx * 1.5 && window.scrollY <= 0) { on = true; mv = movers(); document.documentElement.classList.add('pb-ptr-on'); }
-      else if (dy < 0 || dx > 12) { y0 = null; return; } else return;
+      if (dy > 0 && dy >= dx && window.scrollY <= 0) {
+        if (e.cancelable) e.preventDefault();
+        if (dy < 3) return;
+        on = true; mv = movers(); document.documentElement.classList.add('pb-ptr-on');
+      } else { y0 = null; return; }
     }
     d = Math.max(0, dy) * .55 / (1 + Math.max(0, dy) / 700);
     paint(d, false);

@@ -299,7 +299,7 @@ html.lenis{scroll-behavior:auto!important}
 
 /* أي قائمة منسدلة على الكمبيوتر */
 .s-user-menu-dropdown,.s-dropdown,.s-dropdown-menu,[class*="dropdown-menu"],[class*="submenu"],[class*="sub-menu"]{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.85)!important;border-radius:20px!important;box-shadow:0 18px 44px rgba(30,58,60,.16)!important}
-html.dark .s-modal-body,html.dark .site-nav-drawer,html.dark .bottom-sheet{background:rgba(20,32,34,.6)!important;border-color:rgba(255,255,255,.12)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-modal-body,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet{background:rgba(20,32,34,.6)!important;border-color:rgba(255,255,255,.12)!important}
 
 .s-search-panel [class*=title],.s-search-panel h3,.s-search-panel h4,.s-search-panel p,.s-search-panel span{color:#1E3A3C}
 
@@ -442,101 +442,101 @@ html[dir=ltr] .s-modal-body .s-modal-close{left:auto!important;right:14px!import
 /* لما نافذة الإضافة للسلة ظاهرة، الإشعار الصغير المكرر يستخبى */
 body:has(.s-add-product-toast--visible) li.group.shadow-2xl.rounded-xl{display:none!important}
 /* ===================== الوضع الداكن: زجاج غامق بلمسة تركواز وكلام فاتح ===================== */
-html.dark{--dk-tx:#EAF5F5;--dk-mu:#A9CDCF;--dk-ac:#7FD3D8;--dk-bd:rgba(159,211,214,.22);--dk-div:rgba(159,211,214,.14);--dk-glass:radial-gradient(120% 70% at 90% 0%,rgba(127,211,216,.14),rgba(127,211,216,0) 60%),linear-gradient(160deg,rgba(2,116,124,.30),rgba(10,26,28,.66) 58%,rgba(2,116,124,.16));--dk-sh:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.25)}
+:is(html.dark,html[data-color-scheme="dark"]){--dk-tx:#EAF5F5;--dk-mu:#A9CDCF;--dk-ac:#7FD3D8;--dk-bd:rgba(159,211,214,.22);--dk-div:rgba(159,211,214,.14);--dk-glass:radial-gradient(120% 70% at 90% 0%,rgba(127,211,216,.14),rgba(127,211,216,0) 60%),linear-gradient(160deg,rgba(2,116,124,.30),rgba(10,26,28,.66) 58%,rgba(2,116,124,.16));--dk-sh:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.25)}
 /* الهيدر والشريط اللي تحت */
-html.dark .site-header__bar{background:rgba(14,28,30,.55)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
-html.dark .site-header__bar a,html.dark .site-header__bar button,html.dark .site-header__bar svg,html.dark .site-header__bar i{color:var(--dk-tx)!important}
-html.dark .mobile-bottom-bar .pb-glass,html.dark .mobile-bottom-bar.pb-glass{background:rgba(14,28,30,.58)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
-html.dark .mobile-bottom-bar__item:not(.is-active),html.dark .mobile-bottom-bar__item:not(.is-active) *{color:#CFE6E7!important}
-html.dark .mobile-bottom-bar__item.is-active{background-color:#02747C!important}
-html.dark .mobile-bottom-bar__item.is-active,html.dark .mobile-bottom-bar__item.is-active *{color:#fff!important}
-html.dark .pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active,html.dark .pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active *{color:var(--dk-ac)!important}
-html.dark .pb-lens{background:linear-gradient(180deg,rgba(127,211,216,.22),rgba(2,116,124,.18))!important;border-color:rgba(159,211,214,.35)!important}
-html.dark .mobile-page-title{background:rgba(14,28,30,.6)!important;border-bottom-color:var(--dk-div)!important}
-html.dark .mobile-page-title,html.dark .mobile-page-title *{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .site-header__bar{background:rgba(14,28,30,.55)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .site-header__bar a,:is(html.dark,html[data-color-scheme="dark"]) .site-header__bar button,:is(html.dark,html[data-color-scheme="dark"]) .site-header__bar svg,:is(html.dark,html[data-color-scheme="dark"]) .site-header__bar i{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .mobile-bottom-bar .pb-glass,:is(html.dark,html[data-color-scheme="dark"]) .mobile-bottom-bar.pb-glass{background:rgba(14,28,30,.58)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .mobile-bottom-bar__item:not(.is-active),:is(html.dark,html[data-color-scheme="dark"]) .mobile-bottom-bar__item:not(.is-active) *{color:#CFE6E7!important}
+:is(html.dark,html[data-color-scheme="dark"]) .mobile-bottom-bar__item.is-active{background-color:#02747C!important}
+:is(html.dark,html[data-color-scheme="dark"]) .mobile-bottom-bar__item.is-active,:is(html.dark,html[data-color-scheme="dark"]) .mobile-bottom-bar__item.is-active *{color:#fff!important}
+:is(html.dark,html[data-color-scheme="dark"]) .pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active,:is(html.dark,html[data-color-scheme="dark"]) .pb-dropbar.pb-lifted .mobile-bottom-bar__item.is-active *{color:var(--dk-ac)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .pb-lens{background:linear-gradient(180deg,rgba(127,211,216,.22),rgba(2,116,124,.18))!important;border-color:rgba(159,211,214,.35)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .mobile-page-title{background:rgba(14,28,30,.6)!important;border-bottom-color:var(--dk-div)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .mobile-page-title,:is(html.dark,html[data-color-scheme="dark"]) .mobile-page-title *{color:var(--dk-tx)!important}
 /* عناوين أقسام الرئيسية */
-html.dark #pb-chips h2,html.dark #pb-ba h2,html.dark #pb-rail h2{color:var(--dk-tx)!important}
-html.dark #pb-chips .sub,html.dark #pb-ba .sub{color:var(--dk-mu)!important;opacity:1!important}
-html.dark #pb-ba .sub b{color:var(--dk-ac)!important}
-html.dark #pb-acc .sl{background:#0E1C1E!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips h2,:is(html.dark,html[data-color-scheme="dark"]) #pb-ba h2,:is(html.dark,html[data-color-scheme="dark"]) #pb-rail h2{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .sub,:is(html.dark,html[data-color-scheme="dark"]) #pb-ba .sub{color:var(--dk-mu)!important;opacity:1!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-ba .sub b{color:var(--dk-ac)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-acc .sl{background:#0E1C1E!important}
 /* شعرك يعاني من وش؟ */
-html.dark #pb-chips .chip{background:rgba(14,28,30,.6)!important;color:var(--dk-tx)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
-html.dark #pb-chips .chip.on{background:linear-gradient(180deg,rgba(2,116,124,.95),rgba(2,96,104,.9))!important;color:#fff!important}
-html.dark #pb-chips .panel{background:rgba(10,24,26,.5)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
-html.dark #pb-chips .panel::after{background:linear-gradient(135deg,rgba(10,24,26,.72),rgba(10,24,26,.5) 45%,rgba(10,24,26,.7))!important}
-html.dark #pb-chips .panel,html.dark #pb-chips .panel h3,html.dark #pb-chips .panel p{color:var(--dk-tx)!important}
-html.dark #pb-chips .panel .im{background:#1A2A2C!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .chip{background:rgba(14,28,30,.6)!important;color:var(--dk-tx)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .chip.on{background:linear-gradient(180deg,rgba(2,116,124,.95),rgba(2,96,104,.9))!important;color:#fff!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .panel{background:rgba(10,24,26,.5)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .panel::after{background:linear-gradient(135deg,rgba(10,24,26,.72),rgba(10,24,26,.5) 45%,rgba(10,24,26,.7))!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .panel,:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .panel h3,:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .panel p{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .panel .im{background:#1A2A2C!important}
 /* آراء العملاء */
-html.dark #pb-rv .rv{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
-html.dark #pb-rv .rv p{color:var(--dk-tx)!important}
-html.dark #pb-rv .rv small{color:var(--dk-mu)!important;opacity:1!important}
-html.dark #pb-rv .rv i{background:#02747C!important}
-html.dark #pb-rv .dots b{background:rgba(127,211,216,.35)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-rv .rv{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-rv .rv p{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-rv .rv small{color:var(--dk-mu)!important;opacity:1!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-rv .rv i{background:#02747C!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-rv .dots b{background:rgba(127,211,216,.35)!important}
 /* قبل وبعد */
-html.dark #pb-ba .prod{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important;color:var(--dk-tx)!important}
-html.dark #pb-ba .prod small,html.dark #pb-ba .prod .tx span{color:var(--dk-mu)!important;opacity:1!important}
-html.dark #pb-ba .prod img{background:#1A2A2C!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-ba .prod{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-ba .prod small,:is(html.dark,html[data-color-scheme="dark"]) #pb-ba .prod .tx span{color:var(--dk-mu)!important;opacity:1!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-ba .prod img{background:#1A2A2C!important}
 /* اكتشفي منتجك */
-html.dark #pb-rail .nav button{background:rgba(14,28,30,.7)!important;color:var(--dk-ac)!important;border-color:var(--dk-bd)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-rail .nav button{background:rgba(14,28,30,.7)!important;color:var(--dk-ac)!important;border-color:var(--dk-bd)!important}
 /* كروت المنتجات */
-html.dark .s-product-card-vertical{background:#0F1E20!important}
-html.dark .s-product-card-vertical .s-product-card-content{background:linear-gradient(180deg,rgba(12,26,28,.25) 0,rgba(12,26,28,.72) 40px,rgba(12,26,28,.9) 100%)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
-html.dark .s-product-card-vertical .s-product-card-content-title,html.dark .s-product-card-vertical .s-product-card-content-title a,html.dark .s-product-card-vertical [class*=content-title]{color:var(--dk-tx)!important}
-html.dark .s-product-card-vertical .s-product-card-price,html.dark .s-product-card-vertical [class*=price],html.dark .s-product-card-vertical [class*=price] *{color:var(--dk-tx)!important}
-html.dark .s-product-card-vertical .s-product-card-wishlist-btn{background:rgba(14,28,30,.7)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
-html.dark .s-button-primary{background:linear-gradient(180deg,rgba(18,140,148,.95),rgba(2,100,108,.95))!important;border-color:transparent!important}
-html.dark .s-button-primary,html.dark .s-button-primary *{color:#fff!important}
-html.dark .account-sheet__login{background:linear-gradient(180deg,rgba(18,140,148,.95),rgba(2,100,108,.95))!important;color:#fff!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical{background:#0F1E20!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-content{background:linear-gradient(180deg,rgba(12,26,28,.25) 0,rgba(12,26,28,.72) 40px,rgba(12,26,28,.9) 100%)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-content-title,:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-content-title a,:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical [class*=content-title]{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-price,:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical [class*=price],:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical [class*=price] *{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-wishlist-btn{background:rgba(14,28,30,.7)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-button-primary{background:linear-gradient(180deg,rgba(18,140,148,.95),rgba(2,100,108,.95))!important;border-color:transparent!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-button-primary,:is(html.dark,html[data-color-scheme="dark"]) .s-button-primary *{color:#fff!important}
+:is(html.dark,html[data-color-scheme="dark"]) .account-sheet__login{background:linear-gradient(180deg,rgba(18,140,148,.95),rgba(2,100,108,.95))!important;color:#fff!important}
 /* شريط الشراء في صفحة المنتج */
-html.dark .sticky-product-bar.sticky-product-bar{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important;color:var(--dk-tx)!important}
-html.dark .sticky-product-bar *:not(.s-button-primary):not(.s-button-primary *):not(.s-quantity-input-button):not(.s-quantity-input-button *){color:var(--dk-tx)!important}
-html.dark .sticky-product-bar .s-quantity-input-container{background:rgba(255,255,255,.06)!important;border-color:var(--dk-bd)!important}
-html.dark .sticky-product-bar .s-quantity-input-container input{color:var(--dk-tx)!important;background:transparent!important}
-html.dark .sticky-product-bar .s-fast-checkout-button{background:rgba(255,255,255,.06)!important;border-color:rgba(127,211,216,.45)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .sticky-product-bar.sticky-product-bar{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .sticky-product-bar *:not(.s-button-primary):not(.s-button-primary *):not(.s-quantity-input-button):not(.s-quantity-input-button *){color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .sticky-product-bar .s-quantity-input-container{background:rgba(255,255,255,.06)!important;border-color:var(--dk-bd)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .sticky-product-bar .s-quantity-input-container input{color:var(--dk-tx)!important;background:transparent!important}
+:is(html.dark,html[data-color-scheme="dark"]) .sticky-product-bar .s-fast-checkout-button{background:rgba(255,255,255,.06)!important;border-color:rgba(127,211,216,.45)!important}
 /* السلة */
-html.dark body.cart main .cart-item,html.dark body.cart main .shadow-default{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
-html.dark body.cart main .shadow-default form,html.dark body.cart main .shadow-default .border-t,html.dark body.cart main .shadow-default .border-b,html.dark body.cart main .cart-item{border-color:var(--dk-div)!important}
-html.dark body.cart main .form-input{background:rgba(255,255,255,.07)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
-html.dark body.cart main .form-input::placeholder{color:var(--dk-mu)!important;opacity:1}
-html.dark body.cart main .s-quantity-input-container{background:rgba(255,255,255,.06)!important;border-color:var(--dk-bd)!important}
-html.dark body.cart main .s-quantity-input-container input{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) body.cart main .cart-item,:is(html.dark,html[data-color-scheme="dark"]) body.cart main .shadow-default{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
+:is(html.dark,html[data-color-scheme="dark"]) body.cart main .shadow-default form,:is(html.dark,html[data-color-scheme="dark"]) body.cart main .shadow-default .border-t,:is(html.dark,html[data-color-scheme="dark"]) body.cart main .shadow-default .border-b,:is(html.dark,html[data-color-scheme="dark"]) body.cart main .cart-item{border-color:var(--dk-div)!important}
+:is(html.dark,html[data-color-scheme="dark"]) body.cart main .form-input{background:rgba(255,255,255,.07)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) body.cart main .form-input::placeholder{color:var(--dk-mu)!important;opacity:1}
+:is(html.dark,html[data-color-scheme="dark"]) body.cart main .s-quantity-input-container{background:rgba(255,255,255,.06)!important;border-color:var(--dk-bd)!important}
+:is(html.dark,html[data-color-scheme="dark"]) body.cart main .s-quantity-input-container input{color:var(--dk-tx)!important}
 /* النوافذ والبحث */
-html.dark .s-modal-body{background:rgba(12,24,26,.72)!important;color:var(--dk-tx)!important;border-color:var(--dk-bd)!important;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
-html.dark .s-search-input{background:rgba(255,255,255,.07)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
-html.dark .s-search-input::placeholder{color:var(--dk-mu)!important}
-html.dark .s-search-input:focus{background:rgba(255,255,255,.1)!important}
-html.dark .s-search-idle-category-chip,html.dark .s-search-product,html.dark .s-search-result-item{background:rgba(255,255,255,.06)!important;border-color:var(--dk-div)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-modal-body{background:rgba(12,24,26,.72)!important;color:var(--dk-tx)!important;border-color:var(--dk-bd)!important;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-search-input{background:rgba(255,255,255,.07)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-search-input::placeholder{color:var(--dk-mu)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-search-input:focus{background:rgba(255,255,255,.1)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-search-idle-category-chip,:is(html.dark,html[data-color-scheme="dark"]) .s-search-product,:is(html.dark,html[data-color-scheme="dark"]) .s-search-result-item{background:rgba(255,255,255,.06)!important;border-color:var(--dk-div)!important;color:var(--dk-tx)!important}
 /* زرار الإكس */
-html.dark .s-modal-close,html.dark .bottom-sheet__close,html.dark .site-nav-drawer__close{background:rgba(255,255,255,.08)!important;border-color:var(--dk-bd)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important;color:var(--dk-tx)!important}
-html.dark .bottom-sheet__close svg,html.dark .site-nav-drawer__close svg{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-modal-close,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet__close,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer__close{background:rgba(255,255,255,.08)!important;border-color:var(--dk-bd)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet__close svg,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer__close svg{color:var(--dk-tx)!important}
 /* القوايم: حسابي، الأقسام، الروابط المهمة */
-html.dark .bottom-sheet__title,html.dark .bottom-sheet__head *{color:var(--dk-tx)!important}
-html.dark .bottom-sheet .account-sheet__user-menu-card,html.dark .bottom-sheet .account-sheet__login-card,html.dark .bottom-sheet .account-sheet__list,html.dark .bottom-sheet .store-footer--sheet .store-footer__brand,html.dark .bottom-sheet .store-footer--sheet .store-footer__bottom,html.dark .site-nav-drawer .site-nav-drawer__list,html.dark .important-links-sheet .s-menu-footer-list{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
-html.dark .bottom-sheet .account-sheet__list>*+*,html.dark .site-nav-drawer .site-nav-drawer__list>li+li,html.dark .important-links-sheet .s-menu-footer-item,html.dark .bottom-sheet .account-sheet__user-menu li,html.dark .bottom-sheet .account-sheet__user-menu a,html.dark .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item{border-color:var(--dk-div)!important}
-html.dark .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-link,html.dark .bottom-sheet .account-sheet__list-label,html.dark .bottom-sheet .account-sheet__contact-label,html.dark .bottom-sheet .account-sheet__login-title,html.dark .site-nav-drawer .site-nav-drawer__link,html.dark .important-links-sheet .s-menu-footer-item,html.dark .bottom-sheet .store-footer--sheet .store-footer__bottom,html.dark .bottom-sheet .store-footer--sheet .store-footer__bottom *,html.dark .bottom-sheet .store-footer--sheet .store-footer__brand,html.dark .site-nav-drawer__loc,html.dark .site-nav-drawer__loc *{color:var(--dk-tx)!important}
-html.dark .bottom-sheet .account-sheet__list-value,html.dark .bottom-sheet .account-sheet__contact-value{color:var(--dk-mu)!important}
-html.dark .bottom-sheet .account-sheet__list-icon,html.dark .bottom-sheet .account-sheet__list-chevron,html.dark .bottom-sheet .account-sheet__contact-item>i,html.dark .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-prefix,html.dark .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-link:after,html.dark .site-nav-drawer .site-nav-drawer__link svg,html.dark .important-links-sheet .s-menu-footer-item svg,html.dark .important-links-sheet .s-menu-footer-item i{color:var(--dk-ac)!important}
-html.dark .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-logout .s-user-menu-dropdown-item-link,html.dark .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-logout .s-user-menu-dropdown-item-prefix{color:#FF7A6E!important}
+:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet__title,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet__head *{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu-card,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__login-card,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__list,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .store-footer--sheet .store-footer__brand,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .store-footer--sheet .store-footer__bottom,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer .site-nav-drawer__list,:is(html.dark,html[data-color-scheme="dark"]) .important-links-sheet .s-menu-footer-list{background:var(--dk-glass)!important;border-color:var(--dk-bd)!important;box-shadow:var(--dk-sh)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__list>*+*,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer .site-nav-drawer__list>li+li,:is(html.dark,html[data-color-scheme="dark"]) .important-links-sheet .s-menu-footer-item,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu li,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu a,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item{border-color:var(--dk-div)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-link,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__list-label,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__contact-label,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__login-title,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer .site-nav-drawer__link,:is(html.dark,html[data-color-scheme="dark"]) .important-links-sheet .s-menu-footer-item,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .store-footer--sheet .store-footer__bottom,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .store-footer--sheet .store-footer__bottom *,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .store-footer--sheet .store-footer__brand,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer__loc,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer__loc *{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__list-value,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__contact-value{color:var(--dk-mu)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__list-icon,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__list-chevron,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__contact-item>i,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-prefix,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-link:after,:is(html.dark,html[data-color-scheme="dark"]) .site-nav-drawer .site-nav-drawer__link svg,:is(html.dark,html[data-color-scheme="dark"]) .important-links-sheet .s-menu-footer-item svg,:is(html.dark,html[data-color-scheme="dark"]) .important-links-sheet .s-menu-footer-item i{color:var(--dk-ac)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-logout .s-user-menu-dropdown-item-link,:is(html.dark,html[data-color-scheme="dark"]) .bottom-sheet .account-sheet__user-menu .s-user-menu-dropdown-item-logout .s-user-menu-dropdown-item-prefix{color:#FF7A6E!important}
 /* رسالة الإضافة للسلة */
-html.dark .s-add-product-toast{background:var(--dk-glass)!important;background-color:rgba(10,24,26,.6)!important;border-color:var(--dk-bd)!important;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)!important}
-html.dark .s-add-product-toast__title,html.dark .s-add-product-toast__name,html.dark .s-add-product-toast__price,html.dark .s-add-product-toast__price *{color:var(--dk-tx)!important}
-html.dark .s-add-product-toast__close i{color:var(--dk-ac)!important}
-html.dark .s-add-product-toast__divider{background:var(--dk-div)!important}
-html.dark .s-add-product-toast__image{background:#1A2A2C!important;border-color:var(--dk-bd)!important}
-html.dark .s-add-product-toast__button--outline{background:rgba(255,255,255,.07)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
-html.dark .s-add-product-toast__button--outline *{color:var(--dk-tx)!important}
-html.dark li.group.shadow-2xl.rounded-xl{background:rgba(12,24,26,.75)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
-html.dark salla-add-product-button:not([product-status="sale"]) button{background:rgba(255,255,255,.07)!important;color:var(--dk-mu)!important;border:1px solid var(--dk-bd)!important}
-html.dark salla-add-product-button:not([product-status="sale"]) button *{color:var(--dk-mu)!important}
-html.dark .s-search-idle-category-name,html.dark .s-search-modal [class*=title],html.dark .s-search-modal [class*=name]{color:var(--dk-tx)!important}
-html.dark .s-search-idle-category-count{color:var(--dk-mu)!important}
-html.dark .s-search-panel [class*=title],html.dark .s-search-panel h3,html.dark .s-search-panel h4,html.dark .s-search-panel p,html.dark .s-search-panel span{color:var(--dk-tx)!important}
-html.dark .s-search-panel .s-search-idle-category-count{color:var(--dk-mu)!important}
-html.dark .s-quantity-input-increase-button{background:#02747C!important;color:#fff!important}
-html.dark .s-quantity-input-increase-button *{color:#fff!important}
-html.dark .s-quantity-input-decrease-button{background:rgba(255,255,255,.08)!important;color:var(--dk-mu)!important}
-html.dark .s-quantity-input-increase-button svg,html.dark .s-quantity-input-increase-button path{fill:#fff!important}
-html.dark .s-quantity-input-decrease-button svg,html.dark .s-quantity-input-decrease-button path{fill:var(--dk-mu)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast{background:var(--dk-glass)!important;background-color:rgba(10,24,26,.6)!important;border-color:var(--dk-bd)!important;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__title,:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__name,:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__price,:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__price *{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__close i{color:var(--dk-ac)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__divider{background:var(--dk-div)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__image{background:#1A2A2C!important;border-color:var(--dk-bd)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__button--outline{background:rgba(255,255,255,.07)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-add-product-toast__button--outline *{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) li.group.shadow-2xl.rounded-xl{background:rgba(12,24,26,.75)!important;border-color:var(--dk-bd)!important;color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) salla-add-product-button:not([product-status="sale"]) button{background:rgba(255,255,255,.07)!important;color:var(--dk-mu)!important;border:1px solid var(--dk-bd)!important}
+:is(html.dark,html[data-color-scheme="dark"]) salla-add-product-button:not([product-status="sale"]) button *{color:var(--dk-mu)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-search-idle-category-name,:is(html.dark,html[data-color-scheme="dark"]) .s-search-modal [class*=title],:is(html.dark,html[data-color-scheme="dark"]) .s-search-modal [class*=name]{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-search-idle-category-count{color:var(--dk-mu)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-search-panel [class*=title],:is(html.dark,html[data-color-scheme="dark"]) .s-search-panel h3,:is(html.dark,html[data-color-scheme="dark"]) .s-search-panel h4,:is(html.dark,html[data-color-scheme="dark"]) .s-search-panel p,:is(html.dark,html[data-color-scheme="dark"]) .s-search-panel span{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-search-panel .s-search-idle-category-count{color:var(--dk-mu)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-quantity-input-increase-button{background:#02747C!important;color:#fff!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-quantity-input-increase-button *{color:#fff!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-quantity-input-decrease-button{background:rgba(255,255,255,.08)!important;color:var(--dk-mu)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-quantity-input-increase-button svg,:is(html.dark,html[data-color-scheme="dark"]) .s-quantity-input-increase-button path{fill:#fff!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-quantity-input-decrease-button svg,:is(html.dark,html[data-color-scheme="dark"]) .s-quantity-input-decrease-button path{fill:var(--dk-mu)!important}
 /* ===== سلايد المقر: خريطة مرسومة بالهوية ===== */
 #pb-acc .sl.on{flex-grow:var(--g,6)}
 #pb-acc .sl-map{--m-bg:#FCF8F4;--m-glow:rgba(159,211,214,.45);background:var(--m-bg)}
@@ -585,13 +585,13 @@ html.dark .s-quantity-input-decrease-button svg,html.dark .s-quantity-input-decr
 }
 #pb-acc .sl-map .go .sh{display:none}
 @media(max-width:768px){#pb-acc .sl-map .go .sh{display:inline}}
-html.dark #pb-acc .sl-map{--m-bg:#0E1C1E;--m-glow:rgba(2,116,124,.35)}
-html.dark .pbmap .r1c{stroke:#16292B}html.dark .pbmap .r1{stroke:#22393C}
-html.dark .pbmap .r3c{stroke:#1F4A4D}html.dark .pbmap .r3{stroke:#2E6266}
-html.dark .pbmap .pbml{fill:#CFE6E7;stroke:#0E1C1E}
-html.dark #pb-acc .sl-map .mcard{background:var(--dk-glass);border-color:var(--dk-bd);color:var(--dk-tx);box-shadow:var(--dk-sh)}
-html.dark #pb-acc .sl-map h3,html.dark #pb-acc .sl-map .mp,html.dark #pb-acc .sl-map .mk{color:var(--dk-ac)}
-html.dark #pb-acc .sl-map .wa{background:rgba(255,255,255,.08);border-color:var(--dk-bd);color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-acc .sl-map{--m-bg:#0E1C1E;--m-glow:rgba(2,116,124,.35)}
+:is(html.dark,html[data-color-scheme="dark"]) .pbmap .r1c{stroke:#16292B}:is(html.dark,html[data-color-scheme="dark"]) .pbmap .r1{stroke:#22393C}
+:is(html.dark,html[data-color-scheme="dark"]) .pbmap .r3c{stroke:#1F4A4D}:is(html.dark,html[data-color-scheme="dark"]) .pbmap .r3{stroke:#2E6266}
+:is(html.dark,html[data-color-scheme="dark"]) .pbmap .pbml{fill:#CFE6E7;stroke:#0E1C1E}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-acc .sl-map .mcard{background:var(--dk-glass);border-color:var(--dk-bd);color:var(--dk-tx);box-shadow:var(--dk-sh)}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-acc .sl-map h3,:is(html.dark,html[data-color-scheme="dark"]) #pb-acc .sl-map .mp,:is(html.dark,html[data-color-scheme="dark"]) #pb-acc .sl-map .mk{color:var(--dk-ac)}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-acc .sl-map .wa{background:rgba(255,255,255,.08);border-color:var(--dk-bd);color:var(--dk-tx)!important}
 
 #pb-acc .sl-map.on{cursor:pointer}
 
@@ -602,8 +602,8 @@ html.dark #pb-acc .sl-map .wa{background:rgba(255,255,255,.08);border-color:var(
 #pb-chips .pp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 #pb-chips .pp button{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--pb-ink,#1E3A3C);background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(30,58,60,.08),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);transition:background .3s,color .3s,box-shadow .3s}
 #pb-chips .pp button.on{background:#02747C;color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 6px 18px rgba(2,116,124,.3),inset 0 1px 0 rgba(255,255,255,.35)}
-html.dark #pb-chips .pp button{color:var(--dk-tx)!important;background:rgba(255,255,255,.06)!important;border-color:var(--dk-bd)!important;box-shadow:none!important}
-html.dark #pb-chips .pp button.on{background:#02747C!important;color:#fff!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .pp button{color:var(--dk-tx)!important;background:rgba(255,255,255,.06)!important;border-color:var(--dk-bd)!important;box-shadow:none!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-chips .pp button.on{background:#02747C!important;color:#fff!important}
 @media(max-width:768px){#pb-chips .pp{justify-content:center}}
 
 /* سلايد الخريطة: حركة ناعمة — الخريطة بعرض ثابت (مش بتتعاد رسمتها مع كل فريم) */
@@ -614,17 +614,17 @@ html.dark #pb-chips .pp button.on{background:#02747C!important;color:#fff!import
 #pb-acc .sl-map.on .pls{animation:pbPulse 2.6s cubic-bezier(.2,.6,.3,1) 1s infinite!important}
 #pb-acc .sl-map.on .pls.p2{animation-delay:2.3s!important}
 #pb-acc .sl-map .mcard{width:min(340px,calc(var(--ow,70vw) * .44))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(160deg,rgba(255,255,255,.93),rgba(252,248,244,.88))!important;will-change:opacity}
-html.dark #pb-acc .sl-map .mcard{background:linear-gradient(160deg,rgba(22,44,47,.94),rgba(12,26,28,.9))!important}
+:is(html.dark,html[data-color-scheme="dark"]) #pb-acc .sl-map .mcard{background:linear-gradient(160deg,rgba(22,44,47,.94),rgba(12,26,28,.9))!important}
 @media(max-width:768px){
 #pb-acc .sl-map.on .pbmap{transform:translate3d(calc(-50% - var(--ow,70vw) * .255),0,0)!important}
 #pb-acc .sl-map .mcard{width:calc(var(--ow,70vw) * .54)!important}
 }
 
 /* الوضع الداكن: نص وصف المنتج (ألوان مكتوبة داخل الوصف نفسه) */
-html.dark .product__description,html.dark .product__description p,html.dark .product__description li,html.dark .product__description h2,html.dark .product__description h3{color:var(--dk-tx)!important}
-html.dark .product__description [style*="color"]{color:var(--dk-tx)!important}
-html.dark .product__description [style*="0, 116, 124"],html.dark .product__description [style*="00747c"],html.dark .product__description [style*="00747C"]{color:var(--dk-ac)!important}
-html.dark .product__description div[style*="background"]{background:rgba(127,211,216,.07)!important;border-color:var(--dk-bd)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .product__description,:is(html.dark,html[data-color-scheme="dark"]) .product__description p,:is(html.dark,html[data-color-scheme="dark"]) .product__description li,:is(html.dark,html[data-color-scheme="dark"]) .product__description h2,:is(html.dark,html[data-color-scheme="dark"]) .product__description h3{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .product__description [style*="color"]{color:var(--dk-tx)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .product__description [style*="0, 116, 124"],:is(html.dark,html[data-color-scheme="dark"]) .product__description [style*="00747c"],:is(html.dark,html[data-color-scheme="dark"]) .product__description [style*="00747C"]{color:var(--dk-ac)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .product__description div[style*="background"]{background:rgba(127,211,216,.07)!important;border-color:var(--dk-bd)!important}
 
 /* صور صفحة المنتج: الارتفاع حسب نسبة الصورة الحقيقية (كان بيتحسب مربع قبل التحميل فيقص من تحت على آيفون) */
 .details-slider,.details-slider .swiper,.details-slider .swiper-wrapper,.details-slider .swiper-slide,.details-slider .swiper-slide>div{height:auto!important;max-height:none!important}
@@ -634,12 +634,17 @@ html.dark .product__description div[style*="background"]{background:rgba(127,211
 .details-slider .swiper{border-radius:0!important;-webkit-mask-image:none!important;overflow:hidden!important;padding-bottom:30px!important}
 .details-slider .swiper-slide>div{border-radius:26px;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
 .details-slider .swiper-pagination{bottom:6px!important;width:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);padding:5px 10px!important;border-radius:999px;background:rgba(255,255,255,.4)!important;border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);box-shadow:0 4px 14px rgba(30,58,60,.1)}
-html.dark .details-slider .swiper-pagination{background:rgba(10,24,26,.45)!important;border-color:rgba(127,211,216,.18)}
+:is(html.dark,html[data-color-scheme="dark"]) .details-slider .swiper-pagination{background:rgba(10,24,26,.45)!important;border-color:rgba(127,211,216,.18)}
 .details-slider .swiper-pagination-bullet{background:#02747C!important;opacity:.35}
 .details-slider .swiper-pagination-bullet-active{opacity:1}
-html.dark .details-slider .swiper-pagination-bullet{background:#7FD3D8!important}
+:is(html.dark,html[data-color-scheme="dark"]) .details-slider .swiper-pagination-bullet{background:#7FD3D8!important}
 .product-gallery__bar-btn,.product-gallery .s-social-share-btn.s-button-element{border-radius:999px!important;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.3))!important;border:1px solid rgba(255,255,255,.75)!important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:0 6px 18px rgba(30,58,60,.14),inset 0 1px 0 rgba(255,255,255,.8)!important;color:#05363A!important}
 .product-gallery__bar-btn *,.product-gallery .s-social-share-btn.s-button-element *{color:#05363A!important}
-html.dark .product-gallery__bar-btn,html.dark .product-gallery .s-social-share-btn.s-button-element{background:linear-gradient(160deg,rgba(30,52,55,.55),rgba(10,24,26,.4))!important;border-color:rgba(127,211,216,.22)!important;box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)!important}
-html.dark .product-gallery__bar-btn *,html.dark .product-gallery .s-social-share-btn.s-button-element *{color:#EAF5F5!important}
+:is(html.dark,html[data-color-scheme="dark"]) .product-gallery__bar-btn,:is(html.dark,html[data-color-scheme="dark"]) .product-gallery .s-social-share-btn.s-button-element{background:linear-gradient(160deg,rgba(30,52,55,.55),rgba(10,24,26,.4))!important;border-color:rgba(127,211,216,.22)!important;box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .product-gallery__bar-btn *,:is(html.dark,html[data-color-scheme="dark"]) .product-gallery .s-social-share-btn.s-button-element *{color:#EAF5F5!important}
 @media(max-width:768px){.product-gallery__bar{padding:22px 24px 0!important}}
+
+/* أول ما الصفحة تفتح (قبل ما سلة تضيف كلاس الداكن): نفس ألوان الوضع الداكن عشان مفيش وميض فاتح */
+html[data-color-scheme="dark"]{background:#121313;color-scheme:dark}
+html[data-color-scheme="dark"] body{background:#121313!important;color:#EAF5F5}
+html[data-color-scheme="dark"] .s-skeleton-pulse,html[data-color-scheme="dark"] .s-skeleton-wrapper .s-skeleton-pulse{background:#1E2626!important}
