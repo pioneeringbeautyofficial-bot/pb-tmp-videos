@@ -765,7 +765,7 @@
 (function () {
   if (window.__pbDone) return; window.__pbDone = 1;
   var t = 0;
-  function chk() { t = 0; document.querySelectorAll('.pb-reveal:not(.pb-done)').forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight * .5) e.classList.add('pb-done'); }); }
+  function chk() { t = 0; document.querySelectorAll('.pb-reveal:not(.pb-done)').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top <= innerHeight - .82 * Math.min(r.height, innerHeight)) e.classList.add('pb-done'); }); }
   addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(chk); }, { passive: true });
   setInterval(chk, 1000);
 })();
