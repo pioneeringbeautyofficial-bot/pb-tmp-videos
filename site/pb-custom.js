@@ -626,7 +626,7 @@
   var standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   if (!standalone) return;
   var st = document.createElement('style');
-  st.textContent = '#pb-ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);width:28px;height:28px;margin-left:-14px;z-index:0;pointer-events:none;opacity:0}'
+  st.textContent = '#pb-ptr{position:fixed;left:50%;top:14px;width:28px;height:28px;margin-left:-14px;z-index:0;pointer-events:none;opacity:0}'
     + '#pb-ptr line{stroke:#8E8E93;stroke-width:2.6;stroke-linecap:round}html.dark #pb-ptr line{stroke:#AEAEB2}'
     + '#pb-ptr.go svg{animation:pbIosSpin .8s steps(8) infinite}@keyframes pbIosSpin{to{transform:rotate(360deg)}}'
     + 'html,body{overscroll-behavior-y:none}';
@@ -647,6 +647,9 @@
   function paint(v, anim) {
     var tr = anim ? 'transform .45s cubic-bezier(.2,.9,.25,1)' : 'none';
     mv.forEach(function (n) { n.style.transition = tr; n.style.transform = v ? 'translate3d(0,' + v + 'px,0)' : ''; });
+    var hb = 0, bar = document.querySelector('.site-header__bar');
+    if (bar) { var r = bar.getBoundingClientRect(); if (r.bottom > 0 && r.bottom < 200) hb = r.bottom - (bar.closest('main, .site-header') && mv.indexOf(bar.closest('.site-header')) > -1 && getComputedStyle(bar).position !== 'fixed' ? v : 0); }
+    el.style.top = (hb ? hb + Math.max(4, (v - 28) / 2) : Math.max(8, (v - 28) / 2)) + 'px';
     var prog = Math.min(v / TH, 1), n = busy ? 8 : Math.round(prog * 8);
     el.style.transition = anim ? 'opacity .3s' : 'none';
     el.style.opacity = v > 4 ? 1 : 0;
