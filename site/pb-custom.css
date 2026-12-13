@@ -684,8 +684,9 @@ html:not(.pb-ready) body::after{content:"";position:fixed;left:50%;top:45%;width
 .s-product-card-vertical .s-product-card-image{-webkit-mask-image:none!important;mask-image:none!important}
 .s-product-card-vertical .s-product-card-content{margin-top:-46px!important;-webkit-backdrop-filter:blur(16px) saturate(170%)!important;backdrop-filter:blur(16px) saturate(170%)!important;background:linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,.55) 46px,rgba(255,255,255,.75) 65%,rgba(255,255,255,0) 100%)!important}
 :is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-content{background:linear-gradient(180deg,rgba(12,26,28,.06) 0,rgba(12,26,28,.6) 46px,rgba(12,26,28,.8) 65%,rgba(12,26,28,0) 100%)!important}
-/* lift product photo a bit above the glass */
-.s-product-card-vertical .s-product-card-image img{transform:translate3d(0,-30px,0)!important}
-@media(hover:hover){.s-product-card-vertical:hover .s-product-card-image img{transform:translate3d(0,-30px,0) scale(1.04)!important}}
+/* photo shown whole (no top crop) and sitting above the glass: box is taller than the photo, photo pinned to top */
+.s-product-card-vertical .s-product-card-image{aspect-ratio:805/1160!important}
+.s-product-card-vertical .s-product-card-image img{transform:none!important;height:auto!important;aspect-ratio:805/1000;object-fit:cover!important;object-position:50% 0!important;position:absolute!important;top:0!important;left:0!important;width:100%!important}
+@media(hover:hover){.s-product-card-vertical:hover .s-product-card-image img{transform:scale(1.04)!important;transform-origin:50% 0}}
 .s-product-card-vertical .s-product-card-image[data-pbbg]{background-size:cover!important;background-position:50% 100%!important;background-repeat:no-repeat!important}
 .pb-reveal.pb-done{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}
