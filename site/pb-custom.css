@@ -688,3 +688,4 @@ html:not(.pb-ready) body::after{content:"";position:fixed;left:50%;top:45%;width
 .s-product-card-vertical .s-product-card-image img{transform:translate3d(0,-16px,0)!important}
 @media(hover:hover){.s-product-card-vertical:hover .s-product-card-image img{transform:translate3d(0,-16px,0) scale(1.04)!important}}
 .s-product-card-vertical .s-product-card-image[data-pbbg]{background-size:cover!important;background-position:50% 100%!important;background-repeat:no-repeat!important}
+.pb-reveal.pb-done{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}

@@ -760,3 +760,12 @@
   }
   setInterval(run, 1200); run();
 })();
+
+/* once a section has fully entered, drop its blur animation so glass (backdrop blur) inside works */
+(function () {
+  if (window.__pbDone) return; window.__pbDone = 1;
+  var t = 0;
+  function chk() { t = 0; document.querySelectorAll('.pb-reveal:not(.pb-done)').forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight * .5) e.classList.add('pb-done'); }); }
+  addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(chk); }, { passive: true });
+  setInterval(chk, 1000);
+})();
