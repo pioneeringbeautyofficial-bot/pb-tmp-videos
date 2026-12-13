@@ -531,3 +531,32 @@
   }
   run(); setInterval(run, 800);
 })();
+
+/* منتج خلصان: كارت بديل متوفر تحت اسم المنتج */
+(function () {
+  if (window.__pbAlt) return; window.__pbAlt = 1;
+  var A = {
+    anaBlue: ['ماجيك أنابوليك الأزرق', '/ar/proojon-magic-anabolic-blue-mask/p538423999', 'https://cdn.salla.sa/BrwEml/b71d7d03-7b81-4670-820f-4fef01e0dd17-805.55555555556x1000-rQRjyyiyCIP3y0pc1NJ4D3mRa1M3LAhUg7CiIqHx.png'],
+    thermal: ['بروتين ثرمال', '/ar/proojon-thermal-matiz-progress/p157593386', 'https://cdn.salla.sa/BrwEml/7d5c0e17-e0ba-4507-8e03-73b34ac7959b-805.6640625x1000-z5lvOejCpX0ZDU5AUDhvDZlkjwFxvpPo6tnILBXB.jpg'],
+    charcoal: ['بروتين الفحم والأرز', '/ar/proojon-charcoal-rice-protein/p966254299', 'https://cdn.salla.sa/BrwEml/6c013247-77f3-42f1-a9dd-9bf7e2c5b17d-805.55555555556x1000-A3N685SpuZAXawmdWn3wPpjKvyP8BO1sK3iqMjIT.png'],
+    healthy: ['أمبولات هيلثي هير', '/ar/proojon-healthy-hair/p280527145', 'https://cdn.salla.sa/BrwEml/0b251926-f5a4-47f1-b5ec-1312807de2ef-805.6640625x1000-7RnEdIvhfpf2xICeZVhHwhg1x3fbKxDvSe8Uzpwg.jpg'],
+    revita: ['ريفيتا كومبلكس', '/ar/proojon-revita-complex/p493505165', 'https://cdn.salla.sa/BrwEml/c6391e75-475c-49d3-b98c-d6e6f1c8d91f-920.0159172304x1000-BXBG5X18EiDP9D2vpnhsozIUAMm4jMHquG3GXTC5.jpg']
+  };
+  var MAP = { '535162571': 'thermal', '1869901570': 'anaBlue', '1333974142': 'anaBlue', '1976805872': 'anaBlue', '132366083': 'anaBlue', '1366405569': 'charcoal', '1708474084': 'charcoal', '658096330': 'healthy', '1997443545': 'revita' };
+  var st = document.createElement('style');
+  st.textContent = '.pb-alt{display:flex;align-items:center;gap:12px;margin:4px 0 16px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(30,58,60,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-decoration:none;color:inherit}.pb-alt img{width:52px;height:64px;object-fit:cover;border-radius:12px;flex:none}.pb-alt small{display:block;opacity:.7;font-size:12px}.pb-alt b{display:block;font-size:15px;color:#02747C}.pb-alt i{margin-inline-start:auto;font-style:normal;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;background:#02747C;color:#fff;white-space:nowrap}html.dark .pb-alt{background:rgba(10,24,26,.55);border-color:rgba(127,211,216,.18)}html.dark .pb-alt b{color:#7FD3D8}';
+  document.head.appendChild(st);
+  function run() {
+    var m = location.pathname.match(/\/p(\d+)\/?$/); if (!m || !MAP[m[1]]) return;
+    if (document.querySelector('.pb-alt[data-p="' + m[1] + '"]')) return;
+    var h = document.querySelector('h1'); if (!h) return;
+    var out = [].some.call(document.querySelectorAll('.sticky-product-bar, salla-add-product-button, main'), function (e) { return /نفدت الكمية|غير متوفر/.test(e.textContent); });
+    if (!out) return;
+    var o = document.querySelector('.pb-alt'); if (o) o.remove();
+    var a = A[MAP[m[1]]], row = h.parentElement && h.parentElement.parentElement || h;
+    var el = document.createElement('a'); el.className = 'pb-alt'; el.dataset.p = m[1]; el.href = a[1];
+    el.innerHTML = '<img alt="" loading="lazy" src="' + a[2] + '"><span><small>المنتج خلصان حاليًا، والبديل المتوفر:</small><b>' + a[0] + '</b></span><i>شوفي البديل</i>';
+    row.insertAdjacentElement('afterend', el);
+  }
+  run(); setInterval(run, 900);
+})();
