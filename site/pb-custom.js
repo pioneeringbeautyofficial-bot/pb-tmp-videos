@@ -641,14 +641,13 @@
     l.style.opacity = 0; svg.appendChild(l); spokes.push(l);
   }
   el.appendChild(svg); document.body.appendChild(el);
-  function movers() { return [].slice.call(document.querySelectorAll('main, .site-header, footer, .store-footer')).filter(function (n) { return !n.parentElement.closest('main, .site-header, footer, .store-footer'); }); }
-  var y0 = null, x0 = 0, d = 0, on = false, busy = false, TH = 64, HOLD = 56, mv = [], hb0 = 0;
+  function movers() { var S = 'main, .site-header, .site-header__bar, footer, .store-footer'; return [].slice.call(document.querySelectorAll(S)).filter(function (n) { return !n.parentElement.closest(S); }); }
+  var y0 = null, x0 = 0, d = 0, on = false, busy = false, TH = 64, HOLD = 64, mv = [], hb0 = 0;
   function blocked(t) { return t.closest && t.closest('[role="dialog"],dialog,salla-modal,.s-modal,.s-drawer,.bottom-sheet,.site-nav-drawer,[data-lenis-prevent],input,textarea,select'); }
   function paint(v, anim) {
     var tr = anim ? 'transform .45s cubic-bezier(.2,.9,.25,1)' : 'none';
     mv.forEach(function (n) { n.style.transition = tr; n.style.transform = v ? 'translate3d(0,' + v + 'px,0)' : ''; });
-    var hb = hb0;
-    el.style.top = (hb ? hb + Math.max(4, (v - 28) / 2) : Math.max(8, (v - 28) / 2)) + 'px';
+    el.style.top = 'calc(env(safe-area-inset-top, 0px) + ' + Math.max(2, (v - 28) / 2) + 'px)';
     var prog = Math.min(v / TH, 1), n = busy ? 8 : Math.round(prog * 8);
     el.style.transition = anim ? 'opacity .3s' : 'none';
     el.style.opacity = v > 4 ? 1 : 0;
@@ -676,11 +675,26 @@
     if (y0 === null || !on) { y0 = null; return; }
     y0 = null;
     if (d >= TH) {
-      busy = true; el.classList.add('go'); paint(HOLD, true);
+      busy = true; el.classList.add('go'); paint(HOLD, true); try { document.cookie = 'theme_color_scheme=' + (document.documentElement.classList.contains('dark') ? 'dark' : 'light') + '; path=/; max-age=31536000; samesite=lax'; } catch (e) {}
       setTimeout(function () { location.reload(); }, 450);
     } else {
       paint(0, true);
       setTimeout(function () { mv.forEach(function (n) { n.style.transition = ''; }); document.documentElement.classList.remove('pb-ptr-on'); }, 460);
     }
   }, { passive: true });
+})();
+
+
+/* مزامنة اختيار الوضع الداكن مع الكوكي عشان أول رسم للصفحة (قبل ما سلة تحمّل) يطلع بنفس الوضع */
+(function () {
+  if (window.__pbScheme) return; window.__pbScheme = 1;
+  var h = document.documentElement, last = null;
+  function sync() {
+    var m = h.classList.contains('dark') ? 'dark' : (h.classList.contains('hydrated') ? 'light' : null);
+    if (!m || m === last) return; last = m;
+    var c = document.cookie.match(/(?:^|;\s*)theme_color_scheme=(light|dark)/);
+    if (!c || c[1] !== m) document.cookie = 'theme_color_scheme=' + m + '; path=/; max-age=31536000; samesite=lax';
+    h.setAttribute('data-color-scheme', m);
+  }
+  sync(); new MutationObserver(sync).observe(h, { attributes: true, attributeFilter: ['class'] });
 })();
