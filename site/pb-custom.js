@@ -6,7 +6,7 @@
     var self = this, big = null;
     var wrap = function (es) { cb(es, self); };
     var real = new IO(wrap, o);
-    this.root = real.root; this.rootMargin = real.rootMargin; this.thresholds = real.thresholds;
+    ['root', 'rootMargin', 'thresholds'].forEach(function (k) { Object.defineProperty(self, k, { get: function () { return real[k]; } }); });
     this.observe = function (t) {
       if (t && t.closest && (t.matches(SEL) || t.closest(SEL))) { if (!big) big = new IO(wrap, Object.assign({}, o || {}, { rootMargin: '4000px 0px 4000px 0px' })); big.observe(t); }
       else real.observe(t);
