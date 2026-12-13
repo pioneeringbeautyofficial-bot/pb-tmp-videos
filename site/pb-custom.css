@@ -605,3 +605,17 @@ html.dark #pb-acc .sl-map .wa{background:rgba(255,255,255,.08);border-color:var(
 html.dark #pb-chips .pp button{color:var(--dk-tx)!important;background:rgba(255,255,255,.06)!important;border-color:var(--dk-bd)!important;box-shadow:none!important}
 html.dark #pb-chips .pp button.on{background:#02747C!important;color:#fff!important}
 @media(max-width:768px){#pb-chips .pp{justify-content:center}}
+
+/* سلايد الخريطة: حركة ناعمة — الخريطة بعرض ثابت (مش بتتعاد رسمتها مع كل فريم) */
+#pb-acc .sl-map .mwrap{contain:strict}
+#pb-acc .sl-map .pbmap{left:50%!important;width:calc(var(--ow,70vw) * 1.5)!important;transform:translate3d(-50%,0,0)!important;will-change:transform;backface-visibility:hidden}
+#pb-acc .sl-map.on .pbmap{transform:translate3d(calc(-50% - var(--ow,70vw) * .21),0,0)!important}
+#pb-acc .sl-map:not(.on) .pls{animation:none!important;opacity:0}
+#pb-acc .sl-map.on .pls{animation:pbPulse 2.6s cubic-bezier(.2,.6,.3,1) 1s infinite!important}
+#pb-acc .sl-map.on .pls.p2{animation-delay:2.3s!important}
+#pb-acc .sl-map .mcard{width:min(340px,calc(var(--ow,70vw) * .44))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(160deg,rgba(255,255,255,.93),rgba(252,248,244,.88))!important;will-change:opacity}
+html.dark #pb-acc .sl-map .mcard{background:linear-gradient(160deg,rgba(22,44,47,.94),rgba(12,26,28,.9))!important}
+@media(max-width:768px){
+#pb-acc .sl-map.on .pbmap{transform:translate3d(calc(-50% - var(--ow,70vw) * .255),0,0)!important}
+#pb-acc .sl-map .mcard{width:calc(var(--ow,70vw) * .54)!important}
+}
