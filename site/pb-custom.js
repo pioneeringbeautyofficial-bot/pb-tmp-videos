@@ -707,7 +707,7 @@
   function stable() {
     if (!h.classList.contains('hydrated')) return false;
     var m = document.querySelector('main'); if (!m || m.scrollHeight < 300) return false;
-    if (document.querySelector('main .s-skeleton-pulse')) return false;
+    if ([].some.call(document.querySelectorAll('main .s-skeleton-pulse'), function (e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.top < innerHeight && r.bottom > 0; })) return false;
     if (home() && !(document.getElementById('pb-acc') && document.getElementById('pb-chips'))) return false;
     if (/\/p\d+\/?$/.test(location.pathname) && !document.querySelector('.details-slider img')) return false;
     return true;
@@ -720,7 +720,7 @@
   (function tick() {
     if (h.classList.contains('pb-ready')) return;
     var el = Date.now() - t0;
-    if (el > 3000 || (stable() && (imgsReady() || el > 1800))) { requestAnimationFrame(function () { requestAnimationFrame(show); }); return; }
+    if (el > 3000 || (stable() && (imgsReady() || el > 1600))) { requestAnimationFrame(function () { requestAnimationFrame(show); }); return; }
     setTimeout(tick, 60);
   })();
 })();
