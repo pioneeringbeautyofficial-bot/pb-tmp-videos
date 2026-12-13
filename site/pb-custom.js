@@ -698,3 +698,29 @@
   }
   sync(); new MutationObserver(sync).observe(h, { attributes: true, attributeFilter: ['class'] });
 })();
+
+/* أول تحميل: نظهر الصفحة بعد ما المحتوى يستقر (مرة واحدة بنعومة) */
+(function () {
+  if (window.__pbReady) return; window.__pbReady = 1;
+  var h = document.documentElement, t0 = Date.now();
+  function home() { return /^\/(ar|en)?\/?$/.test(location.pathname); }
+  function stable() {
+    if (!h.classList.contains('hydrated')) return false;
+    var m = document.querySelector('main'); if (!m || m.scrollHeight < 300) return false;
+    if (document.querySelector('main .s-skeleton-pulse')) return false;
+    if (home() && !(document.getElementById('pb-acc') && document.getElementById('pb-chips'))) return false;
+    if (/\/p\d+\/?$/.test(location.pathname) && !document.querySelector('.details-slider img')) return false;
+    return true;
+  }
+  function imgsReady() {
+    var ims = [].slice.call(document.querySelectorAll('main img')).filter(function (i) { var r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width > 40; });
+    return ims.every(function (i) { return i.complete; });
+  }
+  function show() { if (h.classList.contains('pb-ready')) return; h.classList.add('pb-ready', 'pb-fadein'); setTimeout(function () { h.classList.remove('pb-fadein'); }, 700); }
+  (function tick() {
+    if (h.classList.contains('pb-ready')) return;
+    var el = Date.now() - t0;
+    if (el > 3000 || (stable() && (imgsReady() || el > 1800))) { requestAnimationFrame(function () { requestAnimationFrame(show); }); return; }
+    setTimeout(tick, 60);
+  })();
+})();
