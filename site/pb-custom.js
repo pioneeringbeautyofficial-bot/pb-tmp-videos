@@ -620,42 +620,62 @@
   if (isP(location.pathname)) { if (!location.hash) toTop(); enter(); }
 })();
 
-/* سحب للتحديث لما الموقع يتفتح كتطبيق من الشاشة الرئيسية (آيفون بيلغي السحب في الوضع ده) */
+/* سحب للتحديث زي سفاري (بيشتغل بس لما الموقع مفتوح كتطبيق من الشاشة الرئيسية — سفاري نفسه مش بيتأثر) */
 (function () {
   if (window.__pbPTR) return; window.__pbPTR = 1;
   var standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   if (!standalone) return;
   var st = document.createElement('style');
-  st.textContent = '#pb-ptr{position:fixed;top:0;left:50%;z-index:99999;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:translate3d(0,-60px,0);background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:0 8px 24px rgba(30,58,60,.18)}'
-    + 'html.dark #pb-ptr{background:linear-gradient(160deg,rgba(30,52,55,.75),rgba(10,24,26,.6));border-color:rgba(127,211,216,.25)}'
-    + '#pb-ptr svg{width:22px;height:22px;color:#02747C}html.dark #pb-ptr svg{color:#7FD3D8}#pb-ptr.go svg{animation:pbSpin .8s linear infinite}@keyframes pbSpin{to{transform:rotate(360deg)}}';
+  st.textContent = '#pb-ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);width:28px;height:28px;margin-left:-14px;z-index:0;pointer-events:none;opacity:0}'
+    + '#pb-ptr line{stroke:#8E8E93;stroke-width:2.6;stroke-linecap:round}html.dark #pb-ptr line{stroke:#AEAEB2}'
+    + '#pb-ptr.go svg{animation:pbIosSpin .8s steps(8) infinite}@keyframes pbIosSpin{to{transform:rotate(360deg)}}'
+    + 'html.pb-ptr-on body{overscroll-behavior-y:none}';
   document.head.appendChild(st);
-  var el = document.createElement('div'); el.id = 'pb-ptr';
-  el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
-  document.body.appendChild(el);
-  var y0 = null, x0 = 0, d = 0, on = false, MAX = 120, TH = 80, top0 = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
+  var NS = 'http://www.w3.org/2000/svg', el = document.createElement('div'); el.id = 'pb-ptr';
+  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 28 28'); svg.style.width = svg.style.height = '28px';
+  var spokes = [];
+  for (var k = 0; k < 8; k++) {
+    var l = document.createElementNS(NS, 'line'); var a = k * 45 * Math.PI / 180;
+    l.setAttribute('x1', 14 + Math.sin(a) * 6); l.setAttribute('y1', 14 - Math.cos(a) * 6);
+    l.setAttribute('x2', 14 + Math.sin(a) * 11.5); l.setAttribute('y2', 14 - Math.cos(a) * 11.5);
+    l.style.opacity = 0; svg.appendChild(l); spokes.push(l);
+  }
+  el.appendChild(svg); document.body.appendChild(el);
+  function movers() { return [].slice.call(document.querySelectorAll('main, .site-header, footer, .store-footer')).filter(function (n) { return !n.parentElement.closest('main, .site-header, footer, .store-footer'); }); }
+  var y0 = null, x0 = 0, d = 0, on = false, busy = false, TH = 64, HOLD = 56, mv = [];
   function blocked(t) { return t.closest && t.closest('[role="dialog"],dialog,salla-modal,.s-modal,.s-drawer,.bottom-sheet,.site-nav-drawer,#pb-acc,.swiper,[data-lenis-prevent],input,textarea,select'); }
-  function set(v, anim) {
-    var p = Math.min(v, MAX), k = Math.min(p / TH, 1);
-    el.style.transition = anim ? 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s' : 'none';
-    el.style.opacity = k;
-    el.style.transform = 'translate3d(0,' + (p * .7 - 40 + 50) + 'px,0) rotate(' + (p * 3) + 'deg)';
+  function paint(v, anim) {
+    var tr = anim ? 'transform .45s cubic-bezier(.2,.9,.25,1)' : 'none';
+    mv.forEach(function (n) { n.style.transition = tr; n.style.transform = v ? 'translate3d(0,' + v + 'px,0)' : ''; });
+    var prog = Math.min(v / TH, 1), n = busy ? 8 : Math.round(prog * 8);
+    el.style.transition = anim ? 'opacity .3s' : 'none';
+    el.style.opacity = v > 4 ? 1 : 0;
+    spokes.forEach(function (l, k) { l.style.opacity = busy ? (1 - k / 9) : (k < n ? (.35 + .65 * (k + 1) / 8) : 0); });
   }
   addEventListener('touchstart', function (e) {
-    if (window.scrollY > 0 || e.touches.length > 1 || blocked(e.target) || document.body.style.overflow === 'hidden') { y0 = null; return; }
+    if (busy || window.scrollY > 0 || e.touches.length > 1 || blocked(e.target) || document.body.style.overflow === 'hidden') { y0 = null; return; }
     y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; on = false;
   }, { passive: true });
   addEventListener('touchmove', function (e) {
     if (y0 === null) return;
     var dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
-    if (!on) { if (dy > 8 && dy > dx * 1.5 && window.scrollY <= 0) on = true; else if (dy < 0 || dx > 12) { y0 = null; return; } else return; }
-    d = dy * .55; set(d, false);
+    if (!on) {
+      if (dy > 6 && dy > dx * 1.5 && window.scrollY <= 0) { on = true; mv = movers(); document.documentElement.classList.add('pb-ptr-on'); }
+      else if (dy < 0 || dx > 12) { y0 = null; return; } else return;
+    }
+    d = Math.max(0, dy) * .55 / (1 + Math.max(0, dy) / 700);
+    paint(d, false);
     if (e.cancelable) e.preventDefault();
   }, { passive: false });
   addEventListener('touchend', function () {
     if (y0 === null || !on) { y0 = null; return; }
     y0 = null;
-    if (d >= TH) { el.classList.add('go'); set(TH, true); setTimeout(function () { location.reload(); }, 250); }
-    else { set(0, true); setTimeout(function () { el.style.opacity = 0; }, 350); }
+    if (d >= TH) {
+      busy = true; el.classList.add('go'); paint(HOLD, true);
+      setTimeout(function () { location.reload(); }, 450);
+    } else {
+      paint(0, true);
+      setTimeout(function () { mv.forEach(function (n) { n.style.transition = ''; }); document.documentElement.classList.remove('pb-ptr-on'); }, 460);
+    }
   }, { passive: true });
 })();
