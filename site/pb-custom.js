@@ -588,8 +588,7 @@
     + 'html.pb-enter .details-slider{animation:pbPgImg .6s cubic-bezier(.2,.75,.25,1) both}'
     + 'html.pb-enter main h1{animation:pbPgUp .55s cubic-bezier(.2,.75,.25,1) .08s both}'
     + '@media(prefers-reduced-motion:reduce){html.pb-enter main,html.pb-enter .details-slider,html.pb-enter main h1{animation:none}}'
-    + '.details-slider .swiper{border-radius:28px!important;overflow:hidden!important;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}'
-    + '@media(max-width:768px){.details-slider{display:block;padding:10px 10px 0!important;box-sizing:border-box}.details-slider .swiper{border-radius:26px!important}}';
+    + '@media(max-width:768px){.details-slider{display:block;padding:10px 10px 0!important;box-sizing:border-box}}';
   document.head.appendChild(st);
   function isP(p) { return /\/p\d+\/?$/.test(p); }
   function toTop() {
