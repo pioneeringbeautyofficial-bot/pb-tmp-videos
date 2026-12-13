@@ -665,9 +665,9 @@ html:not(.pb-ready) body::after{content:"";position:fixed;left:50%;top:45%;width
 .s-product-card-vertical .s-product-card-image img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important}
 .s-product-card-vertical .s-product-card-content{margin-top:-14px!important}
 /* fast-scroll flash: no opacity fade on sections (iOS drops backdrop-filter while a parent fades), no blur on cards */
-@keyframes pbIn{from{transform:translate3d(0,28px,0)}to{transform:none}}
-.pb-reveal{opacity:1!important}
-.pb-reveal:not(.pb-in){transform:translate3d(0,28px,0)}
+@keyframes pbIn{from{opacity:0;transform:translate3d(0,50px,0) scale(.96);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.pb-reveal:not(.pb-in){filter:blur(10px)}
+.pb-reveal{transition:opacity .9s var(--pb-ease),transform 1s var(--pb-ease),filter .9s var(--pb-ease)}
 .s-product-card-vertical .s-product-card-content{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* no white cards while images load */
 .s-product-card-vertical .s-product-card-image img{mix-blend-mode:normal!important}

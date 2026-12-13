@@ -1,3 +1,26 @@
+/* preload: product sliders and images load up front, not while scrolling */
+(function () {
+  if (window.__pbPre || !window.IntersectionObserver) return; window.__pbPre = 1;
+  var IO = window.IntersectionObserver, SEL = '.s-block--products-slider, .s-block--products-slider *, [class*="products-slider"], [class*="products-carousel"]';
+  function W(cb, o) {
+    var self = this, big = null;
+    var wrap = function (es) { cb(es, self); };
+    var real = new IO(wrap, o);
+    this.root = real.root; this.rootMargin = real.rootMargin; this.thresholds = real.thresholds;
+    this.observe = function (t) {
+      if (t && t.closest && (t.matches(SEL) || t.closest(SEL))) { if (!big) big = new IO(wrap, Object.assign({}, o || {}, { rootMargin: '4000px 0px 4000px 0px' })); big.observe(t); }
+      else real.observe(t);
+    };
+    this.unobserve = function (t) { real.unobserve(t); if (big) big.unobserve(t); };
+    this.disconnect = function () { real.disconnect(); if (big) big.disconnect(); };
+    this.takeRecords = function () { return real.takeRecords(); };
+  }
+  W.prototype = IO.prototype;
+  window.IntersectionObserver = W;
+  function eager() { document.querySelectorAll('main img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }
+  new MutationObserver(eager).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
 /* PROOJON / الجمال الرائد — حركة وتصميم (نسخة تجريبية) */
 (function () {
   if (window.__pbCustom) return; window.__pbCustom = 1;
