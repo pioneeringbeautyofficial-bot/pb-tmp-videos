@@ -642,13 +642,12 @@
   }
   el.appendChild(svg); document.body.appendChild(el);
   function movers() { return [].slice.call(document.querySelectorAll('main, .site-header, footer, .store-footer')).filter(function (n) { return !n.parentElement.closest('main, .site-header, footer, .store-footer'); }); }
-  var y0 = null, x0 = 0, d = 0, on = false, busy = false, TH = 64, HOLD = 56, mv = [];
+  var y0 = null, x0 = 0, d = 0, on = false, busy = false, TH = 64, HOLD = 56, mv = [], hb0 = 0;
   function blocked(t) { return t.closest && t.closest('[role="dialog"],dialog,salla-modal,.s-modal,.s-drawer,.bottom-sheet,.site-nav-drawer,[data-lenis-prevent],input,textarea,select'); }
   function paint(v, anim) {
     var tr = anim ? 'transform .45s cubic-bezier(.2,.9,.25,1)' : 'none';
     mv.forEach(function (n) { n.style.transition = tr; n.style.transform = v ? 'translate3d(0,' + v + 'px,0)' : ''; });
-    var hb = 0, bar = document.querySelector('.site-header__bar');
-    if (bar) { var r = bar.getBoundingClientRect(); if (r.bottom > 0 && r.bottom < 200) hb = r.bottom - (bar.closest('main, .site-header') && mv.indexOf(bar.closest('.site-header')) > -1 && getComputedStyle(bar).position !== 'fixed' ? v : 0); }
+    var hb = hb0;
     el.style.top = (hb ? hb + Math.max(4, (v - 28) / 2) : Math.max(8, (v - 28) / 2)) + 'px';
     var prog = Math.min(v / TH, 1), n = busy ? 8 : Math.round(prog * 8);
     el.style.transition = anim ? 'opacity .3s' : 'none';
@@ -666,7 +665,7 @@
       if (dy > 0 && dy >= dx && window.scrollY <= 0) {
         if (e.cancelable) e.preventDefault();
         if (dy < 3) return;
-        on = true; mv = movers(); document.documentElement.classList.add('pb-ptr-on');
+        on = true; mv = movers(); hb0 = 0; var bar = document.querySelector('.site-header__bar'); if (bar) { var r = bar.getBoundingClientRect(); if (r.bottom > 0 && r.bottom < 220) hb0 = r.bottom; } document.documentElement.classList.add('pb-ptr-on');
       } else { y0 = null; return; }
     }
     d = Math.max(0, dy) * .55 / (1 + Math.max(0, dy) / 700);
