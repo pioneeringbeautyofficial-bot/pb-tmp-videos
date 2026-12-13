@@ -674,3 +674,7 @@ html:not(.pb-ready) body::after{content:"";position:fixed;left:50%;top:45%;width
 .s-product-card-vertical .s-product-card-image{background:#EDE6DD!important}
 :is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-image,:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-image .s-skeleton-pulse{background:#1A2C2E!important}
 :is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical{background:#0F1E20!important}
+/* soft fade between card image and text, no hard edge */
+.s-product-card-vertical .s-product-card-image{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 80%,transparent 100%)!important}
+.s-product-card-vertical .s-product-card-content{margin-top:-10px!important;border-radius:0 0 22px 22px!important;box-shadow:none!important;border:0!important;background:transparent!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-content{background:transparent!important;box-shadow:none!important}
