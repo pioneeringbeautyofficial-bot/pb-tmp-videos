@@ -268,8 +268,8 @@
   P.gold = { href: '/ar/-/p1976805872', title: 'ماسك باور جولد', img: 'https://cdn.salla.sa/BrwEml/e84189e7-b10d-44b7-ae16-2e1f410f24fa-402.77777777778x500-XNI6wemI5pVo9753TDpSGMrrDnFIbLlhLwwf5e28.png' };
   function find(k) { return P[k]; }
   /* ضعي هنا روابط صورتي قبل وبعد الحقيقيتين (بموافقة العميلة)، وسيظهر القسم تلقائيًا */
-  var BA_BEFORE = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@ac466bc/ba/before.mp4';
-  var BA_AFTER = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@ac466bc/ba/after.mp4';
+  var BA_BEFORE = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@87fec92/ba/before_s.mp4';
+  var BA_AFTER = 'https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@87fec92/ba/after_s.mp4';
 
   var building = false;
   var bStart = 0;
@@ -458,7 +458,7 @@
       var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="#1E3A3C" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
       var ba = el('<section id="pb-ba"><h2>شوفي الفرق بنفسك</h2><p class="sub">نتيجة حقيقية بعد <b>بوتكس 6</b> · اسحبي الخط يمين ويسار</p><div class="box"><div class="im bf"></div><div class="im af"></div><span class="tag t1">قبل</span><span class="tag t2">بعد</span><div class="ln"></div><div class="hd">⇆</div><button class="eye" type="button" aria-label="شوفي الصورة بعد كاملة">' + EYE + '</button></div><a class="prod" href="' + P.botox.href + '"><img alt="بوتكس 6" loading="lazy" src="' + P.botox.img + '"><span class="tx"><small>النتيجة اللي شفتيها باستخدام</small><b>بوتكس 6</b><span>تنعيم وكثافة ملحوظة للشعر التالف والمجعد</span></span><span class="go">شوفي المنتج ←</span></a></section>');
       var box = ba.querySelector('.box'), af = ba.querySelector('.af'), ln = ba.querySelector('.ln'), hd = ba.querySelector('.hd');
-      var mkV = function (src) { var v = document.createElement('video'); v.src = src; v.poster = src.replace(/\.mp4$/, '.jpg'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'none'; return v; };
+      var mkV = function (src) { var v = document.createElement('video'); v.src = src; v.poster = src.replace(/\.mp4$/, '.jpg'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; try { v.load(); } catch (e) {} return v; };
       var vB = mkV(BA_BEFORE), vA = mkV(BA_AFTER);
       ba.querySelector('.bf').appendChild(vB); af.appendChild(vA);
       if ('IntersectionObserver' in window) {
