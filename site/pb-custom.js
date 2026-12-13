@@ -724,3 +724,16 @@
     setTimeout(tick, 60);
   })();
 })();
+
+/* fill the strip left under the lifted card photo with the same photo */
+(function () {
+  if (window.__pbCardBg) return; window.__pbCardBg = 1;
+  function run() {
+    document.querySelectorAll('.s-product-card-vertical .s-product-card-image:not([data-pbbg])').forEach(function (b) {
+      var i = b.querySelector('img'); var u = i && (i.currentSrc || i.src);
+      if (!u || /^data:/.test(u)) return;
+      b.setAttribute('data-pbbg', '1'); b.style.setProperty('background-image', 'url("' + u + '")', 'important');
+    });
+  }
+  setInterval(run, 1200); run();
+})();
