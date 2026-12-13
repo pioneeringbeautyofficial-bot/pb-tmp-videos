@@ -643,7 +643,7 @@
   el.appendChild(svg); document.body.appendChild(el);
   function movers() { return [].slice.call(document.querySelectorAll('main, .site-header, footer, .store-footer')).filter(function (n) { return !n.parentElement.closest('main, .site-header, footer, .store-footer'); }); }
   var y0 = null, x0 = 0, d = 0, on = false, busy = false, TH = 64, HOLD = 56, mv = [];
-  function blocked(t) { return t.closest && t.closest('[role="dialog"],dialog,salla-modal,.s-modal,.s-drawer,.bottom-sheet,.site-nav-drawer,#pb-acc,.swiper,[data-lenis-prevent],input,textarea,select'); }
+  function blocked(t) { return t.closest && t.closest('[role="dialog"],dialog,salla-modal,.s-modal,.s-drawer,.bottom-sheet,.site-nav-drawer,[data-lenis-prevent],input,textarea,select'); }
   function paint(v, anim) {
     var tr = anim ? 'transform .45s cubic-bezier(.2,.9,.25,1)' : 'none';
     mv.forEach(function (n) { n.style.transition = tr; n.style.transform = v ? 'translate3d(0,' + v + 'px,0)' : ''; });
