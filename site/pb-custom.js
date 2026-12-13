@@ -265,9 +265,22 @@
     var HS = [[IMG.hero, '#pb-chips', '80% 50%', MB + 'hero_m2.jpg'], [IMG.home, '/ar/-/c1673626576', '50% 45%', ''], [IMG.salon, WA, '80% 50%', MB + 'salon_m.jpg']];
     var hero = el('<section id="pb-acc">' + HS.map(function (s, i) { return '<a class="sl' + (i ? '' : ' on') + '" href="' + s[1] + '"><picture>' + (s[3] ? '<source media="(max-width:768px)" srcset="' + s[3] + '">' : '') + '<img alt="" src="' + s[0] + '" style="object-position:' + s[2] + '"></picture><span class="bar"></span></a>'; }).join('') + '</section>');
     container.insertBefore(hero, heroBlock); heroBlock.style.display = 'none';
+    /* سلايد المقر: خريطة مرسومة بشوارع المنطقة الحقيقية + كارت العنوان */
+    var GMAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('مؤسسة الجمال الرائد') + '&query_place_id=ChIJ1bwRQm_PwxURlpqW1OjncCM';
+    var WAICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+    var PINICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+    var ms = el('<div class="sl sl-map" role="group" aria-label="موقع مقرّنا في جدة"><div class="mwrap"></div>' +
+      '<div class="mcard"><span class="mk">زورينا في المقر</span><h3>مقرّنا في جدة</h3>' +
+      '<p class="ma">مركز السلام للأعمال · الدور الأول يسار الأسانسير</p><p class="mb">حي البغدادية الغربية · جدة</p>' +
+      '<p class="mp">استلمي طلبك من المقر</p>' +
+      '<div class="mbtn"><a class="go" href="' + GMAP + '" target="_blank" rel="noopener">' + PINICON + '<span>الاتجاهات والمواعيد</span></a>' +
+      '<a class="wa" href="' + WA + '" target="_blank" rel="noopener" aria-label="واتساب">' + WAICON + '<span>واتساب</span></a></div></div>' +
+      '<span class="bar"></span></div>');
+    hero.appendChild(ms);
+    fetch('https://cdn.jsdelivr.net/gh/pioneeringbeautyofficial-bot/pb-tmp-videos@568be7e/site/map.svg').then(function (r) { return r.text(); }).then(function (t) { if (/^<svg/.test(t.trim())) ms.querySelector('.mwrap').innerHTML = t; }).catch(function () {});
     (function () {
       var sl = [].slice.call(hero.querySelectorAll('.sl')), cur = 0, timer;
-      function size() { var w = hero.clientWidth - 24 - 20; hero.style.setProperty('--ow', (w * 6 / 8) + 'px'); }
+      function size() { var n = sl.length, w = hero.clientWidth - 24 - 10 * (n - 1); hero.style.setProperty('--ow', (w * 0.75) + 'px'); hero.style.setProperty('--g', 3 * (n - 1)); }
       size(); window.addEventListener('resize', size);
       function go(n) { if (n === cur) return; sl[cur].classList.remove('on'); sl[n].classList.add('on'); cur = n; }
       function start() { clearInterval(timer); timer = setInterval(function () { if (!vis(hero)) return; go((cur + 1) % sl.length); }, 4000); }
