@@ -645,8 +645,8 @@
   var y0 = null, x0 = 0, d = 0, on = false, busy = false, TH = 64, HOLD = 64, mv = [], hb0 = 0;
   function blocked(t) { return t.closest && t.closest('[role="dialog"],dialog,salla-modal,.s-modal,.s-drawer,.bottom-sheet,.site-nav-drawer,[data-lenis-prevent],input,textarea,select'); }
   function paint(v, anim) {
-    var tr = anim ? 'transform .45s cubic-bezier(.2,.9,.25,1)' : 'none';
-    mv.forEach(function (n) { n.style.transition = tr; n.style.transform = v ? 'translate3d(0,' + v + 'px,0)' : ''; });
+    var tr = anim ? 'translate .45s cubic-bezier(.2,.9,.25,1)' : 'none';
+    mv.forEach(function (n) { n.style.transition = tr; n.style.setProperty('translate', v ? '0 ' + v + 'px' : '', 'important'); });
     el.style.top = 'calc(env(safe-area-inset-top, 0px) + ' + Math.max(2, (v - 28) / 2) + 'px)';
     var prog = Math.min(v / TH, 1), n = busy ? 8 : Math.round(prog * 8);
     el.style.transition = anim ? 'opacity .3s' : 'none';
