@@ -641,7 +641,7 @@
     l.style.opacity = 0; svg.appendChild(l); spokes.push(l);
   }
   el.appendChild(svg); document.body.appendChild(el);
-  function movers() { var S = 'main, .site-header, .site-header__bar, footer, .store-footer'; return [].slice.call(document.querySelectorAll(S)).filter(function (n) { return !n.parentElement.closest(S); }); }
+  function movers() { var S = 'main, .site-header__bar-outer, footer, .store-footer'; return [].slice.call(document.querySelectorAll(S)).filter(function (n) { return !n.parentElement.closest(S) && getComputedStyle(n).display !== 'contents'; }); }
   var y0 = null, x0 = 0, d = 0, on = false, busy = false, TH = 64, HOLD = 64, mv = [], hb0 = 0;
   function blocked(t) { return t.closest && t.closest('[role="dialog"],dialog,salla-modal,.s-modal,.s-drawer,.bottom-sheet,.site-nav-drawer,[data-lenis-prevent],input,textarea,select'); }
   function paint(v, anim) {
