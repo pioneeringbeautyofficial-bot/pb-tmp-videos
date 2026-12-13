@@ -629,3 +629,17 @@ html.dark .product__description div[style*="background"]{background:rgba(127,211
 /* صور صفحة المنتج: الارتفاع حسب نسبة الصورة الحقيقية (كان بيتحسب مربع قبل التحميل فيقص من تحت على آيفون) */
 .details-slider,.details-slider .swiper,.details-slider .swiper-wrapper,.details-slider .swiper-slide,.details-slider .swiper-slide>div{height:auto!important;max-height:none!important}
 .details-slider .swiper-slide img{height:auto!important;aspect-ratio:auto!important;width:100%!important;object-fit:contain}
+
+/* صفحة المنتج: الصورة راونديد + النقط تحت الصورة (مش فوقها) + أزرار ليكويد جلاس جوه الحواف */
+.details-slider .swiper{border-radius:0!important;-webkit-mask-image:none!important;overflow:hidden!important;padding-bottom:30px!important}
+.details-slider .swiper-slide>div{border-radius:26px;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+.details-slider .swiper-pagination{bottom:6px!important;width:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);padding:5px 10px!important;border-radius:999px;background:rgba(255,255,255,.4)!important;border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);box-shadow:0 4px 14px rgba(30,58,60,.1)}
+html.dark .details-slider .swiper-pagination{background:rgba(10,24,26,.45)!important;border-color:rgba(127,211,216,.18)}
+.details-slider .swiper-pagination-bullet{background:#02747C!important;opacity:.35}
+.details-slider .swiper-pagination-bullet-active{opacity:1}
+html.dark .details-slider .swiper-pagination-bullet{background:#7FD3D8!important}
+.product-gallery__bar-btn,.product-gallery .s-social-share-btn.s-button-element{border-radius:999px!important;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.3))!important;border:1px solid rgba(255,255,255,.75)!important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:0 6px 18px rgba(30,58,60,.14),inset 0 1px 0 rgba(255,255,255,.8)!important;color:#05363A!important}
+.product-gallery__bar-btn *,.product-gallery .s-social-share-btn.s-button-element *{color:#05363A!important}
+html.dark .product-gallery__bar-btn,html.dark .product-gallery .s-social-share-btn.s-button-element{background:linear-gradient(160deg,rgba(30,52,55,.55),rgba(10,24,26,.4))!important;border-color:rgba(127,211,216,.22)!important;box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html.dark .product-gallery__bar-btn *,html.dark .product-gallery .s-social-share-btn.s-button-element *{color:#EAF5F5!important}
+@media(max-width:768px){.product-gallery__bar{padding:22px 24px 0!important}}
