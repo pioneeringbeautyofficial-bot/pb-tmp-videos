@@ -619,3 +619,43 @@
   addEventListener('popstate', function () { setTimeout(function () { onRoute(true); }, 0); });
   if (isP(location.pathname)) { if (!location.hash) toTop(); enter(); }
 })();
+
+/* سحب للتحديث لما الموقع يتفتح كتطبيق من الشاشة الرئيسية (آيفون بيلغي السحب في الوضع ده) */
+(function () {
+  if (window.__pbPTR) return; window.__pbPTR = 1;
+  var standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (!standalone) return;
+  var st = document.createElement('style');
+  st.textContent = '#pb-ptr{position:fixed;top:0;left:50%;z-index:99999;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:translate3d(0,-60px,0);background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:0 8px 24px rgba(30,58,60,.18)}'
+    + 'html.dark #pb-ptr{background:linear-gradient(160deg,rgba(30,52,55,.75),rgba(10,24,26,.6));border-color:rgba(127,211,216,.25)}'
+    + '#pb-ptr svg{width:22px;height:22px;color:#02747C}html.dark #pb-ptr svg{color:#7FD3D8}#pb-ptr.go svg{animation:pbSpin .8s linear infinite}@keyframes pbSpin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(st);
+  var el = document.createElement('div'); el.id = 'pb-ptr';
+  el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
+  document.body.appendChild(el);
+  var y0 = null, x0 = 0, d = 0, on = false, MAX = 120, TH = 80, top0 = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
+  function blocked(t) { return t.closest && t.closest('[role="dialog"],dialog,salla-modal,.s-modal,.s-drawer,.bottom-sheet,.site-nav-drawer,#pb-acc,.swiper,[data-lenis-prevent],input,textarea,select'); }
+  function set(v, anim) {
+    var p = Math.min(v, MAX), k = Math.min(p / TH, 1);
+    el.style.transition = anim ? 'transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s' : 'none';
+    el.style.opacity = k;
+    el.style.transform = 'translate3d(0,' + (p * .7 - 40 + 50) + 'px,0) rotate(' + (p * 3) + 'deg)';
+  }
+  addEventListener('touchstart', function (e) {
+    if (window.scrollY > 0 || e.touches.length > 1 || blocked(e.target) || document.body.style.overflow === 'hidden') { y0 = null; return; }
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; on = false;
+  }, { passive: true });
+  addEventListener('touchmove', function (e) {
+    if (y0 === null) return;
+    var dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
+    if (!on) { if (dy > 8 && dy > dx * 1.5 && window.scrollY <= 0) on = true; else if (dy < 0 || dx > 12) { y0 = null; return; } else return; }
+    d = dy * .55; set(d, false);
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  addEventListener('touchend', function () {
+    if (y0 === null || !on) { y0 = null; return; }
+    y0 = null;
+    if (d >= TH) { el.classList.add('go'); set(TH, true); setTimeout(function () { location.reload(); }, 250); }
+    else { set(0, true); setTimeout(function () { el.style.opacity = 0; }, 350); }
+  }, { passive: true });
+})();
