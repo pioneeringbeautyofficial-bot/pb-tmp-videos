@@ -680,3 +680,7 @@ html:not(.pb-ready) body::after{content:"";position:fixed;left:50%;top:45%;width
 :is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-content{background:linear-gradient(180deg,rgba(12,26,28,.25) 0,rgba(12,26,28,.85) 40px,rgba(12,26,28,.45) 58%,rgba(12,26,28,0) 82%)!important;box-shadow:inset 0 1px 0 rgba(127,211,216,.12)!important}
 /* image bottom edge dissolves into the page background (card bg is transparent) */
 .s-product-card-vertical .s-product-card-image{-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 90%,transparent 100%)!important;background:transparent!important}
+/* v3: image melts into the page colour; text panel uses the page colour so no band/edge */
+.s-product-card-vertical .s-product-card-image{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 82%,transparent 100%)!important}
+.s-product-card-vertical .s-product-card-content{box-shadow:none!important;background:linear-gradient(180deg,rgba(252,248,244,0) 0,rgba(252,248,244,.92) 30px,rgba(252,248,244,.92) 100%)!important}
+:is(html.dark,html[data-color-scheme="dark"]) .s-product-card-vertical .s-product-card-content{box-shadow:none!important;background:linear-gradient(180deg,rgba(18,19,19,0) 0,rgba(18,19,19,.92) 30px,rgba(18,19,19,.92) 100%)!important}
