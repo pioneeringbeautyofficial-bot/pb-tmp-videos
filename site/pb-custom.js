@@ -560,3 +560,21 @@
   }
   run(); setInterval(run, 900);
 })();
+
+/* كارت تمارا: ليكويد جلاس + نسخة داكنة (العنصر داخل shadow DOM) */
+(function () {
+  if (window.__pbTam) return; window.__pbTam = 1;
+  var L = '.tamara-summary-widget__container{background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(252,248,244,.5))!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(30,58,60,.08),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}';
+  var D = '.tamara-summary-widget__container{background:linear-gradient(160deg,rgba(22,44,47,.75),rgba(12,26,28,.6))!important;border:1px solid rgba(127,211,216,.18)!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important}.tamara-summary-widget__container *{color:#EAF5F5!important}.tamara-inline-learn-more-link{color:#7FD3D8!important}';
+  function run() {
+    document.querySelectorAll('tamara-widget').forEach(function (w) {
+      var sr = w.shadowRoot; if (!sr) return;
+      var dk = document.documentElement.classList.contains('dark');
+      var st = sr.getElementById('pb-tam');
+      if (!st) { st = document.createElement('style'); st.id = 'pb-tam'; sr.appendChild(st); }
+      var css = L + (dk ? D : '');
+      if (st.textContent !== css) st.textContent = css;
+    });
+  }
+  run(); setInterval(run, 800);
+})();

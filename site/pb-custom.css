@@ -619,3 +619,9 @@ html.dark #pb-acc .sl-map .mcard{background:linear-gradient(160deg,rgba(22,44,47
 #pb-acc .sl-map.on .pbmap{transform:translate3d(calc(-50% - var(--ow,70vw) * .255),0,0)!important}
 #pb-acc .sl-map .mcard{width:calc(var(--ow,70vw) * .54)!important}
 }
+
+/* الوضع الداكن: نص وصف المنتج (ألوان مكتوبة داخل الوصف نفسه) */
+html.dark .product__description,html.dark .product__description p,html.dark .product__description li,html.dark .product__description h2,html.dark .product__description h3{color:var(--dk-tx)!important}
+html.dark .product__description [style*="color"]{color:var(--dk-tx)!important}
+html.dark .product__description [style*="0, 116, 124"],html.dark .product__description [style*="00747c"],html.dark .product__description [style*="00747C"]{color:var(--dk-ac)!important}
+html.dark .product__description [style*="background"]{background:rgba(127,211,216,.07)!important;border-color:var(--dk-bd)!important}
