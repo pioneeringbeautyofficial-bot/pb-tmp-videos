@@ -592,3 +592,5 @@ html.dark .pbmap .pbml{fill:#CFE6E7;stroke:#0E1C1E}
 html.dark #pb-acc .sl-map .mcard{background:var(--dk-glass);border-color:var(--dk-bd);color:var(--dk-tx);box-shadow:var(--dk-sh)}
 html.dark #pb-acc .sl-map h3,html.dark #pb-acc .sl-map .mp,html.dark #pb-acc .sl-map .mk{color:var(--dk-ac)}
 html.dark #pb-acc .sl-map .wa{background:rgba(255,255,255,.08);border-color:var(--dk-bd);color:var(--dk-tx)!important}
+
+#pb-acc .sl-map.on{cursor:pointer}

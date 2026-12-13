@@ -288,6 +288,7 @@
         s.addEventListener('mouseenter', function () { clearInterval(timer); go(i); });
         s.addEventListener('click', function (e) {
           if (i !== cur) { e.preventDefault(); go(i); start(); return; }
+          if (s === ms && !(e.target.closest && e.target.closest('a'))) { e.preventDefault(); window.open(GMAP, '_blank', 'noopener'); return; }
           if (i === 0) { var c = document.getElementById('pb-chips'); if (c) { e.preventDefault(); if (window.__pbLenis) window.__pbLenis.scrollTo(c, { offset: -80, duration: 1.4 }); else c.scrollIntoView({ behavior: 'smooth' }); } }
         });
       });
