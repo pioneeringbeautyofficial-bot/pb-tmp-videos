@@ -271,9 +271,9 @@
     var PINICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     var ms = el('<div class="sl sl-map" role="group" aria-label="موقع مقرّنا في جدة"><div class="mwrap"></div>' +
       '<div class="mcard"><span class="mk">زورينا في المقر</span><h3>مقرّنا في جدة</h3>' +
-      '<p class="ma">مركز السلام للأعمال · الدور الأول يسار الأسانسير</p><p class="mb">حي البغدادية الغربية · جدة</p>' +
+      '<p class="ma">مركز السلام للأعمال<span class="fl"> · الدور الأول يسار الأسانسير</span></p><p class="mb">حي البغدادية الغربية · جدة</p>' +
       '<p class="mp">استلمي طلبك من المقر</p>' +
-      '<div class="mbtn"><a class="go" href="' + GMAP + '" target="_blank" rel="noopener">' + PINICON + '<span>الاتجاهات والمواعيد</span></a>' +
+      '<div class="mbtn"><a class="go" href="' + GMAP + '" target="_blank" rel="noopener">' + PINICON + '<span class="l">الاتجاهات والمواعيد</span><span class="sh">الموقع</span></a>' +
       '<a class="wa" href="' + WA + '" target="_blank" rel="noopener" aria-label="واتساب">' + WAICON + '<span>واتساب</span></a></div></div>' +
       '<span class="bar"></span></div>');
     hero.appendChild(ms);
