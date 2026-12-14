@@ -463,9 +463,9 @@
       ba.querySelector('.bf').appendChild(vB); af.appendChild(vA);
       if ('IntersectionObserver' in window) {
         var baVis = false, ready = function () { return vB.readyState >= 4 && vA.readyState >= 4; };
-        var go = function () { if (!baVis) return; if (!ready()) return; [vB, vA].forEach(function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }); };
+        var force = false, go = function () { if (!baVis) return; if (!ready() && !force) return; [vB, vA].forEach(function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }); };
         [vB, vA].forEach(function (v) { v.addEventListener('canplaythrough', go); v.addEventListener('waiting', function () { [vB, vA].forEach(function (o) { if (o !== v) o.pause(); }); }); v.addEventListener('playing', go); });
-        new IntersectionObserver(function (es) { baVis = es[0].isIntersecting; if (baVis) go(); else [vB, vA].forEach(function (v) { v.pause(); }); }, { threshold: .25 }).observe(ba);
+        new IntersectionObserver(function (es) { baVis = es[0].isIntersecting; if (baVis) { go(); setTimeout(function () { force = true; go(); }, 1500); } else [vB, vA].forEach(function (v) { v.pause(); }); }, { threshold: .25 }).observe(ba);
       }
       var pos = 50, drag = false, anim;
       var setP = function (v) { pos = Math.max(0, Math.min(100, v)); af.style.clipPath = 'inset(0 0 0 ' + pos + '%)'; ln.style.left = pos + '%'; hd.style.left = pos + '%'; };
