@@ -802,8 +802,8 @@
     var b = anim(c.bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
     setTimeout(function () { c.im.remove(); c.bg.remove(); h.classList.remove('pbz-show'); }, 300);
   }
-  document.addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  window.addEventListener('click', function (e) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || !isP(a.href) || a.target === '_blank') return;
     if (new URL(a.href, location.href).pathname === location.pathname) return;
     var card = a.closest('.s-product-card-vertical, .s-product-card-entry, #pb-chips, .pb-alt, .it') || a;
