@@ -813,6 +813,11 @@
     var g = null;
     var vt = document.startViewTransition(function () {
       img.style.viewTransitionName = '';
+      /* frames are frozen while the transition holds the screen, so rAF never fires and the store's router would wait forever: drive rAF with timers until the new page is in */
+      var RAF = window.requestAnimationFrame, CAF = window.cancelAnimationFrame;
+      window.requestAnimationFrame = function (cb) { return setTimeout(function () { cb(performance.now()); }, 16); };
+      window.cancelAnimationFrame = function (id) { clearTimeout(id); };
+      var restore = function () { window.requestAnimationFrame = RAF; window.cancelAnimationFrame = CAF; };
       skip = true; try { a.click(); } finally { skip = false; }
       return new Promise(function (res) {
         var t0 = performance.now();
@@ -820,7 +825,7 @@
           var h1 = document.querySelector('main h1'); g = gallery();
           if ((location.pathname === path && h1 && g && g.complete && g.naturalWidth) || performance.now() - t0 > 2600) {
             window.scrollTo(0, 0); if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
-            if (g) g.style.viewTransitionName = 'pbimg'; res(); return; }
+            if (g) g.style.viewTransitionName = 'pbimg'; restore(); res(); return; }
           setTimeout(w, 30); /* rAF is paused while the transition holds the screen */
         })();
       });
