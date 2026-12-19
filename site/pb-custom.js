@@ -788,7 +788,7 @@
   var E = 'cubic-bezier(.32,.72,0,1)', H = document.documentElement;
   var st = document.createElement('style');
   st.textContent = '#pb-ov{position:fixed;inset:0;z-index:58;pointer-events:none;contain:strict;will-change:opacity}'
-    + '#pb-ov .bg{position:absolute;inset:0;will-change:opacity}html.pb-ovon .sticky-product-bar{visibility:hidden}'
+    + '#pb-ov .bg{position:absolute;inset:0;will-change:opacity}'
     + '#pb-ov .im{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden;overflow:hidden;border-radius:24px;background:#EDE6DD;transform:translateZ(0)}'
     + 'html.dark #pb-ov .im{background:#1A2C2E}'
     + '#pb-ov .im img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transform-origin:50% 0;will-change:transform;backface-visibility:hidden}';
@@ -808,13 +808,16 @@
   function finalRect() { /* where the product photo sits on this phone (learned from the last open), else the default */
     try { var m = JSON.parse(localStorage.getItem('pbGal') || 'null'); if (m && m.vw === innerWidth) return { left: m.left, top: m.top, width: m.width, height: m.height }; } catch (e) {}
     var w = Math.min(innerWidth, 768) - 20; return { left: 10, top: 93, width: w, height: Math.round(w * 450 / 390) }; }
+  var barOff = false; function hideBar(on) { /* the product page's sticky cart bar sits above the overlay: hide it on the element itself, not via a page-wide class */
+    barOff = on; document.querySelectorAll('.sticky-product-bar').forEach(function (b) { b.style.visibility = on ? 'hidden' : ''; });
+    if (on) (function k() { if (!barOff) return; document.querySelectorAll('.sticky-product-bar').forEach(function (b) { if (b.style.visibility !== 'hidden') b.style.visibility = 'hidden'; }); setTimeout(k, 60); })(); }
   function mk(src) {
     var ov = document.createElement('div'); ov.id = 'pb-ov';
     var bg = document.createElement('div'); bg.className = 'bg'; bg.style.background = bgColor();
     var im = document.createElement('div'); im.className = 'im'; var f = finalRect();
     im.style.width = f.width + 'px'; im.style.height = f.height + 'px';
     var i = document.createElement('img'); i.decoding = 'sync'; i.src = src; im.appendChild(i);
-    ov.appendChild(bg); ov.appendChild(im); document.body.appendChild(ov); H.classList.add('pb-ovon');
+    ov.appendChild(bg); ov.appendChild(im); document.body.appendChild(ov); hideBar(true);
     return { ov: ov, bg: bg, im: im, img: i, f: f };
   }
   function tf(r, f) { return 'translate3d(' + r.left + 'px,' + r.top + 'px,0) scale(' + (r.width / f.width) + ',' + (r.height / f.height) + ')'; }
@@ -855,7 +858,7 @@
   }
   function fadeOut(o, extra) { window.__pbDiag && __pbDiag.mark('overlay:fade');
     showNow(); setTimeout(showNow, 120);
-    H.classList.remove('pb-ovon');
+    hideBar(false);
     document.querySelectorAll('.sticky-product-bar').forEach(function (b) { b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' }); });
     var a = o.ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
     a.onfinish = function () { o.ov.remove(); window.__pbDiag && __pbDiag.mark('overlay:end'); if (extra) extra(); };
@@ -867,7 +870,14 @@
   /* DOM quiet detector: the store is done building when nothing has changed for a moment */
   var lastMut = performance.now(); new MutationObserver(function () { lastMut = performance.now(); }).observe(document.documentElement, { childList: true, subtree: true });
   function quiet(ms) { return performance.now() - lastMut > ms; }
-  function spaGo(p) { var x = document.createElement('a'); x.href = p; x.style.display = 'none'; document.body.appendChild(x); skip = true; try { x.click(); } finally { skip = false; x.remove(); } }
+  function routeTo(a) { /* hand the click to the store's router; if it ignores it, route inside the app ourselves instead of letting the browser reload the page */
+    var href = a.getAttribute('href'), url = new URL(a.href, location.href);
+    var guard = function (ev) { if (!ev.defaultPrevented) { ev.preventDefault(); history.pushState(history.state, '', url.pathname + url.search + url.hash); dispatchEvent(new PopStateEvent('popstate', { state: history.state })); window.__pbDiag && __pbDiag.mark('route:fallback', url.pathname); } };
+    addEventListener('click', guard, { once: true });
+    skip = true; try { a.click(); } finally { skip = false; }
+    setTimeout(function () { removeEventListener('click', guard); }, 0);
+  }
+  function spaGo(p) { var x = document.createElement('a'); x.href = p; x.style.display = 'none'; document.body.appendChild(x); routeTo(x); x.remove(); }
   window.addEventListener('click', function (e) {
     if (skip || busy || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
@@ -882,7 +892,7 @@
     var o = mk(src);
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
     morph(o, R4(r), o.f, 500);
-    setTimeout(function () { window.__pbDiag && __pbDiag.mark('open:route'); skip = true; try { a.click(); } finally { skip = false; } }, 480); /* the store renders only after the photo has (nearly) landed, so nothing heavy runs during the motion */
+    setTimeout(function () { window.__pbDiag && __pbDiag.mark('open:route'); routeTo(a); }, 480); /* the store renders only after the photo has (nearly) landed, so nothing heavy runs during the motion */
     Promise.all([new Promise(function (r) { setTimeout(r, 520); }), new Promise(function (r) { setTimeout(r, 500); }).then(function () { return wait(settled(path), 1800); })]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
@@ -904,30 +914,37 @@
     var g = gi ? gi.getBoundingClientRect() : null;
     var o = mk(lc.src), A = g ? R4(g) : o.f;
     var shrink = morph(o, A, lc.r, 520);
-    var card = null, t0 = Date.now(), same = 0, lastH = 0;
-    var ready = shrink.finished.then(function () { window.__pbDiag && __pbDiag.mark('close:shrunk'); if (nav) nav(); }).then(function () { return wait(function () {
-      if (isP(location.pathname)) return false;
-      if (document.documentElement.scrollHeight < lc.y + innerHeight * .9) { if (Math.abs(scrollY - lc.y) > 2) window.scrollTo({ top: lc.y, left: 0, behavior: 'instant' }); return false; }
-      var want = lc.py != null ? lc.py : lc.y + lc.r.top, best = null, bd = 1e9;
+    var card = null, same = 0, lastH = 0, mine = -1, extT = 0;
+    var want = lc.py != null ? lc.py : lc.y + lc.r.top;
+    function findCard() {
+      var best = null, bd = 1e9;
       [].slice.call(document.querySelectorAll('a[href]')).forEach(function (x) { if (pathOf(x.href) !== lc.path) return; var c = x.closest('.s-product-card-vertical, .s-product-card-entry') || x, rr = c.getBoundingClientRect(); if (rr.height <= 60) return; var dd = Math.abs(rr.top + scrollY - want); if (dd < bd) { bd = dd; best = x; } });
-      var a = best && bd < innerHeight * 1.5 ? best : null;
-      var p = a && photoOf(a) || (a && { box: (a.closest('.s-product-card-vertical, .s-product-card-entry') || a).querySelector('.s-product-card-image') });
-      if (!p || !p.box) { if (Math.abs(scrollY - lc.y) > 2) window.scrollTo({ top: lc.y, left: 0, behavior: 'instant' }); return false; }
-      var d = (p.img || p.box).getBoundingClientRect().top - lc.r.top; /* keep the card exactly where it was on screen, even while sections above it load */
-      if (Math.abs(d) > 2) window.scrollTo({ top: Math.max(0, scrollY + d), left: 0, behavior: 'instant' });
-      var hh = document.documentElement.scrollHeight; same = (hh === lastH && Math.abs(d) <= 2) ? same + 1 : 0; lastH = hh;
-      if (same >= 3 && quiet(150) && (!p.img || p.img.complete)) { card = p; return true; }
+      if (!best || bd > innerHeight * 1.5) return null;
+      var p = photoOf(best) || { box: (best.closest('.s-product-card-vertical, .s-product-card-entry') || best).querySelector('.s-product-card-image') };
+      return p && p.box ? p : null;
+    }
+    function setY(y) { y = Math.max(0, Math.round(y)); mine = y; window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+    function onScr() { if (Math.abs(scrollY - mine) > 2) extT = performance.now(); } /* something else (the store / Safari) moved the page */
+    addEventListener('scroll', onScr, { passive: true });
+    function pinOnce() { var p = findCard(); if (!p) return null; var d = (p.img || p.box).getBoundingClientRect().top - lc.r.top; if (Math.abs(d) > 2) setY(scrollY + d); return { p: p, d: d }; }
+    var ready = shrink.finished.then(function () { window.__pbDiag && __pbDiag.mark('close:shrunk'); if (nav) nav(); }).then(function () { return wait(function () {
+      if (isP(location.pathname) && location.pathname !== lc.from) return false;
+      if (location.pathname !== lc.from) return false;
+      if (document.documentElement.scrollHeight < lc.y + innerHeight * .9) { if (Math.abs(scrollY - lc.y) > 2) setY(lc.y); return false; }
+      var r = pinOnce(); if (!r) { if (Math.abs(scrollY - lc.y) > 2) setY(lc.y); return false; }
+      var hh = document.documentElement.scrollHeight; same = (hh === lastH && Math.abs(r.d) <= 2) ? same + 1 : 0; lastH = hh;
+      /* done only when: card on its spot for a while, page stopped changing, nobody else moved the scroll lately, photo loaded */
+      if (same >= 4 && quiet(200) && performance.now() - extT > 250 && (!r.p.img || r.p.img.complete)) { card = r.p; return true; }
       return false;
-    }, 3000); });
+    }, 3500); });
     ready.then(function () { window.__pbDiag && __pbDiag.mark('close:homeReady');
       showNow();
       var end = card ? (card.img || card.box).getBoundingClientRect() : null;
-      var pin = card && (card.img || card.box);
-      var done = function () { window.__pbDiag && __pbDiag.mark('overlay:end'); o.ov.remove(); H.classList.remove('pb-ovon'); busy = false; window.__pbZoomOn = false; STACK.pop(); save(); last = topFor(location.pathname);
-        /* for a moment after, hold the card in place if the store tries to move the page (no visible scroll); stop as soon as the user touches */
-        var stop = false, off = function () { stop = true; }, t0 = Date.now();
+      var done = function () { window.__pbDiag && __pbDiag.mark('overlay:end'); o.ov.remove(); hideBar(false); busy = false; window.__pbZoomOn = false; STACK.pop(); save(); last = topFor(location.pathname);
+        /* for a while after, keep the card where it is if the store/Safari tries to move the page; stop as soon as the user touches */
+        var stop = false, off = function () { stop = true; removeEventListener('scroll', onScr); }, t0 = Date.now();
         addEventListener('touchstart', off, { once: true, passive: true }); addEventListener('wheel', off, { once: true, passive: true });
-        (function g() { if (stop || !pin || !pin.isConnected || Date.now() - t0 > 2500) return; var d = pin.getBoundingClientRect().top - lc.r.top; if (Math.abs(d) > 2) window.scrollTo({ top: Math.max(0, scrollY + d), left: 0, behavior: 'instant' }); requestAnimationFrame(g); })();
+        (function g() { if (stop || Date.now() - t0 > 3000) { removeEventListener('scroll', onScr); return; } pinOnce(); requestAnimationFrame(g); })();
       };
       if (end && (Math.abs(end.top - lc.r.top) > 2 || Math.abs(end.left - lc.r.left) > 2)) /* card moved a little: glide onto it */
         morph(o, o.cur, R4(end), 220);

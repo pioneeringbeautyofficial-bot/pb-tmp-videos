@@ -691,7 +691,6 @@ html.pb-ready.pb-fadein main,html.pb-ready.pb-fadein footer.store-footer{animati
 /* product page on phones: keep the header (the theme hid it) */
 @media (max-width:767px){.site-header--product .site-header__bar{visibility:visible!important;height:auto!important}.site-header--product .site-header__bar-outer{min-height:auto!important}}
 /* perf: nothing heavy runs under the product open/close overlay (home re-render used to start 150+ reveal animations at once) */
-html.pb-ovon .pb-reveal{animation:none!important;transition:none!important;filter:none!important;opacity:1!important;transform:none!important}
 /* perf: the theme leaves ~33 loading placeholders pulsing forever (hidden ones too) — stop them once the page is up */
 html.pb-calm .s-skeleton-pulse{animation:none!important}
 /* perf (from the diagnostic report): the theme's loading placeholders pulse by the hundred (s-skeleton-pulse / -fade) — keep them as still grey blocks */
