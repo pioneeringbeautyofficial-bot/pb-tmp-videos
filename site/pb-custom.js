@@ -783,7 +783,7 @@
   if (window.__pbZoom) return; window.__pbZoom = 1;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var SPR = 'linear(0,0.009,0.035 2.1%,0.141 4.4%,0.281 6.7%,0.723 13.2%,0.851 15.8%,0.938 18.6%,0.992 21.7%,1.02 25.4%,1.031 29.7%,1.022 36.5%,1.003 49.1%,0.998 56%,1)';
-  var spring = (CSS.supports && CSS.supports('animation-timing-function', SPR)) ? SPR : 'cubic-bezier(.2,.9,.25,1)';
+  var spring = 'cubic-bezier(.32,.72,0,1)'; /* Apple's own sheet curve; cubic-bezier keeps the animation on Safari's GPU thread (linear() springs fall back to the main thread) */
   var st = document.createElement('style');
   st.textContent = '.pbz-bg,.pbz-im{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;will-change:transform,opacity;transform-origin:0 0;backface-visibility:hidden}'
     + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:44px;overflow:hidden}'
@@ -834,7 +834,7 @@
     var bgFrom = 'translate3d(' + rc.left + 'px,' + rc.top + 'px,0) scale(' + (rc.width / W) + ',' + (rc.height / H) + ')';
     var imFrom = 'translate3d(' + (r.left + (r.width - fw * s0) / 2) + 'px,' + (r.top + (r.height - fh * s0) / 2) + 'px,0) scale(' + s0 + ')';
     var imTo = 'translate3d(' + fx + 'px,' + fy + 'px,0) scale(1)';
-    var D = 560;
+    var D = 520;
     bg.style.visibility = im.style.visibility = 'visible'; /* inline style: no full-page style recalc */
     anim(bg, [{ transform: bgFrom }, { transform: 'translate3d(0,0,0) scale(1,1)' }], { duration: D, easing: spring, fill: 'forwards' }); /* transform only = runs on the GPU even while the page loads */
     anim(im, [{ transform: imFrom }, { transform: imTo }], { duration: D, easing: spring, fill: 'forwards' });
