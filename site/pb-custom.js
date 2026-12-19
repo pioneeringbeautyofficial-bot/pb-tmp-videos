@@ -746,7 +746,7 @@
     var ims = [].slice.call(document.querySelectorAll('main img')).filter(function (i) { var r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width > 40; });
     return ims.every(function (i) { return i.complete; });
   }
-  function show() { if (h.classList.contains('pb-ready')) return; h.classList.add('pb-ready', 'pb-fadein'); setTimeout(function () { h.classList.remove('pb-fadein'); }, 700); }
+  function show() { if (h.classList.contains('pb-ready')) return; h.classList.add('pb-ready', 'pb-fadein'); setTimeout(function () { h.classList.remove('pb-fadein'); }, 700); setTimeout(function () { h.classList.add('pb-calm'); }, 2500); }
   (function tick() {
     if (h.classList.contains('pb-ready')) return;
     var el = Date.now() - t0;
@@ -966,9 +966,14 @@
   if (!on) return;
 
   var T0 = performance.now(), LOG = [], MAX = 600, phase = '', phaseT = 0, ph = {}, mut = 0, imgs = 0, touching = false, lastY = scrollY;
-  function now() { return Math.round(performance.now() - T0); }
+  /* keep the log across refreshes / page loads */
+  var SK = 'pbDiagLog', base = 0;
+  try { var sv = JSON.parse(localStorage.getItem(SK) || 'null'); if (sv) { LOG = sv.log || []; ph = sv.ph || {}; base = sv.t || 0; LOG.push('—— تحميل/ريفريش جديد (' + ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type || '?') + ') ——'); } } catch (e) {}
+  var svT = 0; function persist() { clearTimeout(svT); svT = setTimeout(function () { try { localStorage.setItem(SK, JSON.stringify({ log: LOG, ph: ph, t: now() })); } catch (e) {} }, 400); }
+  addEventListener('pagehide', function () { try { localStorage.setItem(SK, JSON.stringify({ log: LOG, ph: ph, t: now() })); } catch (e) {} });
+  function now() { return Math.round(performance.now() - T0 + base); }
   function path() { return location.pathname.replace(/^\/ar/, '') || '/'; }
-  function add(type, msg) { LOG.push(now() + 'ms ' + type + ' ' + msg); if (LOG.length > MAX) LOG.shift(); upd(); }
+  function add(type, msg) { LOG.push(now() + 'ms ' + type + ' ' + msg); if (LOG.length > MAX) LOG.shift(); upd(); persist(); }
   function stat(name) { return ph[name] || (ph[name] = { n: 0, dur: [], frames: 0, jank: 0, worst: 0, lost: 0 }); }
   window.__pbDiag = { mark: function (k, v) {
     add('●', k + (v ? ' ' + v : '') + ' @' + path() + ' y=' + Math.round(scrollY));
@@ -987,6 +992,9 @@
     'Low Power/تقليل فريمات: يتقاس من معدل الفريمات تحت'
   ];
 
+  function animSum() { if (!document.getAnimations) return '?'; var A = document.getAnimations(), m = {};
+    A.forEach(function (x) { var k = x.animationName || x.transitionProperty || 'js'; m[k] = (m[k] || 0) + 1; });
+    return A.length + ' (' + Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 3).map(function (k) { return k + '×' + m[k]; }).join(' ') + ')'; }
   /* frame monitor: every gap > 25ms = dropped frames, with what was going on */
   var last = performance.now(), fps = [], winStart = last, winFrames = 0;
   function frame(t) {
@@ -999,7 +1007,7 @@
     if (gap > 25 && document.visibilityState === 'visible') {
       var lost = Math.round(gap / 16.7) - 1;
       if (phase) { var s2 = stat(phase); s2.jank++; s2.lost += lost; s2.worst = Math.max(s2.worst, Math.round(gap)); }
-      if (gap > 34) add(gap > 100 ? '⛔' : '⚠', 'فريم ' + Math.round(gap) + 'ms (' + lost + ' فريم واقع) @' + path() + ' y=' + Math.round(y) + (phase ? ' [' + phase + ']' : '') + ' تغييرات DOM=' + mut + ' صور=' + imgs + ' أنيميشن=' + (document.getAnimations ? document.getAnimations().length : '?') + (touching ? ' لمس' : ''));
+      if (gap > 34) add(gap > 100 ? '⛔' : '⚠', 'فريم ' + Math.round(gap) + 'ms (' + lost + ' فريم واقع) @' + path() + ' y=' + Math.round(y) + (phase ? ' [' + phase + ']' : '') + ' تغييرات DOM=' + mut + ' صور=' + imgs + ' أنيميشن=' + animSum() + (touching ? ' لمس' : ''));
     }
     mut = 0; imgs = 0;
     requestAnimationFrame(frame);
@@ -1048,7 +1056,7 @@
     var a = e.target.getAttribute('data-a'), r = summary();
     if (a === 'copy') { (navigator.clipboard ? navigator.clipboard.writeText(r) : Promise.reject()).then(function () { e.target.textContent = 'اتنسخ ✓'; }, function () { var t = document.createElement('textarea'); t.value = r; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); e.target.textContent = 'اتنسخ ✓'; }); }
     if (a === 'share' && navigator.share) navigator.share({ text: r }).catch(function () {});
-    if (a === 'clr') { LOG = []; ph = {}; fps = []; T0 = performance.now(); upd(); }
+    if (a === 'clr') { LOG = []; ph = {}; fps = []; T0 = performance.now(); base = 0; try { localStorage.removeItem(SK); } catch (x) {} upd(); }
     if (a === 'off') { try { localStorage.setItem(KEY, '0'); } catch (x) {} location.reload(); }
   });
   add('●', 'بدأ التسجيل @' + path());
