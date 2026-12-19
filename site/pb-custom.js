@@ -830,7 +830,7 @@
     window.__pbZoomOn = true;
     /* hold the page change until the zoom is running on the GPU, so the page build can't freeze its first frames */
     e.preventDefault(); e.stopImmediatePropagation();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 140); }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 360); }); });
     cur = { bg: bg, im: im, t0: performance.now(), path: new URL(a.href, location.href).pathname };
     var c = cur, n = 0;
     (function wait() {
