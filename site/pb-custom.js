@@ -896,7 +896,13 @@
     Promise.all([ready, shrink.finished]).then(function () {
       showNow();
       var end = card ? (card.img || card.box).getBoundingClientRect() : null;
-      var done = function () { o.ov.remove(); busy = false; window.__pbZoomOn = false; last = null; };
+      var pin = card && (card.img || card.box);
+      var done = function () { o.ov.remove(); busy = false; window.__pbZoomOn = false; last = null;
+        /* for a moment after, hold the card in place if the store tries to move the page (no visible scroll); stop as soon as the user touches */
+        var stop = false, off = function () { stop = true; }, t0 = Date.now();
+        addEventListener('touchstart', off, { once: true, passive: true }); addEventListener('wheel', off, { once: true, passive: true });
+        (function g() { if (stop || !pin || Date.now() - t0 > 1500) return; var d = pin.getBoundingClientRect().top - lc.r.top; if (Math.abs(d) > 2) window.scrollTo({ top: scrollY + d, left: 0, behavior: 'instant' }); requestAnimationFrame(g); })();
+      };
       if (end && (Math.abs(end.top - lc.r.top) > 2 || Math.abs(end.left - lc.r.left) > 2)) /* card moved a little: glide onto it */
         o.im.animate([{ transform: tf(lc.r, o.f) }, { transform: tf(end, o.f) }], { duration: 220, easing: E, fill: 'forwards' });
       o.bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease-out', fill: 'forwards' });
