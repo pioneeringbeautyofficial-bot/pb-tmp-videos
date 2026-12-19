@@ -850,7 +850,7 @@
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
     o.im.animate([{ transform: tf(r, o.f), borderRadius: rad(r, o.f) }, { transform: tfF(o.f), borderRadius: '26px' }], { duration: 480, easing: E, fill: 'forwards' });
     setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 90);
-    Promise.all([new Promise(function (r) { setTimeout(r, 500); }), wait(settled(path), 3000)]).then(function () {
+    Promise.all([new Promise(function (r) { setTimeout(r, 500); }), wait(settled(path), 1800)]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
       requestAnimationFrame(function () { fadeOut(o, function () { busy = false; window.__pbZoomOn = false; }); });
