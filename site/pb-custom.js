@@ -786,7 +786,7 @@
   var spring = (CSS.supports && CSS.supports('animation-timing-function', SPR)) ? SPR : 'cubic-bezier(.2,.9,.25,1)';
   var st = document.createElement('style');
   st.textContent = '.pbz-bg,.pbz-im{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;will-change:transform,opacity;transform-origin:0 0;backface-visibility:hidden}'
-    + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:44px;overflow:hidden}'
+    + '.pbz-idle{visibility:hidden;opacity:0}' + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:44px;overflow:hidden}'
     + '.pbz-im{object-fit:cover;border-radius:26px}'
     ;
   document.head.appendChild(st);
@@ -794,11 +794,14 @@
   function isP(u) { try { return /\/p\d+\/?$/.test(new URL(u, location.href).pathname); } catch (e) { return false; } }
   function bgColor() { var c = getComputedStyle(document.body).backgroundColor; return (c && c !== 'rgba(0, 0, 0, 0)') ? c : (h.classList.contains('dark') ? '#121313' : '#FCF8F4'); }
   function anim(el, kf, o) { try { return el.animate(kf, o); } catch (e) { return null; } }
+  var BG = document.createElement('div'), IM = document.createElement('img'); BG.className = 'pbz-bg pbz-idle'; IM.className = 'pbz-im pbz-idle'; IM.decoding = 'sync'; IM.alt = '';
+  function mount() { if (!BG.isConnected && document.body) { document.body.appendChild(BG); document.body.appendChild(IM); } }
+  if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
   var cur = null;
   function cleanup() { if (!cur) return; var c = cur; cur = null; window.__pbZoomOn = false;
     var a = anim(c.im, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
     var b = anim(c.bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
-    setTimeout(function () { c.im.remove(); c.bg.remove(); }, 300);
+    setTimeout(function () { [c.im, c.bg].forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); x.classList.add('pbz-idle'); }); }, 300);
   }
   var skip = false;
   window.addEventListener('click', function (e) {
@@ -810,23 +813,22 @@
     var img = card.querySelector('.s-product-card-image img, img');
     var src = img && (img.currentSrc || img.src); if (!src) return;
     var r = (img.closest('.s-product-card-image') || img).getBoundingClientRect(); if (!r.width) return;
-    if (cur) { cur.im.remove(); cur.bg.remove(); cur = null; }
+    if (cur) { cur = null; } mount();
     var W = innerWidth, H = innerHeight, rc = card.getBoundingClientRect();
-    var bg = document.createElement('div'); bg.className = 'pbz-bg'; bg.style.setProperty('--pbz-c', bgColor());
-    var im = document.createElement('img'); im.className = 'pbz-im'; im.decoding = 'sync'; im.src = src; /* already decoded: no stall on the first frame */
+    var bg = BG, im = IM; [bg, im].forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); }); bg.style.setProperty('--pbz-c', bgColor());
+    if (im.src !== src) im.src = src; /* same file the card already decoded */
     /* final place of the photo: full width under the header, like the product page gallery */
     var pad = W < 769 ? 10 : Math.max(24, (W - 1200) / 2), fw = W < 769 ? W - pad * 2 : Math.min(560, W * .42), ar = (img.naturalHeight && img.naturalWidth) ? img.naturalHeight / img.naturalWidth : 1000 / 805;
     var fh = fw * ar, fx = W < 769 ? pad : W - pad - fw, fy = W < 769 ? 76 : 110;
     im.style.width = fw + 'px'; im.style.height = fh + 'px';
-    document.body.appendChild(bg); document.body.appendChild(im);
     var sx = r.width / fw, sy = r.height / fh, s0 = Math.max(sx, sy);
     var bgFrom = 'translate3d(' + rc.left + 'px,' + rc.top + 'px,0) scale(' + (rc.width / W) + ',' + (rc.height / H) + ')';
     var imFrom = 'translate3d(' + (r.left + (r.width - fw * s0) / 2) + 'px,' + (r.top + (r.height - fh * s0) / 2) + 'px,0) scale(' + s0 + ')';
     var imTo = 'translate3d(' + fx + 'px,' + fy + 'px,0) scale(1)';
     var D = 560;
+    bg.classList.remove('pbz-idle'); im.classList.remove('pbz-idle');
     anim(bg, [{ transform: bgFrom }, { transform: 'translate3d(0,0,0) scale(1,1)' }], { duration: D, easing: spring, fill: 'forwards' }); /* transform only = runs on the GPU even while the page loads */
     anim(im, [{ transform: imFrom }, { transform: imTo }], { duration: D, easing: spring, fill: 'forwards' });
-    img.style.visibility = 'hidden'; setTimeout(function () { img.style.visibility = ''; }, D + 600);
     window.__pbZoomOn = true;
     /* hold the page change until the zoom is running on the GPU, so the page build can't freeze its first frames */
     e.preventDefault(); e.stopImmediatePropagation();
