@@ -786,7 +786,7 @@
   var spring = (CSS.supports && CSS.supports('animation-timing-function', SPR)) ? SPR : 'cubic-bezier(.2,.9,.25,1)';
   var st = document.createElement('style');
   st.textContent = '.pbz-bg,.pbz-im{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;will-change:transform,opacity;transform-origin:0 0;backface-visibility:hidden}'
-    + '.pbz-idle{visibility:hidden;opacity:0}' + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:44px;overflow:hidden}'
+    + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:44px;overflow:hidden}'
     + '.pbz-im{object-fit:cover;border-radius:26px}'
     ;
   document.head.appendChild(st);
@@ -794,14 +794,14 @@
   function isP(u) { try { return /\/p\d+\/?$/.test(new URL(u, location.href).pathname); } catch (e) { return false; } }
   function bgColor() { var c = getComputedStyle(document.body).backgroundColor; return (c && c !== 'rgba(0, 0, 0, 0)') ? c : (h.classList.contains('dark') ? '#121313' : '#FCF8F4'); }
   function anim(el, kf, o) { try { return el.animate(kf, o); } catch (e) { return null; } }
-  var BG = document.createElement('div'), IM = document.createElement('img'); BG.className = 'pbz-bg pbz-idle'; IM.className = 'pbz-im pbz-idle'; IM.decoding = 'sync'; IM.alt = '';
+  var BG = document.createElement('div'), IM = document.createElement('img'); BG.className = 'pbz-bg'; IM.className = 'pbz-im'; BG.style.visibility = IM.style.visibility = 'hidden'; IM.decoding = 'sync'; IM.alt = '';
   function mount() { if (!BG.isConnected && document.body) { document.body.appendChild(BG); document.body.appendChild(IM); } }
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
   var cur = null;
   function cleanup() { if (!cur) return; var c = cur; cur = null; window.__pbZoomOn = false;
     var a = anim(c.im, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
     var b = anim(c.bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
-    setTimeout(function () { [c.im, c.bg].forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); x.classList.add('pbz-idle'); }); }, 300);
+    setTimeout(function () { [c.im, c.bg].forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); x.style.visibility = 'hidden'; }); }, 300);
   }
   var skip = false;
   window.addEventListener('click', function (e) {
@@ -826,7 +826,7 @@
     var imFrom = 'translate3d(' + (r.left + (r.width - fw * s0) / 2) + 'px,' + (r.top + (r.height - fh * s0) / 2) + 'px,0) scale(' + s0 + ')';
     var imTo = 'translate3d(' + fx + 'px,' + fy + 'px,0) scale(1)';
     var D = 560;
-    bg.classList.remove('pbz-idle'); im.classList.remove('pbz-idle');
+    bg.style.visibility = im.style.visibility = 'visible'; /* inline style: no full-page style recalc */
     anim(bg, [{ transform: bgFrom }, { transform: 'translate3d(0,0,0) scale(1,1)' }], { duration: D, easing: spring, fill: 'forwards' }); /* transform only = runs on the GPU even while the page loads */
     anim(im, [{ transform: imFrom }, { transform: imTo }], { duration: D, easing: spring, fill: 'forwards' });
     window.__pbZoomOn = true;
