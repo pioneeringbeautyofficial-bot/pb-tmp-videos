@@ -786,8 +786,8 @@
   var spring = (CSS.supports && CSS.supports('animation-timing-function', SPR)) ? SPR : 'cubic-bezier(.2,.9,.25,1)';
   var st = document.createElement('style');
   st.textContent = '.pbz-bg,.pbz-im{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;will-change:transform,opacity;transform-origin:0 0;backface-visibility:hidden}'
-    + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:0;overflow:hidden}'
-    + '.pbz-im{object-fit:cover;border-radius:22px}'
+    + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:44px;overflow:hidden}'
+    + '.pbz-im{object-fit:cover;border-radius:26px}'
     + 'html.pbz-on main,html.pbz-on footer{opacity:0}'
     + 'html.pbz-show main,html.pbz-show footer{opacity:1;transition:opacity .28s ease}';
   document.head.appendChild(st);
@@ -813,8 +813,7 @@
     if (cur) { cur.im.remove(); cur.bg.remove(); cur = null; }
     var W = innerWidth, H = innerHeight, rc = card.getBoundingClientRect();
     var bg = document.createElement('div'); bg.className = 'pbz-bg'; bg.style.setProperty('--pbz-c', bgColor());
-    var im = document.createElement('img'); im.className = 'pbz-im'; im.src = src.replace(/\/BrwEml\/[0-9a-f-]{36}-[\d.]+x[\d.]+-/, '/BrwEml/');
-    im.onerror = function () { im.onerror = null; im.src = src; };
+    var im = document.createElement('img'); im.className = 'pbz-im'; im.decoding = 'sync'; im.src = src; /* already decoded: no stall on the first frame */
     /* final place of the photo: full width under the header, like the product page gallery */
     var pad = W < 769 ? 10 : Math.max(24, (W - 1200) / 2), fw = W < 769 ? W - pad * 2 : Math.min(560, W * .42), ar = (img.naturalHeight && img.naturalWidth) ? img.naturalHeight / img.naturalWidth : 1000 / 805;
     var fh = fw * ar, fx = W < 769 ? pad : W - pad - fw, fy = W < 769 ? 76 : 110;
@@ -825,8 +824,8 @@
     var imFrom = 'translate3d(' + (r.left + (r.width - fw * s0) / 2) + 'px,' + (r.top + (r.height - fh * s0) / 2) + 'px,0) scale(' + s0 + ')';
     var imTo = 'translate3d(' + fx + 'px,' + fy + 'px,0) scale(1)';
     var D = 560;
-    anim(bg, [{ transform: bgFrom, borderRadius: (26 / (rc.width / W)) + 'px / ' + (26 / (rc.height / H)) + 'px' }, { transform: 'translate3d(0,0,0) scale(1,1)', borderRadius: '0px' }], { duration: D, easing: spring, fill: 'forwards' });
-    anim(im, [{ transform: imFrom, borderRadius: (22 / s0) + 'px' }, { transform: imTo, borderRadius: '26px' }], { duration: D, easing: spring, fill: 'forwards' });
+    anim(bg, [{ transform: bgFrom }, { transform: 'translate3d(0,0,0) scale(1,1)' }], { duration: D, easing: spring, fill: 'forwards' }); /* transform only = runs on the GPU even while the page loads */
+    anim(im, [{ transform: imFrom }, { transform: imTo }], { duration: D, easing: spring, fill: 'forwards' });
     img.style.visibility = 'hidden'; setTimeout(function () { img.style.visibility = ''; }, D + 600);
     h.classList.add('pbz-on'); window.__pbZoomOn = true;
     cur = { bg: bg, im: im, t0: performance.now(), path: new URL(a.href, location.href).pathname };
