@@ -425,15 +425,16 @@
       lightStep();
     }
     var pp = chips.querySelector('.pp');
-    function fill(k) {
-      var pr = P[k]; panel.classList.add('sw');
+    function fill(k, now) { /* now: first paint fills at once, so the section doesn't grow 300px a moment later and shove the page */
+      var pr = P[k]; if (!now) panel.classList.add('sw');
       pp.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); });
-      setTimeout(function () {
+      var doFill = function () {
         var pim = panel.querySelector('img'); pim.src = pr.img.replace(/\/BrwEml\/[0-9a-f-]{36}-[\d.]+x[\d.]+-/, '/BrwEml/'); pim.onerror = function () { pim.onerror = null; pim.src = pr.img; }; panel.style.setProperty('--pbg', 'url("' + pr.img + '")'); panel.querySelector('h3').textContent = pr.title;
         panel.querySelector('p').textContent = D[k] || ''; panel.querySelector('a.pb-btn').href = pr.href; panel.classList.remove('sw'); fillSteps(k);
-      }, 260);
+      };
+      if (now) doFill(); else setTimeout(doFill, 260);
     }
-    function show(i) {
+    function show(i, now) {
       var ks = T[i][1]; pp.innerHTML = '';
       pp.style.display = ks.length > 1 ? '' : 'none';
       if (ks.length > 1) ks.forEach(function (k) {
@@ -441,9 +442,9 @@
         b.onclick = function () { if (!b.classList.contains('on')) fill(k); };
         pp.appendChild(b);
       });
-      fill(ks[0]);
+      fill(ks[0], now);
     }
-    if (T.length) { container.insertBefore(chips, heroBlock); show(0); }
+    if (T.length) { container.insertBefore(chips, heroBlock); show(0, true); }
 
     /* آراء حقيقية من تقييمات المتجر تتبدّل تحت لوحة المنتج */
     var R = [['M', '«ماسك الباور جولد فاجئني صراحة بترطيبو رهيب، ترطيب عالي و ريحتو تجنن»', 'M Za · جدة'],
