@@ -696,5 +696,3 @@ html.pb-ovon .pb-reveal{animation:none!important;transition:none!important;filte
 html.pb-calm .s-skeleton-pulse{animation:none!important}
 /* perf (from the diagnostic report): the theme's loading placeholders pulse by the hundred (s-skeleton-pulse / -fade) — keep them as still grey blocks */
 [class*="s-skeleton"],[class*="s-skeleton"] *{animation:none!important}
-/* perf: while the open/close photo is on screen, the page under it builds with no animations at all */
-html.pb-ovon main,html.pb-ovon main *,html.pb-ovon footer,html.pb-ovon footer *{animation:none!important;transition:none!important}
