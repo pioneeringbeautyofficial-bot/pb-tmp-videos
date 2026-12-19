@@ -824,6 +824,7 @@
         (function w() {
           var h1 = document.querySelector('main h1'); g = gallery();
           if (g && g.loading === 'lazy') g.loading = 'eager';
+          window.__pbVTdbg = [location.pathname === path, !!h1, !!g, g ? Math.round(g.getBoundingClientRect().width) : 0, Math.round(performance.now() - t0)];
           if ((location.pathname === path && h1 && g && g.getBoundingClientRect().width > 60) || performance.now() - t0 > 2000) { /* the new view stays live, so the photo can finish loading during the morph */
             window.scrollTo(0, 0); if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
             if (g) g.style.viewTransitionName = 'pbimg'; restore(); res(); return; }
