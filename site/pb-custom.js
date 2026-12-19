@@ -627,6 +627,7 @@
     window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
   }
   function enter() {
+    if (window.__pbZoomOn) return;
     var h = document.documentElement; h.classList.remove('pb-enter'); void h.offsetWidth; h.classList.add('pb-enter');
     clearTimeout(enter.t); enter.t = setTimeout(function () { h.classList.remove('pb-enter'); }, 800);
   }
@@ -774,4 +775,79 @@
   function chk() { t = 0; document.querySelectorAll('.pb-reveal:not(.pb-done)').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top <= innerHeight - .82 * Math.min(r.height, innerHeight)) e.classList.add('pb-done'); }); }
   addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(chk); }, { passive: true });
   setInterval(chk, 1000);
+})();
+
+
+/* فتح صفحة المنتج زي فتح تطبيق على الآيفون: الكارت يكبر لحد ما يملا الشاشة بحركة سبرنج، والصورة تستقر مكان صورة المنتج */
+(function () {
+  if (window.__pbZoom) return; window.__pbZoom = 1;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SPR = 'linear(0,0.009,0.035 2.1%,0.141 4.4%,0.281 6.7%,0.723 13.2%,0.851 15.8%,0.938 18.6%,0.992 21.7%,1.02 25.4%,1.031 29.7%,1.022 36.5%,1.003 49.1%,0.998 56%,1)';
+  var spring = (CSS.supports && CSS.supports('animation-timing-function', SPR)) ? SPR : 'cubic-bezier(.2,.9,.25,1)';
+  var st = document.createElement('style');
+  st.textContent = '.pbz-bg,.pbz-im{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;will-change:transform,opacity;transform-origin:0 0;backface-visibility:hidden}'
+    + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:0;overflow:hidden}'
+    + '.pbz-im{object-fit:cover;border-radius:22px}'
+    + 'html.pbz-on main,html.pbz-on footer{opacity:0}'
+    + 'html.pbz-show main,html.pbz-show footer{opacity:1;transition:opacity .28s ease}';
+  document.head.appendChild(st);
+  var h = document.documentElement;
+  function isP(u) { try { return /\/p\d+\/?$/.test(new URL(u, location.href).pathname); } catch (e) { return false; } }
+  function bgColor() { var c = getComputedStyle(document.body).backgroundColor; return (c && c !== 'rgba(0, 0, 0, 0)') ? c : (h.classList.contains('dark') ? '#121313' : '#FCF8F4'); }
+  function anim(el, kf, o) { try { return el.animate(kf, o); } catch (e) { return null; } }
+  var cur = null;
+  function cleanup() { if (!cur) return; var c = cur; cur = null; window.__pbZoomOn = false;
+    h.classList.add('pbz-show'); h.classList.remove('pbz-on');
+    var a = anim(c.im, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
+    var b = anim(c.bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
+    setTimeout(function () { c.im.remove(); c.bg.remove(); h.classList.remove('pbz-show'); }, 300);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || !isP(a.href) || a.target === '_blank') return;
+    if (new URL(a.href, location.href).pathname === location.pathname) return;
+    var card = a.closest('.s-product-card-vertical, .s-product-card-entry, #pb-chips, .pb-alt, .it') || a;
+    var img = card.querySelector('.s-product-card-image img, img');
+    var src = img && (img.currentSrc || img.src); if (!src) return;
+    var r = (img.closest('.s-product-card-image') || img).getBoundingClientRect(); if (!r.width) return;
+    if (cur) { cur.im.remove(); cur.bg.remove(); cur = null; }
+    var W = innerWidth, H = innerHeight, rc = card.getBoundingClientRect();
+    var bg = document.createElement('div'); bg.className = 'pbz-bg'; bg.style.setProperty('--pbz-c', bgColor());
+    var im = document.createElement('img'); im.className = 'pbz-im'; im.src = src.replace(/\/BrwEml\/[0-9a-f-]{36}-[\d.]+x[\d.]+-/, '/BrwEml/');
+    im.onerror = function () { im.onerror = null; im.src = src; };
+    /* final place of the photo: full width under the header, like the product page gallery */
+    var pad = W < 769 ? 10 : Math.max(24, (W - 1200) / 2), fw = W < 769 ? W - pad * 2 : Math.min(560, W * .42), ar = (img.naturalHeight && img.naturalWidth) ? img.naturalHeight / img.naturalWidth : 1000 / 805;
+    var fh = fw * ar, fx = W < 769 ? pad : W - pad - fw, fy = W < 769 ? 76 : 110;
+    im.style.width = fw + 'px'; im.style.height = fh + 'px';
+    document.body.appendChild(bg); document.body.appendChild(im);
+    var sx = r.width / fw, sy = r.height / fh, s0 = Math.max(sx, sy);
+    var bgFrom = 'translate3d(' + rc.left + 'px,' + rc.top + 'px,0) scale(' + (rc.width / W) + ',' + (rc.height / H) + ')';
+    var imFrom = 'translate3d(' + (r.left + (r.width - fw * s0) / 2) + 'px,' + (r.top + (r.height - fh * s0) / 2) + 'px,0) scale(' + s0 + ')';
+    var imTo = 'translate3d(' + fx + 'px,' + fy + 'px,0) scale(1)';
+    var D = 560;
+    anim(bg, [{ transform: bgFrom, borderRadius: (26 / (rc.width / W)) + 'px / ' + (26 / (rc.height / H)) + 'px' }, { transform: 'translate3d(0,0,0) scale(1,1)', borderRadius: '0px' }], { duration: D, easing: spring, fill: 'forwards' });
+    anim(im, [{ transform: imFrom, borderRadius: (22 / s0) + 'px' }, { transform: imTo, borderRadius: '26px' }], { duration: D, easing: spring, fill: 'forwards' });
+    img.style.visibility = 'hidden'; setTimeout(function () { img.style.visibility = ''; }, D + 600);
+    h.classList.add('pbz-on'); window.__pbZoomOn = true;
+    cur = { bg: bg, im: im, t0: performance.now(), path: new URL(a.href, location.href).pathname };
+    var c = cur, n = 0;
+    (function wait() {
+      if (cur !== c) return;
+      var g = document.querySelector('.details-slider img'), h1 = document.querySelector('main h1');
+      var ready = location.pathname === c.path && g && g.complete && g.naturalWidth && h1 && performance.now() - c.t0 > D;
+      if (ready) {
+        var gr = g.getBoundingClientRect();
+        if (gr.width > 40 && gr.top < H) { /* settle exactly on the gallery photo */
+          var cs = getComputedStyle(g).objectFit === 'contain';
+          var k = gr.width / fw;
+          anim(im, [{ transform: imTo }, { transform: 'translate3d(' + gr.left + 'px,' + gr.top + 'px,0) scale(' + k + ')' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+          setTimeout(cleanup, 230);
+        } else cleanup();
+        return;
+      }
+      if (n++ > 300) { cleanup(); return; } /* ~5s safety */
+      requestAnimationFrame(wait);
+    })();
+  }, true);
+  addEventListener('popstate', function () { if (cur) cleanup(); });
 })();
