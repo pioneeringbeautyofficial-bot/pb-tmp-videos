@@ -856,12 +856,13 @@
   function showNow() { /* content already on screen appears at once (no slow blur reveal behind the overlay) */
     document.querySelectorAll('.pb-reveal:not(.pb-done)').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < innerHeight * 1.2) { e.style.transition = 'none'; e.classList.add('pb-in', 'pb-done'); requestAnimationFrame(function () { e.style.transition = ''; }); } });
   }
-  function fadeOut(o, extra) { window.__pbDiag && __pbDiag.mark('overlay:fade');
-    showNow(); setTimeout(showNow, 120);
-    hideBar(false);
-    document.querySelectorAll('.sticky-product-bar').forEach(function (b) { b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' }); });
-    var a = o.ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
-    a.onfinish = function () { o.ov.remove(); window.__pbDiag && __pbDiag.mark('overlay:end'); if (extra) extra(); };
+  function fadeOut(o, extra) { /* all page changes happen first (under the overlay), two frames to paint them, then a fade that touches nothing but opacity */
+    showNow(); hideBar(false);
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      window.__pbDiag && __pbDiag.mark('overlay:fade');
+      var a = o.ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
+      a.onfinish = function () { o.ov.remove(); window.__pbDiag && __pbDiag.mark('overlay:end'); if (extra) extra(); };
+    }); });
   }
   var skip = false, busy = false, last = null, DOC = Math.random().toString(36).slice(2), STACK = [];
   function save() { try { sessionStorage.setItem('pbStack', JSON.stringify(STACK.slice(-8))); } catch (e) {} }
@@ -916,12 +917,14 @@
     var shrink = morph(o, A, lc.r, 520);
     var card = null, same = 0, lastH = 0, mine = -1, extT = 0;
     var want = lc.py != null ? lc.py : lc.y + lc.r.top;
+    var pid = (lc.path.match(/p\d+\/?$/) || [''])[0].replace(/\/$/, ''), cached = null;
     function findCard() {
+      if (cached && cached.box.isConnected && (!cached.img || cached.img.isConnected)) return cached;
       var best = null, bd = 1e9;
-      [].slice.call(document.querySelectorAll('a[href]')).forEach(function (x) { if (pathOf(x.href) !== lc.path) return; var c = x.closest('.s-product-card-vertical, .s-product-card-entry') || x, rr = c.getBoundingClientRect(); if (rr.height <= 60) return; var dd = Math.abs(rr.top + scrollY - want); if (dd < bd) { bd = dd; best = x; } });
+      [].slice.call(document.querySelectorAll(pid ? 'a[href*="' + pid + '"]' : 'a[href]')).forEach(function (x) { if (pathOf(x.href) !== lc.path) return; var c = x.closest('.s-product-card-vertical, .s-product-card-entry') || x, rr = c.getBoundingClientRect(); if (rr.height <= 60) return; var dd = Math.abs(rr.top + scrollY - want); if (dd < bd) { bd = dd; best = x; } });
       if (!best || bd > innerHeight * 1.5) return null;
       var p = photoOf(best) || { box: (best.closest('.s-product-card-vertical, .s-product-card-entry') || best).querySelector('.s-product-card-image') };
-      return p && p.box ? p : null;
+      return (cached = p && p.box ? p : null);
     }
     function setY(y) { y = Math.max(0, Math.round(y)); mine = y; window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
     function onScr() { if (Math.abs(scrollY - mine) > 2) extT = performance.now(); } /* something else (the store / Safari) moved the page */
@@ -938,9 +941,10 @@
       return false;
     }, 3500); });
     ready.then(function () { window.__pbDiag && __pbDiag.mark('close:homeReady');
-      showNow();
+      showNow(); hideBar(false);
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
       var end = card ? (card.img || card.box).getBoundingClientRect() : null;
-      var done = function () { window.__pbDiag && __pbDiag.mark('overlay:end'); o.ov.remove(); hideBar(false); busy = false; window.__pbZoomOn = false; STACK.pop(); save(); last = topFor(location.pathname);
+      var done = function () { window.__pbDiag && __pbDiag.mark('overlay:end'); o.ov.remove(); busy = false; window.__pbZoomOn = false; STACK.pop(); save(); last = topFor(location.pathname);
         /* for a while after, keep the card where it is if the store/Safari tries to move the page; stop as soon as the user touches */
         var stop = false, off = function () { stop = true; removeEventListener('scroll', onScr); }, t0 = Date.now();
         addEventListener('touchstart', off, { once: true, passive: true }); addEventListener('wheel', off, { once: true, passive: true });
@@ -951,6 +955,7 @@
       o.bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease-out', fill: 'forwards' });
       var f = o.im.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 160, easing: 'ease', fill: 'forwards' });
       f.onfinish = done;
+      }); });
     });
   }
   function closeTo() {

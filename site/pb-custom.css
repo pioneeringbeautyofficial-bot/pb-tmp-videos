@@ -694,4 +694,4 @@ html.pb-ready.pb-fadein main,html.pb-ready.pb-fadein footer.store-footer{animati
 /* perf: the theme leaves ~33 loading placeholders pulsing forever (hidden ones too) — stop them once the page is up */
 html.pb-calm .s-skeleton-pulse{animation:none!important}
 /* perf (from the diagnostic report): the theme's loading placeholders pulse by the hundred (s-skeleton-pulse / -fade) — keep them as still grey blocks */
-[class*="s-skeleton"],[class*="s-skeleton"] *,[class*="s-skeleton"]::before,[class*="s-skeleton"]::after,[class*="s-skeleton"] *::before,[class*="s-skeleton"] *::after{animation:none!important}
+html:not(.pbx) body [class*="s-skeleton"][class*="s-skeleton"],html:not(.pbx) body [class*="s-skeleton"][class*="s-skeleton"] *,html:not(.pbx) body [class*="s-skeleton"][class*="s-skeleton"]::before,html:not(.pbx) body [class*="s-skeleton"][class*="s-skeleton"]::after{animation:none!important}
