@@ -804,7 +804,9 @@
     return { img: img, box: box };
   }
   function bgColor() { var c = getComputedStyle(document.body).backgroundColor; return (!c || c === 'rgba(0, 0, 0, 0)') ? getComputedStyle(H).backgroundColor : c; }
-  function finalRect() { var w = Math.min(innerWidth, 768) - 20; return { left: 10, top: 93, width: w, height: Math.round(w * 450 / 390) }; }
+  function finalRect() { /* where the product photo sits on this phone (learned from the last open), else the default */
+    try { var m = JSON.parse(localStorage.getItem('pbGal') || 'null'); if (m && m.vw === innerWidth) return { left: m.left, top: m.top, width: m.width, height: m.height }; } catch (e) {}
+    var w = Math.min(innerWidth, 768) - 20; return { left: 10, top: 93, width: w, height: Math.round(w * 450 / 390) }; }
   function mk(src) {
     var ov = document.createElement('div'); ov.id = 'pb-ov';
     var bg = document.createElement('div'); bg.className = 'bg'; bg.style.background = bgColor();
@@ -848,7 +850,7 @@
     var p = photoOf(a); if (!p) return;
     e.preventDefault(); e.stopImmediatePropagation();
     busy = true; window.__pbZoomOn = true;
-    var r = p.box.getBoundingClientRect(), src = p.img.currentSrc || p.img.src;
+    var r = p.img.getBoundingClientRect(), src = p.img.currentSrc || p.img.src;
     last = { path: path, from: location.pathname, y: scrollY, src: src, r: { left: r.left, top: r.top, width: r.width, height: r.height } };
     var o = mk(src);
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
@@ -857,7 +859,15 @@
     Promise.all([new Promise(function (r) { setTimeout(r, 470); }), wait(settled(path), 1300)]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
-      requestAnimationFrame(function () { fadeOut(o, function () { busy = false; window.__pbZoomOn = false; }); });
+      requestAnimationFrame(function () {
+        var s = document.querySelector('.details-slider'), gi = s && [].slice.call(s.querySelectorAll('img')).filter(function (x) { return x.getBoundingClientRect().width > 150 && vis(x); })[0];
+        var g = gi && gi.getBoundingClientRect(); if (g) try { localStorage.setItem('pbGal', JSON.stringify({ vw: innerWidth, left: Math.round(g.left * 10) / 10, top: Math.round(g.top * 10) / 10, width: Math.round(g.width * 10) / 10, height: Math.round(g.height * 10) / 10 })); } catch (e) {}
+        var fin = function () { fadeOut(o, function () { busy = false; window.__pbZoomOn = false; }); };
+        if (g && (Math.abs(g.top - o.f.top) > 1 || Math.abs(g.width - o.f.width) > 1 || Math.abs(g.height - o.f.height) > 1)) {
+          var cur = getComputedStyle(o.im).transform;
+          o.im.animate([{ transform: cur }, { transform: tf({ left: g.left, top: g.top, width: g.width, height: g.height }, o.f) }], { duration: 200, easing: E, fill: 'forwards' }).onfinish = fin;
+        } else fin();
+      });
     });
   }, true);
   var origBack = history.back.bind(history);
@@ -877,7 +887,7 @@
       var a = [].slice.call(document.querySelectorAll('a[href]')).filter(function (x) { return pathOf(x.href) === lc.path && (x.closest('.s-product-card-vertical, .s-product-card-entry') || x).getBoundingClientRect().height > 60; })[0];
       var p = a && photoOf(a) || (a && { box: (a.closest('.s-product-card-vertical, .s-product-card-entry') || a).querySelector('.s-product-card-image') });
       if (!p || !p.box) { if (Math.abs(scrollY - lc.y) > 2) window.scrollTo({ top: lc.y, left: 0, behavior: 'instant' }); return false; }
-      var d = p.box.getBoundingClientRect().top - lc.r.top; /* keep the card exactly where it was on screen, even while sections above it load */
+      var d = (p.img || p.box).getBoundingClientRect().top - lc.r.top; /* keep the card exactly where it was on screen, even while sections above it load */
       if (Math.abs(d) > 2) window.scrollTo({ top: scrollY + d, left: 0, behavior: 'instant' });
       var hh = document.documentElement.scrollHeight; same = (hh === lastH && Math.abs(d) <= 2) ? same + 1 : 0; lastH = hh;
       if (same >= 3 && (!p.img || p.img.complete)) { card = p; return true; }
@@ -885,7 +895,7 @@
     }, 2200);
     Promise.all([ready, shrink.finished]).then(function () {
       showNow();
-      var end = card ? card.box.getBoundingClientRect() : null;
+      var end = card ? (card.img || card.box).getBoundingClientRect() : null;
       var done = function () { o.ov.remove(); busy = false; window.__pbZoomOn = false; last = null; };
       if (end && (Math.abs(end.top - lc.r.top) > 2 || Math.abs(end.left - lc.r.left) > 2)) /* card moved a little: glide onto it */
         o.im.animate([{ transform: tf(lc.r, o.f) }, { transform: tf(end, o.f) }], { duration: 220, easing: E, fill: 'forwards' });
