@@ -778,89 +778,54 @@
 })();
 
 
-/* فتح صفحة المنتج زي فتح تطبيق على الآيفون: الكارت يكبر لحد ما يملا الشاشة بحركة سبرنج، والصورة تستقر مكان صورة المنتج */
+/* فتح صفحة المنتج زي فتح تطبيق على الآيفون — بـ View Transitions (المتصفح نفسه بيصوّر الصفحتين ويحرّكهم على كارت الشاشة، فمفيش تقطيع) */
 (function () {
   if (window.__pbZoom) return; window.__pbZoom = 1;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SPR = 'linear(0,0.009,0.035 2.1%,0.141 4.4%,0.281 6.7%,0.723 13.2%,0.851 15.8%,0.938 18.6%,0.992 21.7%,1.02 25.4%,1.031 29.7%,1.022 36.5%,1.003 49.1%,0.998 56%,1)';
-  var spring = 'cubic-bezier(.32,.72,0,1)'; /* Apple's own sheet curve; cubic-bezier keeps the animation on Safari's GPU thread (linear() springs fall back to the main thread) */
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return; /* older iOS: opens normally */
+  var E = 'cubic-bezier(.32,.72,0,1)';
   var st = document.createElement('style');
-  st.textContent = '.pbz-bg,.pbz-im{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;will-change:transform,opacity;transform-origin:0 0;backface-visibility:hidden}'
-    + '.pbz-bg{width:100vw;height:100vh;background:var(--pbz-c,#FCF8F4);border-radius:44px;overflow:hidden}'
-    + '.pbz-im{object-fit:cover;border-radius:26px}'
-    ;
+  st.textContent = '::view-transition-group(pbimg){animation-duration:.52s;animation-timing-function:' + E + '}'
+    + '::view-transition-image-pair(pbimg){isolation:isolate}'
+    + '::view-transition-old(pbimg),::view-transition-new(pbimg){animation-duration:.52s;animation-timing-function:' + E + ';height:100%;object-fit:cover;border-radius:24px;overflow:hidden}'
+    + '::view-transition-old(root){animation:pbvtOut .3s ease both}'
+    + '::view-transition-new(root){animation:pbvtIn .42s ' + E + ' both}'
+    + '@keyframes pbvtOut{to{opacity:0;transform:scale(.96)}}'
+    + '@keyframes pbvtIn{from{opacity:0;transform:scale(1.04)}}';
   document.head.appendChild(st);
-  var h = document.documentElement;
   function isP(u) { try { return /\/p\d+\/?$/.test(new URL(u, location.href).pathname); } catch (e) { return false; } }
-  function bgColor() { var c = getComputedStyle(document.body).backgroundColor; return (c && c !== 'rgba(0, 0, 0, 0)') ? c : (h.classList.contains('dark') ? '#121313' : '#FCF8F4'); }
-  function anim(el, kf, o) { try { return el.animate(kf, o); } catch (e) { return null; } }
-  var BG = document.createElement('div'), IM = document.createElement('img'); BG.className = 'pbz-bg'; IM.className = 'pbz-im'; BG.style.visibility = IM.style.visibility = 'hidden'; IM.decoding = 'sync'; IM.alt = '';
-  function mount() { if (!BG.isConnected && document.body) { document.body.appendChild(BG); document.body.appendChild(IM); } }
-  if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
-  var cur = null;
-  /* the product photo that belongs to the tapped link (never an icon or a logo) */
   function good(i) { if (!i || !i.complete || !i.naturalWidth) return false; var r = i.getBoundingClientRect(), src = i.currentSrc || i.src || '';
-    return r.width >= 90 && r.height >= 90 && !/\.svg(\?|$)|^data:/.test(src) && /cdn\.salla\.sa|salla\.network|jsdelivr/.test(src); }
+    return r.width >= 90 && r.height >= 90 && r.bottom > 0 && r.top < innerHeight && !/\.svg(\?|$)|^data:/.test(src) && /cdn\.salla\.sa|salla\.network|jsdelivr/.test(src); }
   function pickImg(a) {
     var c = [].slice.call(a.querySelectorAll('img')).filter(good)[0]; if (c) return c;
-    if (a.closest('#pb-chips')) { var pn = a.closest('#pb-chips'); c = [].slice.call(pn.querySelectorAll('img')).filter(good).sort(function (x, y) { return y.getBoundingClientRect().width - x.getBoundingClientRect().width; })[0]; if (c) return c; }
+    var pn = a.closest('#pb-chips'); if (pn) { c = [].slice.call(pn.querySelectorAll('img')).filter(good).sort(function (x, y) { return y.getBoundingClientRect().width - x.getBoundingClientRect().width; })[0]; if (c) return c; }
     var box = a.closest('.s-product-card-vertical, .s-product-card-entry, .pb-alt, .it'); if (box) { c = [].slice.call(box.querySelectorAll('img')).filter(good)[0]; if (c) return c; }
     return null;
   }
-  function cleanup() { if (!cur) return; var c = cur; cur = null; window.__pbZoomOn = false;
-    var a = anim(c.im, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
-    var b = anim(c.bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
-    setTimeout(function () { [c.im, c.bg].forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); x.style.visibility = 'hidden'; }); }, 300);
-  }
-  var skip = false;
+  function gallery() { var ims = [].slice.call(document.querySelectorAll('.details-slider img')); return ims.filter(function (i) { var r = i.getBoundingClientRect(); return r.width > 60 && r.left > -10 && r.left < innerWidth - 60; })[0] || ims[0]; }
+  var skip = false, busy = false;
   window.addEventListener('click', function (e) {
-    if (skip) return;
-    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (skip || busy || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || !isP(a.href) || a.target === '_blank') return;
-    if (new URL(a.href, location.href).pathname === location.pathname) return;
-    var img = pickImg(a); if (!img) return; /* no real product photo for this link: open normally */
-    var card = img.closest('.s-product-card-vertical, .s-product-card-entry, .pb-alt, .it') || a;
-    var src = img && (img.currentSrc || img.src); if (!src) return;
-    var r = (img.closest('.s-product-card-image') || img).getBoundingClientRect(); if (!r.width) return;
-    if (cur) { cur = null; } mount();
-    var W = innerWidth, H = innerHeight, rc = card.getBoundingClientRect();
-    var bg = BG, im = IM; [bg, im].forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); }); bg.style.setProperty('--pbz-c', bgColor());
-    if (im.src !== src) im.src = src; /* same file the card already decoded */
-    /* final place of the photo: full width under the header, like the product page gallery */
-    var pad = W < 769 ? 10 : Math.max(24, (W - 1200) / 2), fw = W < 769 ? W - pad * 2 : Math.min(560, W * .42), ar = (img.naturalHeight && img.naturalWidth) ? img.naturalHeight / img.naturalWidth : 1000 / 805;
-    var fh = fw * ar, fx = W < 769 ? pad : W - pad - fw, fy = W < 769 ? 76 : 110;
-    im.style.width = fw + 'px'; im.style.height = fh + 'px';
-    var sx = r.width / fw, sy = r.height / fh, s0 = Math.max(sx, sy);
-    var bgFrom = 'translate3d(' + rc.left + 'px,' + rc.top + 'px,0) scale(' + (rc.width / W) + ',' + (rc.height / H) + ')';
-    var imFrom = 'translate3d(' + (r.left + (r.width - fw * s0) / 2) + 'px,' + (r.top + (r.height - fh * s0) / 2) + 'px,0) scale(' + s0 + ')';
-    var imTo = 'translate3d(' + fx + 'px,' + fy + 'px,0) scale(1)';
-    var D = 520;
-    bg.style.visibility = im.style.visibility = 'visible'; /* inline style: no full-page style recalc */
-    anim(bg, [{ transform: bgFrom }, { transform: 'translate3d(0,0,0) scale(1,1)' }], { duration: D, easing: spring, fill: 'forwards' }); /* transform only = runs on the GPU even while the page loads */
-    anim(im, [{ transform: imFrom }, { transform: imTo }], { duration: D, easing: spring, fill: 'forwards' });
-    window.__pbZoomOn = true;
-    /* hold the page change until the zoom is running on the GPU, so the page build can't freeze its first frames */
-    e.preventDefault(); e.stopImmediatePropagation();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 360); }); });
-    cur = { bg: bg, im: im, t0: performance.now(), path: new URL(a.href, location.href).pathname };
-    var c = cur, n = 0;
-    (function wait() {
-      if (cur !== c) return;
-      var g = document.querySelector('.details-slider img'), h1 = document.querySelector('main h1');
-      var ready = location.pathname === c.path && g && g.complete && g.naturalWidth && h1 && performance.now() - c.t0 > D;
-      if (ready) {
-        var gr = g.getBoundingClientRect();
-        if (gr.width > 40 && gr.top < H) { /* settle exactly on the gallery photo */
-          var cs = getComputedStyle(g).objectFit === 'contain';
-          var k = gr.width / fw;
-          anim(im, [{ transform: imTo }, { transform: 'translate3d(' + gr.left + 'px,' + gr.top + 'px,0) scale(' + k + ')' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
-          setTimeout(cleanup, 230);
-        } else cleanup();
-        return;
-      }
-      if (n++ > 300) { cleanup(); return; } /* ~5s safety */
-      requestAnimationFrame(wait);
-    })();
+    var path = new URL(a.href, location.href).pathname; if (path === location.pathname) return;
+    var img = pickImg(a); if (!img) return;
+    e.preventDefault(); e.stopImmediatePropagation(); busy = true; window.__pbZoomOn = true;
+    img.style.viewTransitionName = 'pbimg';
+    var g = null;
+    var vt = document.startViewTransition(function () {
+      img.style.viewTransitionName = '';
+      skip = true; try { a.click(); } finally { skip = false; }
+      return new Promise(function (res) {
+        var t0 = performance.now();
+        (function w() {
+          var h1 = document.querySelector('main h1'); g = gallery();
+          if ((location.pathname === path && h1 && g && g.complete && g.naturalWidth) || performance.now() - t0 > 2600) {
+            window.scrollTo(0, 0); if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
+            if (g) g.style.viewTransitionName = 'pbimg'; res(); return; }
+          requestAnimationFrame(w);
+        })();
+      });
+    });
+    var done = function () { busy = false; window.__pbZoomOn = false; img.style.viewTransitionName = ''; if (g) g.style.viewTransitionName = ''; };
+    vt.finished.then(done, done);
   }, true);
-  addEventListener('popstate', function () { if (cur) cleanup(); });
 })();
