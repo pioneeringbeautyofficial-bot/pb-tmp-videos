@@ -801,7 +801,8 @@
     var box = a.closest('.s-product-card-vertical, .s-product-card-entry, .pb-alt, .it'); if (box) { c = [].slice.call(box.querySelectorAll('img')).filter(good)[0]; if (c) return c; }
     return null;
   }
-  function gallery() { var ims = [].slice.call(document.querySelectorAll('.details-slider img')); return ims.filter(function (i) { var r = i.getBoundingClientRect(); return r.width > 60 && r.left > -10 && r.left < innerWidth - 60; })[0] || ims[0]; }
+  function gallery() { var ims = [].slice.call(document.querySelectorAll('.details-slider img')); var g = ims.filter(function (i) { var r = i.getBoundingClientRect(); return r.width > 60 && r.left > -10 && r.left < innerWidth - 60; })[0];
+    if (g) return g; var box = document.querySelector('.details-slider, .product-gallery, [class*="product-gallery"], [class*="details-slider"]'); return box && box.getBoundingClientRect().width > 60 ? box : null; }
   var skip = false, busy = false;
   window.addEventListener('click', function (e) {
     if (skip || busy || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -820,12 +821,12 @@
       var restore = function () { window.requestAnimationFrame = RAF; window.cancelAnimationFrame = CAF; };
       skip = true; try { a.click(); } finally { skip = false; }
       return new Promise(function (res) {
-        var t0 = performance.now();
+        var t0 = performance.now(), hT = 0;
         (function w() {
           var h1 = document.querySelector('main h1'); g = gallery();
           if (g && g.loading === 'lazy') g.loading = 'eager';
-          window.__pbVTdbg = [location.pathname === path, !!h1, !!g, g ? Math.round(g.getBoundingClientRect().width) : 0, Math.round(performance.now() - t0)];
-          if ((location.pathname === path && h1 && g && g.getBoundingClientRect().width > 60) || performance.now() - t0 > 2000) { /* the new view stays live, so the photo can finish loading during the morph */
+          if (h1 && location.pathname === path && !hT) hT = performance.now();
+          if ((hT && (g || performance.now() - hT > 250)) || performance.now() - t0 > 2000) { /* the new view stays live, so the photo can finish loading during the morph */
             window.scrollTo(0, 0); if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
             if (g) g.style.viewTransitionName = 'pbimg'; restore(); res(); return; }
           setTimeout(w, 30); /* rAF is paused while the transition holds the screen */
