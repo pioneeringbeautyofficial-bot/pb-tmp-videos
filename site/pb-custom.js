@@ -17,7 +17,11 @@
   }
   W.prototype = IO.prototype;
   window.IntersectionObserver = W;
-  function eager() { document.querySelectorAll('main img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }
+  var go = false;
+  function eager() { if (!go) return; document.querySelectorAll('main img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }
+  function later(f) { (window.requestIdleCallback || function (c) { setTimeout(c, 300); })(f, { timeout: 2500 }); }
+  function start() { setTimeout(function () { later(function () { go = true; eager(); }); }, 1200); }
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
   new MutationObserver(eager).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
@@ -458,7 +462,7 @@
       var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="#1E3A3C" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
       var ba = el('<section id="pb-ba"><h2>شوفي الفرق بنفسك</h2><p class="sub">نتيجة حقيقية بعد <b>بوتكس 6</b> · اسحبي الخط يمين ويسار</p><div class="box"><div class="im bf"></div><div class="im af"></div><span class="tag t1">قبل</span><span class="tag t2">بعد</span><div class="ln"></div><div class="hd">⇆</div><button class="eye" type="button" aria-label="شوفي الصورة بعد كاملة">' + EYE + '</button></div><a class="prod" href="' + P.botox.href + '"><img alt="بوتكس 6" loading="lazy" src="' + P.botox.img + '"><span class="tx"><small>النتيجة اللي شفتيها باستخدام</small><b>بوتكس 6</b><span>تنعيم وكثافة ملحوظة للشعر التالف والمجعد</span></span><span class="go">شوفي المنتج ←</span></a></section>');
       var box = ba.querySelector('.box'), af = ba.querySelector('.af'), ln = ba.querySelector('.ln'), hd = ba.querySelector('.hd');
-      var mkV = function (src) { var v = document.createElement('video'); v.src = src; v.poster = src.replace(/\.mp4$/, '.jpg'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; try { v.load(); } catch (e) {} return v; };
+      var mkV = function (src) { var v = document.createElement('video'); v.src = src; v.poster = src.replace(/\.mp4$/, '.jpg'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'metadata'; var full = function () { if (v.preload !== 'auto') { v.preload = 'auto'; try { v.load(); } catch (e) {} } }; v.__full = full; if (document.readyState === 'complete') setTimeout(full, 2500); else addEventListener('load', function () { setTimeout(full, 2500); }); return v; };
       var vB = mkV(BA_BEFORE), vA = mkV(BA_AFTER);
       ba.querySelector('.bf').appendChild(vB); af.appendChild(vA);
       if ('IntersectionObserver' in window) {
@@ -466,6 +470,7 @@
         var force = false, go = function () { if (!baVis) return; if (!ready() && !force) return; [vB, vA].forEach(function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }); };
         [vB, vA].forEach(function (v) { v.addEventListener('canplaythrough', go); v.addEventListener('waiting', function () { [vB, vA].forEach(function (o) { if (o !== v) o.pause(); }); }); v.addEventListener('playing', go); });
         new IntersectionObserver(function (es) { baVis = es[0].isIntersecting; if (baVis) { go(); setTimeout(function () { force = true; go(); }, 1500); } else [vB, vA].forEach(function (v) { v.pause(); }); }, { threshold: .25 }).observe(ba);
+        new IntersectionObserver(function (es) { if (es[0].isIntersecting) [vB, vA].forEach(function (v) { v.__full && v.__full(); }); }, { rootMargin: '120% 0px' }).observe(ba);
       }
       var pos = 50, drag = false, anim;
       var setP = function (v) { pos = Math.max(0, Math.min(100, v)); af.style.clipPath = 'inset(0 0 0 ' + pos + '%)'; ln.style.left = pos + '%'; hd.style.left = pos + '%'; };
@@ -733,9 +738,7 @@
   function stable() {
     if (!h.classList.contains('hydrated')) return false;
     var m = document.querySelector('main'); if (!m || m.scrollHeight < 300) return false;
-    if ([].some.call(document.querySelectorAll('main .s-skeleton-pulse'), function (e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.top < innerHeight && r.bottom > 0; })) return false;
-    if (home() && !(document.getElementById('pb-acc') && document.getElementById('pb-chips'))) return false;
-    if (/\/p\d+\/?$/.test(location.pathname) && !document.querySelector('.details-slider img')) return false;
+        if (home() && !(document.getElementById('pb-acc') && document.getElementById('pb-chips'))) return false;
     return true;
   }
   function imgsReady() {
@@ -746,7 +749,7 @@
   (function tick() {
     if (h.classList.contains('pb-ready')) return;
     var el = Date.now() - t0;
-    if (el > 3000 || (stable() && (imgsReady() || el > 1600))) { requestAnimationFrame(function () { requestAnimationFrame(show); }); return; }
+    if (el > 1000 || stable()) { requestAnimationFrame(function () { requestAnimationFrame(show); }); return; }
     setTimeout(tick, 60);
   })();
 })();
