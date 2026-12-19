@@ -787,7 +787,7 @@
   var E = 'cubic-bezier(.32,.72,0,1)', H = document.documentElement;
   var st = document.createElement('style');
   st.textContent = '#pb-ov{position:fixed;inset:0;z-index:58;pointer-events:none;contain:strict;will-change:opacity}'
-    + '#pb-ov .bg{position:absolute;inset:0;will-change:opacity}'
+    + '#pb-ov .bg{position:absolute;inset:0;will-change:opacity}html.pb-ovon .sticky-product-bar{visibility:hidden}'
     + '#pb-ov .im{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden;overflow:hidden;border-radius:24px;background:#EDE6DD;transform:translateZ(0)}'
     + 'html.dark #pb-ov .im{background:#1A2C2E}'
     + '#pb-ov .im img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transform-origin:50% 0;will-change:transform;backface-visibility:hidden}';
@@ -813,7 +813,7 @@
     var im = document.createElement('div'); im.className = 'im'; var f = finalRect();
     im.style.width = f.width + 'px'; im.style.height = f.height + 'px';
     var i = document.createElement('img'); i.decoding = 'sync'; i.src = src; im.appendChild(i);
-    ov.appendChild(bg); ov.appendChild(im); document.body.appendChild(ov);
+    ov.appendChild(bg); ov.appendChild(im); document.body.appendChild(ov); H.classList.add('pb-ovon');
     return { ov: ov, bg: bg, im: im, img: i, f: f };
   }
   function tf(r, f) { return 'translate3d(' + r.left + 'px,' + r.top + 'px,0) scale(' + (r.width / f.width) + ',' + (r.height / f.height) + ')'; }
@@ -854,6 +854,8 @@
   }
   function fadeOut(o, extra) {
     showNow(); setTimeout(showNow, 120);
+    H.classList.remove('pb-ovon');
+    document.querySelectorAll('.sticky-product-bar').forEach(function (b) { b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' }); });
     var a = o.ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
     a.onfinish = function () { o.ov.remove(); if (extra) extra(); };
   }
@@ -911,7 +913,7 @@
       showNow();
       var end = card ? (card.img || card.box).getBoundingClientRect() : null;
       var pin = card && (card.img || card.box);
-      var done = function () { o.ov.remove(); busy = false; window.__pbZoomOn = false; last = null;
+      var done = function () { o.ov.remove(); H.classList.remove('pb-ovon'); busy = false; window.__pbZoomOn = false; last = null;
         /* for a moment after, hold the card in place if the store tries to move the page (no visible scroll); stop as soon as the user touches */
         var stop = false, off = function () { stop = true; }, t0 = Date.now();
         addEventListener('touchstart', off, { once: true, passive: true }); addEventListener('wheel', off, { once: true, passive: true });
