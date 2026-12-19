@@ -786,9 +786,9 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
   var E = 'cubic-bezier(.32,.72,0,1)', H = document.documentElement;
   var st = document.createElement('style');
-  st.textContent = '#pb-ov{position:fixed;inset:0;z-index:2147483000;pointer-events:none;contain:strict}'
+  st.textContent = '#pb-ov{position:fixed;inset:0;z-index:2147483000;pointer-events:none;contain:strict;will-change:opacity}'
     + '#pb-ov .bg{position:absolute;inset:0;will-change:opacity}'
-    + '#pb-ov .im{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;overflow:hidden;border-radius:26px;background:#EDE6DD}'
+    + '#pb-ov .im{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden;overflow:hidden;border-radius:24px;background:#EDE6DD;transform:translateZ(0)}'
     + 'html.dark #pb-ov .im{background:#1A2C2E}'
     + '#pb-ov .im img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}';
   document.head.appendChild(st);
@@ -852,8 +852,8 @@
     last = { path: path, from: location.pathname, y: scrollY, src: src, r: { left: r.left, top: r.top, width: r.width, height: r.height } };
     var o = mk(src);
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
-    o.im.animate([{ transform: tf(r, o.f), borderRadius: rad(r, o.f) }, { transform: tfF(o.f), borderRadius: '26px' }], { duration: 480, easing: E, fill: 'forwards' });
-    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 30);
+    o.im.animate([{ transform: tf(r, o.f) }, { transform: tfF(o.f) }], { duration: 480, easing: E, fill: 'forwards' });
+    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 120); /* let the animation reach the compositor before the store starts its heavy render */
     Promise.all([new Promise(function (r) { setTimeout(r, 470); }), wait(settled(path), 1300)]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
@@ -869,10 +869,8 @@
     var o = mk(lc.src), start = g ? tf({ left: g.left, top: g.top, width: g.width, height: g.height }, o.f) : tfF(o.f);
     o.im.style.transform = start;
     var D = 520;
-    o.bg.animate([{ opacity: 1 }, { opacity: 1 }], { duration: D, fill: 'forwards' });
-    var shrink = o.im.animate([{ transform: start, borderRadius: '26px', boxShadow: '0 30px 60px rgba(0,0,0,0)' },
-      { transform: tf(lc.r, o.f), borderRadius: rad(lc.r, o.f), boxShadow: '0 10px 30px rgba(0,0,0,.12)' }], { duration: D, easing: E, fill: 'forwards' });
-    if (nav) nav();
+    var shrink = o.im.animate([{ transform: start }, { transform: tf(lc.r, o.f) }], { duration: D, easing: E, fill: 'forwards' });
+    if (nav) setTimeout(nav, 100);
     var card = null, t0 = Date.now(), same = 0, lastH = 0;
     var ready = wait(function () {
       if (isP(location.pathname)) return false;
@@ -890,7 +888,7 @@
       var end = card ? card.box.getBoundingClientRect() : null;
       var done = function () { o.ov.remove(); busy = false; window.__pbZoomOn = false; last = null; };
       if (end && (Math.abs(end.top - lc.r.top) > 2 || Math.abs(end.left - lc.r.left) > 2)) /* card moved a little: glide onto it */
-        o.im.animate([{ transform: tf(lc.r, o.f) }, { transform: tf(end, o.f), borderRadius: rad(end, o.f) }], { duration: 220, easing: E, fill: 'forwards' });
+        o.im.animate([{ transform: tf(lc.r, o.f) }, { transform: tf(end, o.f) }], { duration: 220, easing: E, fill: 'forwards' });
       o.bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease-out', fill: 'forwards' });
       var f = o.im.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 160, easing: 'ease', fill: 'forwards' });
       f.onfinish = done;
