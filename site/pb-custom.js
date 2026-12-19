@@ -803,6 +803,7 @@
     return r.width >= 90 && r.height >= 90 && !/\.svg(\?|$)|^data:/.test(src) && /cdn\.salla\.sa|salla\.network|jsdelivr/.test(src); }
   function pickImg(a) {
     var c = [].slice.call(a.querySelectorAll('img')).filter(good)[0]; if (c) return c;
+    if (a.closest('#pb-chips')) { var pn = a.closest('#pb-chips'); c = [].slice.call(pn.querySelectorAll('img')).filter(good).sort(function (x, y) { return y.getBoundingClientRect().width - x.getBoundingClientRect().width; })[0]; if (c) return c; }
     var box = a.closest('.s-product-card-vertical, .s-product-card-entry, .pb-alt, .it'); if (box) { c = [].slice.call(box.querySelectorAll('img')).filter(good)[0]; if (c) return c; }
     return null;
   }
