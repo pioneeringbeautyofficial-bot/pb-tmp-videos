@@ -873,12 +873,16 @@
     var shrink = o.im.animate([{ transform: start, borderRadius: '26px', boxShadow: '0 30px 60px rgba(0,0,0,0)' },
       { transform: tf(lc.r, o.f), borderRadius: rad(lc.r, o.f), boxShadow: '0 10px 30px rgba(0,0,0,.12)' }], { duration: D, easing: E, fill: 'forwards' });
     if (nav) nav();
-    var card = null, t0 = Date.now();
+    var card = null, t0 = Date.now(), same = 0, lastH = 0;
     var ready = wait(function () {
       if (isP(location.pathname)) return false;
-      if (Math.abs(scrollY - lc.y) > 2) window.scrollTo({ top: lc.y, left: 0, behavior: 'instant' });
-      var a = [].slice.call(document.querySelectorAll('a[href]')).filter(function (x) { return pathOf(x.href) === lc.path && vis(x.closest('.s-product-card-vertical, .s-product-card-entry') || x); })[0];
-      var p = a && photoOf(a); if (p && p.img.complete) { card = p; return true; }
+      var a = [].slice.call(document.querySelectorAll('a[href]')).filter(function (x) { return pathOf(x.href) === lc.path && (x.closest('.s-product-card-vertical, .s-product-card-entry') || x).getBoundingClientRect().height > 60; })[0];
+      var p = a && photoOf(a) || (a && { box: (a.closest('.s-product-card-vertical, .s-product-card-entry') || a).querySelector('.s-product-card-image') });
+      if (!p || !p.box) { if (Math.abs(scrollY - lc.y) > 2) window.scrollTo({ top: lc.y, left: 0, behavior: 'instant' }); return false; }
+      var d = p.box.getBoundingClientRect().top - lc.r.top; /* keep the card exactly where it was on screen, even while sections above it load */
+      if (Math.abs(d) > 2) window.scrollTo({ top: scrollY + d, left: 0, behavior: 'instant' });
+      var hh = document.documentElement.scrollHeight; same = (hh === lastH && Math.abs(d) <= 2) ? same + 1 : 0; lastH = hh;
+      if (same >= 3 && (!p.img || p.img.complete)) { card = p; return true; }
       return false;
     }, 2200);
     Promise.all([ready, shrink.finished]).then(function () {
