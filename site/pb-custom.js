@@ -877,8 +877,8 @@
     var o = mk(src);
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
     morph(o, R4(r), o.f, 500);
-    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 500); /* the store renders only after the photo has landed, so nothing heavy runs during the motion */
-    Promise.all([new Promise(function (r) { setTimeout(r, 520); }), new Promise(function (r) { setTimeout(r, 520); }).then(function () { return wait(settled(path), 1500); })]).then(function () {
+    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 250); /* the store renders only after the photo has (nearly) landed, so nothing heavy runs during the motion */
+    Promise.all([new Promise(function (r) { setTimeout(r, 520); }), new Promise(function (r) { setTimeout(r, 260); }).then(function () { return wait(settled(path), 1500); })]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
       requestAnimationFrame(function () {
