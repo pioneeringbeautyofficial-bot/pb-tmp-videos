@@ -852,12 +852,12 @@
   function showNow() { /* content already on screen appears at once (no slow blur reveal behind the overlay) */
     document.querySelectorAll('.pb-reveal:not(.pb-done)').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < innerHeight * 1.2) { e.style.transition = 'none'; e.classList.add('pb-in', 'pb-done'); requestAnimationFrame(function () { e.style.transition = ''; }); } });
   }
-  function fadeOut(o, extra) {
+  function fadeOut(o, extra) { window.__pbDiag && __pbDiag.mark('overlay:fade');
     showNow(); setTimeout(showNow, 120);
     H.classList.remove('pb-ovon');
     document.querySelectorAll('.sticky-product-bar').forEach(function (b) { b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' }); });
     var a = o.ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
-    a.onfinish = function () { o.ov.remove(); if (extra) extra(); };
+    a.onfinish = function () { o.ov.remove(); window.__pbDiag && __pbDiag.mark('overlay:end'); if (extra) extra(); };
   }
   var skip = false, busy = false, last = null, DOC = Math.random().toString(36).slice(2);
   function save() { try { if (last) sessionStorage.setItem('pbLast', JSON.stringify(last)); else sessionStorage.removeItem('pbLast'); } catch (e) {} }
@@ -871,13 +871,13 @@
     if (!isP(path) || path === location.pathname) return;
     var p = photoOf(a); if (!p) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    busy = true; window.__pbZoomOn = true;
+    busy = true; window.__pbZoomOn = true; window.__pbDiag && __pbDiag.mark('open:start', path);
     var r = p.img.getBoundingClientRect(), src = p.img.currentSrc || p.img.src;
     last = { path: path, from: location.pathname, y: scrollY, src: src, r: { left: r.left, top: r.top, width: r.width, height: r.height }, doc: DOC }; save();
     var o = mk(src);
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
     morph(o, R4(r), o.f, 500);
-    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 250); /* the store renders only after the photo has (nearly) landed, so nothing heavy runs during the motion */
+    setTimeout(function () { window.__pbDiag && __pbDiag.mark('open:route'); skip = true; try { a.click(); } finally { skip = false; } }, 250); /* the store renders only after the photo has (nearly) landed, so nothing heavy runs during the motion */
     Promise.all([new Promise(function (r) { setTimeout(r, 520); }), new Promise(function (r) { setTimeout(r, 260); }).then(function () { return wait(settled(path), 1500); })]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
@@ -894,13 +894,13 @@
   var origBack = history.back.bind(history);
   /* CLOSE: the product image shrinks straight back to where its card was (same scroll spot), the page under it rebuilds, then the overlay melts away */
   function closeAnim(nav) {
-    var lc = last; busy = true; window.__pbZoomOn = true;
+    var lc = last; busy = true; window.__pbZoomOn = true; window.__pbDiag && __pbDiag.mark('close:start', lc && lc.from);
     var s = document.querySelector('.details-slider'), gi = s && [].slice.call(s.querySelectorAll('img')).filter(vis)[0];
     var g = gi ? gi.getBoundingClientRect() : null;
     var o = mk(lc.src), A = g ? R4(g) : o.f;
     var shrink = morph(o, A, lc.r, 520);
     var card = null, t0 = Date.now(), same = 0, lastH = 0;
-    var ready = shrink.finished.then(function () { if (nav) nav(); }).then(function () { return wait(function () {
+    var ready = shrink.finished.then(function () { window.__pbDiag && __pbDiag.mark('close:shrunk'); if (nav) nav(); }).then(function () { return wait(function () {
       if (isP(location.pathname)) return false;
       var a = [].slice.call(document.querySelectorAll('a[href]')).filter(function (x) { return pathOf(x.href) === lc.path && (x.closest('.s-product-card-vertical, .s-product-card-entry') || x).getBoundingClientRect().height > 60; })[0];
       var p = a && photoOf(a) || (a && { box: (a.closest('.s-product-card-vertical, .s-product-card-entry') || a).querySelector('.s-product-card-image') });
@@ -911,11 +911,11 @@
       if (same >= 3 && (!p.img || p.img.complete)) { card = p; return true; }
       return false;
     }, 2500); });
-    ready.then(function () {
+    ready.then(function () { window.__pbDiag && __pbDiag.mark('close:homeReady');
       showNow();
       var end = card ? (card.img || card.box).getBoundingClientRect() : null;
       var pin = card && (card.img || card.box);
-      var done = function () { o.ov.remove(); H.classList.remove('pb-ovon'); busy = false; window.__pbZoomOn = false; last = null; save();
+      var done = function () { window.__pbDiag && __pbDiag.mark('overlay:end'); o.ov.remove(); H.classList.remove('pb-ovon'); busy = false; window.__pbZoomOn = false; last = null; save();
         /* for a moment after, hold the card in place if the store tries to move the page (no visible scroll); stop as soon as the user touches */
         var stop = false, off = function () { stop = true; }, t0 = Date.now();
         addEventListener('touchstart', off, { once: true, passive: true }); addEventListener('wheel', off, { once: true, passive: true });
@@ -948,4 +948,108 @@
   } catch (e) {} })();
   history.back = function () { if (!closeTo()) origBack(); };
   window.__pbClose = closeTo;
+})();
+
+
+/* أداة تشخيص (مخفية): تتفتح بـ 5 دوسات سريعة على اللوجو، أو ?pbdebug=1 — تسجّل كل تقطيع/تعليق/نطة ومكانها وتطلع تقرير يتنسخ */
+(function () {
+  if (window.__pbDiagInit) return; window.__pbDiagInit = 1;
+  var KEY = 'pbDiag';
+  try { var q = location.search.match(/pbdebug=(\d)/); if (q) localStorage.setItem(KEY, q[1]); } catch (e) {}
+  var taps = [];
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.site-header__brand, .site-header__logo, [class*="logo"]')) return;
+    var t = Date.now(); taps = taps.filter(function (x) { return t - x < 2500; }); taps.push(t);
+    if (taps.length >= 5) { taps = []; e.preventDefault(); e.stopPropagation(); try { localStorage.setItem(KEY, localStorage.getItem(KEY) === '1' ? '0' : '1'); } catch (x) {} location.reload(); }
+  }, true);
+  var on = false; try { on = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (!on) return;
+
+  var T0 = performance.now(), LOG = [], MAX = 600, phase = '', phaseT = 0, ph = {}, mut = 0, imgs = 0, touching = false, lastY = scrollY;
+  function now() { return Math.round(performance.now() - T0); }
+  function path() { return location.pathname.replace(/^\/ar/, '') || '/'; }
+  function add(type, msg) { LOG.push(now() + 'ms ' + type + ' ' + msg); if (LOG.length > MAX) LOG.shift(); upd(); }
+  function stat(name) { return ph[name] || (ph[name] = { n: 0, dur: [], frames: 0, jank: 0, worst: 0, lost: 0 }); }
+  window.__pbDiag = { mark: function (k, v) {
+    add('●', k + (v ? ' ' + v : '') + ' @' + path() + ' y=' + Math.round(scrollY));
+    var base = k.split(':')[0];
+    if (k === 'open:start' || k === 'close:start') { phase = base; phaseT = performance.now(); stat(base).n++; }
+    if (k === 'overlay:end' && phase) { stat(phase).dur.push(Math.round(performance.now() - phaseT)); phase = ''; }
+  } };
+
+  /* device */
+  var nav = navigator, info = [
+    'UA: ' + nav.userAgent,
+    'شاشة: ' + screen.width + 'x' + screen.height + ' @' + devicePixelRatio + 'x — نافذة ' + innerWidth + 'x' + innerHeight,
+    'تطبيق من الشاشة الرئيسية: ' + (nav.standalone === true || matchMedia('(display-mode: standalone)').matches ? 'أيوه' : 'لا (متصفح)'),
+    'وضع داكن: ' + (document.documentElement.classList.contains('dark') ? 'أيوه' : 'لا') + ' — تقليل الحركة: ' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'مفعّل' : 'لا'),
+    'رام: ' + (nav.deviceMemory || '?') + 'GB — أنوية: ' + (nav.hardwareConcurrency || '?') + ' — نت: ' + ((nav.connection && nav.connection.effectiveType) || '?'),
+    'Low Power/تقليل فريمات: يتقاس من معدل الفريمات تحت'
+  ];
+
+  /* frame monitor: every gap > 25ms = dropped frames, with what was going on */
+  var last = performance.now(), fps = [], winStart = last, winFrames = 0;
+  function frame(t) {
+    var gap = t - last; last = t; winFrames++;
+    if (t - winStart > 1000) { fps.push(winFrames); if (fps.length > 120) fps.shift(); winFrames = 0; winStart = t; }
+    var y = scrollY;
+    if (Math.abs(y - lastY) > 120 && !touching) add('↕', 'نطة سكرول ' + Math.round(lastY) + '→' + Math.round(y) + ' (من غير لمس) @' + path() + (phase ? ' [' + phase + ']' : ''));
+    lastY = y;
+    if (phase) { var s = stat(phase); s.frames++; }
+    if (gap > 25 && document.visibilityState === 'visible') {
+      var lost = Math.round(gap / 16.7) - 1;
+      if (phase) { var s2 = stat(phase); s2.jank++; s2.lost += lost; s2.worst = Math.max(s2.worst, Math.round(gap)); }
+      if (gap > 34) add(gap > 100 ? '⛔' : '⚠', 'فريم ' + Math.round(gap) + 'ms (' + lost + ' فريم واقع) @' + path() + ' y=' + Math.round(y) + (phase ? ' [' + phase + ']' : '') + ' تغييرات DOM=' + mut + ' صور=' + imgs + ' أنيميشن=' + (document.getAnimations ? document.getAnimations().length : '?') + (touching ? ' لمس' : ''));
+    }
+    mut = 0; imgs = 0;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  new MutationObserver(function (l) { mut += l.length; }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+  document.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') imgs++; }, true);
+  addEventListener('touchstart', function () { touching = true; }, { passive: true, capture: true });
+  addEventListener('touchend', function () { setTimeout(function () { touching = false; }, 600); }, { passive: true, capture: true });
+  addEventListener('scroll', function () { if (touching) lastY = scrollY; }, { passive: true });
+  try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { add('🧱', 'مهمة طويلة ' + Math.round(e.duration) + 'ms @' + path() + (phase ? ' [' + phase + ']' : '')); }); }).observe({ type: 'longtask', buffered: true }); } catch (e) {}
+  try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (e.value > .02 && !e.hadRecentInput) add('⇅', 'إزاحة تصميم ' + e.value.toFixed(3) + ' @' + path() + ' ' + (e.sources || []).map(function (s) { var n = s.node; return n && n.nodeType === 1 ? n.tagName.toLowerCase() + '.' + String(n.className).split(' ')[0] : ''; }).join(',')); }); }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
+  try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (e.duration > 120) add('👆', 'استجابة لمسة بطيئة ' + Math.round(e.duration) + 'ms ' + e.name + ' @' + path()); }); }).observe({ type: 'event', durationThreshold: 120, buffered: true }); } catch (e) {}
+  try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (e.duration > 1500 || e.transferSize > 900000) add('📦', 'ملف تقيل/بطيء ' + Math.round(e.duration) + 'ms ' + Math.round((e.transferSize || 0) / 1024) + 'KB ' + e.name.split('?')[0].slice(-60)); }); }).observe({ type: 'resource', buffered: true }); } catch (e) {}
+  ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); add('→', k + ' ' + path()); return r; }; });
+  addEventListener('popstate', function () { add('←', 'رجوع ' + path()); });
+  addEventListener('error', function (e) { add('✖', 'خطأ JS: ' + (e.message || '') + ' ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || '')); });
+  addEventListener('unhandledrejection', function (e) { add('✖', 'خطأ Promise: ' + String(e.reason).slice(0, 120)); });
+  var nt = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (nt) setTimeout(function () { add('⏱', 'تحميل الصفحة: أول بايت ' + Math.round(nt.responseStart) + 'ms — DOM جاهز ' + Math.round(nt.domContentLoadedEventEnd) + 'ms — كامل ' + Math.round(nt.loadEventEnd) + 'ms — نوع ' + nt.type); }, 4000);
+
+  /* UI */
+  var st = document.createElement('style');
+  st.textContent = '#pbd{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 84px);z-index:2147483647;font:600 11px/1.3 system-ui;direction:rtl}'
+    + '#pbd .pill{background:#c0392b;color:#fff;border-radius:99px;padding:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}'
+    + '#pbd .pan{display:none;position:fixed;inset:auto 8px calc(env(safe-area-inset-bottom) + 90px) 8px;max-height:60vh;overflow:auto;background:#111;color:#eee;border-radius:16px;padding:12px;white-space:pre-wrap;font:500 11px/1.45 ui-monospace,monospace;direction:ltr;text-align:left}'
+    + '#pbd.open .pan{display:block}#pbd .bt{display:flex;gap:8px;margin-bottom:8px;direction:rtl}#pbd .bt b{flex:1;text-align:center;background:#2d7d78;color:#fff;border-radius:10px;padding:9px;font:600 13px system-ui}';
+  document.head.appendChild(st);
+  var box = document.createElement('div'); box.id = 'pbd';
+  box.innerHTML = '<div class="pill">🔴 تشخيص</div><div class="pan"><div class="bt"><b data-a="copy">نسخ التقرير</b><b data-a="share">مشاركة</b><b data-a="clr">مسح</b><b data-a="off">إيقاف</b></div><div class="txt"></div></div>';
+  function mount() { if (!document.body.contains(box)) document.body.appendChild(box); }
+  mount(); setInterval(mount, 2000);
+  var pill = box.querySelector('.pill'), txt = box.querySelector('.txt');
+  function summary() {
+    var out = ['=== تقرير تشخيص PROOJON ===', 'وقت: ' + new Date().toLocaleString('en-GB') + ' — مدة التسجيل ' + Math.round(now() / 1000) + 'ث', ''].concat(info);
+    var avg = fps.length ? Math.round(fps.reduce(function (a, b) { return a + b; }, 0) / fps.length) : 0;
+    out.push('فريمات/ثانية: متوسط ' + avg + ' — أقل ثانية ' + (fps.length ? Math.min.apply(0, fps) : '?') + ' (60 = ناعم، 30 = وضع توفير بطارية أو تقطيع)', '');
+    Object.keys(ph).forEach(function (k) { var s = ph[k];
+      out.push((k === 'open' ? 'فتح منتج' : 'قفل منتج') + ': ' + s.n + ' مرة — مدة ' + (s.dur.length ? s.dur.join('/') + 'ms' : '?') + ' — فريمات متأخرة ' + s.jank + ' من ' + s.frames + ' — فريمات واقعة ' + s.lost + ' — أسوأ فريم ' + s.worst + 'ms'); });
+    out.push('', '--- الأحداث (● خطوة، ⚠ تقطيع، ⛔ تعليق >100ms، ↕ نطة سكرول، ⇅ إزاحة، 🧱 مهمة طويلة، ✖ خطأ) ---');
+    return out.concat(LOG).join('\n');
+  }
+  function upd() { var b = LOG.filter(function (l) { return /⚠|⛔|↕|✖/.test(l); }).length; pill.textContent = '🔴 تشخيص · ' + b; if (box.classList.contains('open')) txt.textContent = summary(); }
+  pill.addEventListener('click', function () { box.classList.toggle('open'); upd(); });
+  box.querySelector('.bt').addEventListener('click', function (e) {
+    var a = e.target.getAttribute('data-a'), r = summary();
+    if (a === 'copy') { (navigator.clipboard ? navigator.clipboard.writeText(r) : Promise.reject()).then(function () { e.target.textContent = 'اتنسخ ✓'; }, function () { var t = document.createElement('textarea'); t.value = r; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); e.target.textContent = 'اتنسخ ✓'; }); }
+    if (a === 'share' && navigator.share) navigator.share({ text: r }).catch(function () {});
+    if (a === 'clr') { LOG = []; ph = {}; fps = []; T0 = performance.now(); upd(); }
+    if (a === 'off') { try { localStorage.setItem(KEY, '0'); } catch (x) {} location.reload(); }
+  });
+  add('●', 'بدأ التسجيل @' + path());
 })();
