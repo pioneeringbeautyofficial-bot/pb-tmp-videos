@@ -821,7 +821,7 @@
           if ((location.pathname === path && h1 && g && g.complete && g.naturalWidth) || performance.now() - t0 > 2600) {
             window.scrollTo(0, 0); if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
             if (g) g.style.viewTransitionName = 'pbimg'; res(); return; }
-          requestAnimationFrame(w);
+          setTimeout(w, 30); /* rAF is paused while the transition holds the screen */
         })();
       });
     });
