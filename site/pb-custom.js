@@ -919,14 +919,14 @@
     var g = gi ? gi.getBoundingClientRect() : null;
     var o = mk(lc.src, lc.panel, lc.r); o.fade = true; o.im.style.display = 'none';
     var shrink = o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out', fill: 'forwards' });
-    var card = null, same = 0, lastH = 0, mine = -1, extT = 0;
+    var card = null, same = 0, lastH = 0, mine = -1, extT = 0, tStart = Date.now();
     var want = lc.py != null ? lc.py : lc.y + lc.r.top;
     var pid = (lc.path.match(/p\d+\/?$/) || [''])[0].replace(/\/$/, ''), cached = null;
     function findCard() {
       if (cached && cached.box.isConnected && (!cached.img || cached.img.isConnected)) return cached;
       var best = null, bd = 1e9;
       if (lc.panel && lc.sx != null) { var trk = document.querySelector('#pb-rail .tr'); if (trk && !trk.__pbSx) { trk.__pbSx = 1; trk.style.scrollSnapType = 'none'; trk.scrollLeft = lc.sx; requestAnimationFrame(function () { trk.style.scrollSnapType = ''; }); } }
-      [].slice.call(document.querySelectorAll(pid ? 'a[href*="' + pid + '"]' : 'a[href]')).forEach(function (x) { if (pathOf(x.href) !== lc.path) return; if (lc.panel && !x.closest('#pb-rail')) return; var c = x.closest('.s-product-card-vertical, .s-product-card-entry') || x, rr = c.getBoundingClientRect(); if (rr.height <= 60) return; var dd = Math.abs(rr.top + scrollY - want) + Math.abs(rr.left - lc.r.left); if (dd < bd) { bd = dd; best = x; } });
+      [].slice.call(document.querySelectorAll(pid ? 'a[href*="' + pid + '"]' : 'a[href]')).forEach(function (x) { if (pathOf(x.href) !== lc.path) return; if (lc.panel && !x.closest('#pb-rail')) return; var c = x.closest('.s-product-card-vertical, .s-product-card-entry') || x, rr = c.getBoundingClientRect(); if (rr.height <= 8) return; var dd = Math.abs(rr.top + scrollY - want) + Math.abs(rr.left - lc.r.left); if (dd < bd) { bd = dd; best = x; } });
       if (!best || bd > innerHeight * 1.5) return null;
       if (lc.panel) return (cached = { box: best.closest('#pb-rail .cd') || best });
       var p = photoOf(best) || { box: (best.closest('.s-product-card-vertical, .s-product-card-entry') || best).querySelector('.s-product-card-image') };
@@ -940,7 +940,7 @@
       if (isP(location.pathname) && location.pathname !== lc.from) return false;
       if (location.pathname !== lc.from) return false;
       if (document.documentElement.scrollHeight < lc.y + innerHeight * .9) { if (Math.abs(scrollY - lc.y) > 2) setY(lc.y); return false; }
-      var r = pinOnce(); if (!r) { if (Math.abs(scrollY - lc.y) > 2) setY(lc.y); return false; }
+      var r = pinOnce(); if (!r) { if (Math.abs(scrollY - lc.y) > 2) setY(lc.y); var hh0 = document.documentElement.scrollHeight; same = (hh0 === lastH) ? same + 1 : 0; lastH = hh0; return Date.now() - tStart > 1200 && same >= 4 && quiet(200); } /* no card to match (e.g. a text button): just come back to the same scroll spot */
       var hh = document.documentElement.scrollHeight; same = (hh === lastH && Math.abs(r.d) <= 2) ? same + 1 : 0; lastH = hh;
       /* done only when: card on its spot for a while, page stopped changing, nobody else moved the scroll lately, photo loaded */
       if (same >= 4 && quiet(200) && performance.now() - extT > 250 && (!r.p.img || r.p.img.complete)) { card = r.p; return true; }
@@ -953,8 +953,8 @@
       var done = function () { window.__pbDiag && __pbDiag.mark('overlay:end'); o.ov.remove(); busy = false; window.__pbZoomOn = false; STACK.pop(); save(); last = topFor(location.pathname);
         /* for a while after, keep the card where it is if the store/Safari tries to move the page; stop as soon as the user touches */
         var stop = false, off = function () { stop = true; removeEventListener('scroll', onScr); }, t0 = Date.now();
-        addEventListener('touchstart', off, { once: true, passive: true }); addEventListener('wheel', off, { once: true, passive: true });
-        (function g() { if (stop || Date.now() - t0 > 3000) { removeEventListener('scroll', onScr); return; } pinOnce(); requestAnimationFrame(g); })();
+        addEventListener('touchstart', off, { once: true, passive: true }); addEventListener('wheel', off, { once: true, passive: true }); addEventListener('click', off, { once: true, capture: true });
+        (function g() { if (stop || Date.now() - t0 > 1200) { removeEventListener('scroll', onScr); return; } pinOnce(); requestAnimationFrame(g); })();
       };
       if (!o.fade && end && (Math.abs(end.top - lc.r.top) > 2 || Math.abs(end.left - lc.r.left) > 2)) /* card moved a little: glide onto it */
         morph(o, o.cur, R4(end), 220);
