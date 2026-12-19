@@ -786,11 +786,11 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
   var E = 'cubic-bezier(.32,.72,0,1)', H = document.documentElement;
   var st = document.createElement('style');
-  st.textContent = '#pb-ov{position:fixed;inset:0;z-index:2147483000;pointer-events:none;contain:strict;will-change:opacity}'
+  st.textContent = '#pb-ov{position:fixed;inset:0;z-index:58;pointer-events:none;contain:strict;will-change:opacity}'
     + '#pb-ov .bg{position:absolute;inset:0;will-change:opacity}'
     + '#pb-ov .im{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden;overflow:hidden;border-radius:24px;background:#EDE6DD;transform:translateZ(0)}'
     + 'html.dark #pb-ov .im{background:#1A2C2E}'
-    + '#pb-ov .im img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}';
+    + '#pb-ov .im img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transform-origin:50% 0;will-change:transform;backface-visibility:hidden}';
   document.head.appendChild(st);
   function isP(p) { return /\/p\d+\/?$/.test(p); }
   function pathOf(u) { try { return new URL(u, location.href).pathname; } catch (e) { return ''; } }
@@ -814,11 +814,28 @@
     im.style.width = f.width + 'px'; im.style.height = f.height + 'px';
     var i = document.createElement('img'); i.decoding = 'sync'; i.src = src; im.appendChild(i);
     ov.appendChild(bg); ov.appendChild(im); document.body.appendChild(ov);
-    return { ov: ov, bg: bg, im: im, f: f };
+    return { ov: ov, bg: bg, im: im, img: i, f: f };
   }
   function tf(r, f) { return 'translate3d(' + r.left + 'px,' + r.top + 'px,0) scale(' + (r.width / f.width) + ',' + (r.height / f.height) + ')'; }
   function tfF(f) { return 'translate3d(' + f.left + 'px,' + f.top + 'px,0)'; }
   function rad(r, f) { return (22 / (r.width / f.width)) + 'px'; }
+  /* Apple curve, evaluated in JS so the frame window and the photo inside it move from the same numbers */
+  function bez(x) { var a = .32, b = .72, c = 0, d = 1, t = x;
+    for (var k = 0; k < 8; k++) { var cx = 3 * a * t * (1 - t) * (1 - t) + 3 * c * t * t * (1 - t) + t * t * t - x, dx = 3 * a * (1 - t) * (1 - 3 * t) + 3 * c * t * (2 - 3 * t) + 3 * t * t; if (Math.abs(cx) < 1e-5 || !dx) break; t -= cx / dx; t = Math.min(1, Math.max(0, t)); }
+    return 3 * b * t * (1 - t) * (1 - t) + 3 * d * t * t * (1 - t) + t * t * t; }
+  function R4(r) { return { left: r.left, top: r.top, width: r.width, height: r.height }; }
+  /* morph the window from rect A to rect B; the photo inside keeps its shape (cover, top-centred) so the crop opens up instead of the picture stretching */
+  function morph(o, A, B, dur, ease) {
+    var K = [], J = [], n = 30, f = o.f;
+    for (var k = 0; k <= n; k++) { var p = k / n, e = ease === false ? p : bez(p);
+      var l = A.left + (B.left - A.left) * e, t = A.top + (B.top - A.top) * e, w = A.width + (B.width - A.width) * e, h = A.height + (B.height - A.height) * e;
+      var sx = w / f.width, sy = h / f.height, u = Math.max(sx, sy);
+      K.push({ offset: p, transform: 'translate3d(' + l + 'px,' + t + 'px,0) scale(' + sx + ',' + sy + ')' });
+      J.push({ offset: p, transform: 'scale(' + (u / sx) + ',' + (u / sy) + ')' }); }
+    o.cur = R4(B);
+    o.img.animate(J, { duration: dur, easing: 'linear', fill: 'forwards' });
+    return o.im.animate(K, { duration: dur, easing: 'linear', fill: 'forwards' });
+  }
   function wait(test, max) { return new Promise(function (res) { var t0 = Date.now(); (function w() { if (test() || Date.now() - t0 > max) return res(); setTimeout(w, 40); })(); }); }
   function settled(path) { /* product page done: title + gallery image loaded + height stable */
     var lastH = 0, same = 0;
@@ -854,7 +871,7 @@
     last = { path: path, from: location.pathname, y: scrollY, src: src, r: { left: r.left, top: r.top, width: r.width, height: r.height } };
     var o = mk(src);
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
-    o.im.animate([{ transform: tf(r, o.f) }, { transform: tfF(o.f) }], { duration: 480, easing: E, fill: 'forwards' });
+    morph(o, R4(r), o.f, 500);
     setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 120); /* let the animation reach the compositor before the store starts its heavy render */
     Promise.all([new Promise(function (r) { setTimeout(r, 470); }), wait(settled(path), 1300)]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -864,8 +881,7 @@
         var g = gi && gi.getBoundingClientRect(); if (g) try { localStorage.setItem('pbGal', JSON.stringify({ vw: innerWidth, left: Math.round(g.left * 10) / 10, top: Math.round(g.top * 10) / 10, width: Math.round(g.width * 10) / 10, height: Math.round(g.height * 10) / 10 })); } catch (e) {}
         var fin = function () { fadeOut(o, function () { busy = false; window.__pbZoomOn = false; }); };
         if (g && (Math.abs(g.top - o.f.top) > 1 || Math.abs(g.width - o.f.width) > 1 || Math.abs(g.height - o.f.height) > 1)) {
-          var cur = getComputedStyle(o.im).transform;
-          o.im.animate([{ transform: cur }, { transform: tf({ left: g.left, top: g.top, width: g.width, height: g.height }, o.f) }], { duration: 200, easing: E, fill: 'forwards' }).onfinish = fin;
+          morph(o, o.cur, R4(g), 200).onfinish = fin;
         } else fin();
       });
     });
@@ -876,10 +892,8 @@
     var lc = last; busy = true; window.__pbZoomOn = true;
     var s = document.querySelector('.details-slider'), gi = s && [].slice.call(s.querySelectorAll('img')).filter(vis)[0];
     var g = gi ? gi.getBoundingClientRect() : null;
-    var o = mk(lc.src), start = g ? tf({ left: g.left, top: g.top, width: g.width, height: g.height }, o.f) : tfF(o.f);
-    o.im.style.transform = start;
-    var D = 520;
-    var shrink = o.im.animate([{ transform: start }, { transform: tf(lc.r, o.f) }], { duration: D, easing: E, fill: 'forwards' });
+    var o = mk(lc.src), A = g ? R4(g) : o.f;
+    var shrink = morph(o, A, lc.r, 520);
     if (nav) setTimeout(nav, 100);
     var card = null, t0 = Date.now(), same = 0, lastH = 0;
     var ready = wait(function () {
@@ -904,7 +918,7 @@
         (function g() { if (stop || !pin || Date.now() - t0 > 1500) return; var d = pin.getBoundingClientRect().top - lc.r.top; if (Math.abs(d) > 2) window.scrollTo({ top: scrollY + d, left: 0, behavior: 'instant' }); requestAnimationFrame(g); })();
       };
       if (end && (Math.abs(end.top - lc.r.top) > 2 || Math.abs(end.left - lc.r.left) > 2)) /* card moved a little: glide onto it */
-        o.im.animate([{ transform: tf(lc.r, o.f) }, { transform: tf(end, o.f) }], { duration: 220, easing: E, fill: 'forwards' });
+        morph(o, o.cur, R4(end), 220);
       o.bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease-out', fill: 'forwards' });
       var f = o.im.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 160, easing: 'ease', fill: 'forwards' });
       f.onfinish = done;
