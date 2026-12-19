@@ -827,7 +827,10 @@
   window.addEventListener('click', function (e) {
     if (skip || busy || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
-    var path = pathOf(a.href); if (!isP(path) || path === location.pathname) return;
+    var path = pathOf(a.href);
+    /* going back to the page the product was opened from (e.g. the Home tab): close into the card instead */
+    if (isP(location.pathname) && lastCard && lastCard.path === location.pathname && path === lastCard.from) { e.preventDefault(); e.stopImmediatePropagation(); closeTo(); return; }
+    if (!isP(path) || path === location.pathname) return;
     var card = cardFor(a); if (!card) return;
     e.preventDefault(); e.stopImmediatePropagation();
     lastCard = { path: path, from: location.pathname, sel: card.className ? '.' + String(card.className).trim().split(/\s+/)[0] : null, href: a.getAttribute('href') }; homeY = scrollY;
