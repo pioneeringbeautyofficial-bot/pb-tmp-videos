@@ -827,10 +827,14 @@
       if (!h1 || !i || !i.complete) return false;
       var hh = document.querySelector('main').offsetHeight; same = hh === lastH ? same + 1 : 0; lastH = hh;
       if (scrollY > 2) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      return same >= 4;
+      return same >= 2;
     };
   }
+  function showNow() { /* content already on screen appears at once (no slow blur reveal behind the overlay) */
+    document.querySelectorAll('.pb-reveal:not(.pb-done)').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < innerHeight * 1.2) { e.style.transition = 'none'; e.classList.add('pb-in', 'pb-done'); requestAnimationFrame(function () { e.style.transition = ''; }); } });
+  }
   function fadeOut(o, extra) {
+    showNow(); setTimeout(showNow, 120);
     var a = o.ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
     a.onfinish = function () { o.ov.remove(); if (extra) extra(); };
   }
@@ -845,47 +849,61 @@
     e.preventDefault(); e.stopImmediatePropagation();
     busy = true; window.__pbZoomOn = true;
     var r = p.box.getBoundingClientRect(), src = p.img.currentSrc || p.img.src;
-    last = { path: path, from: location.pathname, y: scrollY, src: src };
+    last = { path: path, from: location.pathname, y: scrollY, src: src, r: { left: r.left, top: r.top, width: r.width, height: r.height } };
     var o = mk(src);
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
     o.im.animate([{ transform: tf(r, o.f), borderRadius: rad(r, o.f) }, { transform: tfF(o.f), borderRadius: '26px' }], { duration: 480, easing: E, fill: 'forwards' });
-    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 90);
-    Promise.all([new Promise(function (r) { setTimeout(r, 500); }), wait(settled(path), 1800)]).then(function () {
+    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 30);
+    Promise.all([new Promise(function (r) { setTimeout(r, 470); }), wait(settled(path), 1300)]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
       requestAnimationFrame(function () { fadeOut(o, function () { busy = false; window.__pbZoomOn = false; }); });
     });
   }, true);
   var origBack = history.back.bind(history);
-  function closeTo() {
-    if (busy || !last || last.path !== location.pathname) return false;
+  /* CLOSE: the product image shrinks straight back to where its card was (same scroll spot), the page under it rebuilds, then the overlay melts away */
+  function closeAnim(nav) {
     var lc = last; busy = true; window.__pbZoomOn = true;
     var s = document.querySelector('.details-slider'), gi = s && [].slice.call(s.querySelectorAll('img')).filter(vis)[0];
-    var o = mk(lc.src), g = gi && gi.getBoundingClientRect();
-    if (g) o.im.style.transform = tf({ left: g.left, top: g.top, width: g.width, height: g.height }, o.f); else o.im.style.transform = tfF(o.f);
-    o.ov.style.opacity = '0'; o.ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, fill: 'forwards' });
-    setTimeout(function () {
-      origBack();
-      var card = null;
-      wait(function () {
-        if (isP(location.pathname)) return false;
-        if (Math.abs(scrollY - lc.y) > 2) window.scrollTo({ top: lc.y, left: 0, behavior: 'instant' });
-        var a = [].slice.call(document.querySelectorAll('a[href]')).filter(function (x) { return pathOf(x.href) === lc.path && vis(x.closest('.s-product-card-vertical, .s-product-card-entry') || x); })[0];
-        var p = a && photoOf(a); if (p && p.img.complete && Math.abs(scrollY - lc.y) <= 2) { card = p; return true; }
-        return false;
-      }, 2500).then(function () {
-        var end = card ? card.box.getBoundingClientRect() : null;
-        var done = function () { o.ov.remove(); busy = false; window.__pbZoomOn = false; last = null; };
-        o.bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease', fill: 'forwards' });
-        if (end) {
-          var cur = getComputedStyle(o.im).transform;
-          var an = o.im.animate([{ transform: cur }, { transform: tf(end, o.f), borderRadius: rad(end, o.f) }], { duration: 460, easing: E, fill: 'forwards' });
-          an.onfinish = function () { fadeOut({ ov: o.ov }, done); };
-        } else fadeOut(o, done);
-      });
-    }, 130);
+    var g = gi ? gi.getBoundingClientRect() : null;
+    var o = mk(lc.src), start = g ? tf({ left: g.left, top: g.top, width: g.width, height: g.height }, o.f) : tfF(o.f);
+    o.im.style.transform = start;
+    var D = 520;
+    o.bg.animate([{ opacity: 1 }, { opacity: 1 }], { duration: D, fill: 'forwards' });
+    var shrink = o.im.animate([{ transform: start, borderRadius: '26px', boxShadow: '0 30px 60px rgba(0,0,0,0)' },
+      { transform: tf(lc.r, o.f), borderRadius: rad(lc.r, o.f), boxShadow: '0 10px 30px rgba(0,0,0,.12)' }], { duration: D, easing: E, fill: 'forwards' });
+    if (nav) nav();
+    var card = null, t0 = Date.now();
+    var ready = wait(function () {
+      if (isP(location.pathname)) return false;
+      if (Math.abs(scrollY - lc.y) > 2) window.scrollTo({ top: lc.y, left: 0, behavior: 'instant' });
+      var a = [].slice.call(document.querySelectorAll('a[href]')).filter(function (x) { return pathOf(x.href) === lc.path && vis(x.closest('.s-product-card-vertical, .s-product-card-entry') || x); })[0];
+      var p = a && photoOf(a); if (p && p.img.complete) { card = p; return true; }
+      return false;
+    }, 2200);
+    Promise.all([ready, shrink.finished]).then(function () {
+      showNow();
+      var end = card ? card.box.getBoundingClientRect() : null;
+      var done = function () { o.ov.remove(); busy = false; window.__pbZoomOn = false; last = null; };
+      if (end && (Math.abs(end.top - lc.r.top) > 2 || Math.abs(end.left - lc.r.left) > 2)) /* card moved a little: glide onto it */
+        o.im.animate([{ transform: tf(lc.r, o.f) }, { transform: tf(end, o.f), borderRadius: rad(end, o.f) }], { duration: 220, easing: E, fill: 'forwards' });
+      o.bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease-out', fill: 'forwards' });
+      var f = o.im.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 160, easing: 'ease', fill: 'forwards' });
+      f.onfinish = done;
+    });
+  }
+  function closeTo() {
+    if (busy || !last || last.path !== location.pathname) return false;
+    closeAnim(function () { origBack(); });
     return true;
   }
+  /* back from anywhere else (Safari back button / swipe): same close, the browser already navigated */
+  var prevPath = location.pathname;
+  addEventListener('popstate', function () {
+    var from = prevPath; prevPath = location.pathname;
+    if (!busy && last && last.path === from && !isP(location.pathname)) closeAnim(null);
+  }, true);
+  ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); prevPath = location.pathname; return r; }; });
   history.back = function () { if (!closeTo()) origBack(); };
   window.__pbClose = closeTo;
 })();
