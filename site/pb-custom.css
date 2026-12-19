@@ -688,3 +688,5 @@ html.pb-ready.pb-fadein main,html.pb-ready.pb-fadein footer.store-footer{animati
 @media(hover:hover){.s-product-card-vertical:hover .s-product-card-image img{transform:scale(1.04)!important;transform-origin:50% 0}}
 .s-product-card-vertical .s-product-card-image[data-pbbg]{background-size:cover!important;background-position:50% 100%!important;background-repeat:no-repeat!important}
 .pb-reveal.pb-done{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}
+/* product page on phones: keep the header (the theme hid it) */
+@media (max-width:767px){.site-header--product .site-header__bar{visibility:visible!important;height:auto!important}.site-header--product .site-header__bar-outer{min-height:auto!important}}

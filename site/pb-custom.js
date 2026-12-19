@@ -859,7 +859,10 @@
     var a = o.ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
     a.onfinish = function () { o.ov.remove(); if (extra) extra(); };
   }
-  var skip = false, busy = false, last = null;
+  var skip = false, busy = false, last = null, DOC = Math.random().toString(36).slice(2);
+  function save() { try { if (last) sessionStorage.setItem('pbLast', JSON.stringify(last)); else sessionStorage.removeItem('pbLast'); } catch (e) {} }
+  try { var sv = JSON.parse(sessionStorage.getItem('pbLast') || 'null'); if (sv && isP(location.pathname) && sv.path === location.pathname) last = sv; } catch (e) {}
+  function spaGo(p) { var x = document.createElement('a'); x.href = p; x.style.display = 'none'; document.body.appendChild(x); skip = true; try { x.click(); } finally { skip = false; x.remove(); } }
   window.addEventListener('click', function (e) {
     if (skip || busy || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
@@ -870,12 +873,12 @@
     e.preventDefault(); e.stopImmediatePropagation();
     busy = true; window.__pbZoomOn = true;
     var r = p.img.getBoundingClientRect(), src = p.img.currentSrc || p.img.src;
-    last = { path: path, from: location.pathname, y: scrollY, src: src, r: { left: r.left, top: r.top, width: r.width, height: r.height } };
+    last = { path: path, from: location.pathname, y: scrollY, src: src, r: { left: r.left, top: r.top, width: r.width, height: r.height }, doc: DOC }; save();
     var o = mk(src);
     o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease', fill: 'forwards' });
     morph(o, R4(r), o.f, 500);
-    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 120); /* let the animation reach the compositor before the store starts its heavy render */
-    Promise.all([new Promise(function (r) { setTimeout(r, 470); }), wait(settled(path), 1300)]).then(function () {
+    setTimeout(function () { skip = true; try { a.click(); } finally { skip = false; } }, 500); /* the store renders only after the photo has landed, so nothing heavy runs during the motion */
+    Promise.all([new Promise(function (r) { setTimeout(r, 520); }), new Promise(function (r) { setTimeout(r, 520); }).then(function () { return wait(settled(path), 1500); })]).then(function () {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (window.__pbLenis) try { window.__pbLenis.scrollTo(0, { immediate: true, force: true }); } catch (x) {}
       requestAnimationFrame(function () {
@@ -896,9 +899,8 @@
     var g = gi ? gi.getBoundingClientRect() : null;
     var o = mk(lc.src), A = g ? R4(g) : o.f;
     var shrink = morph(o, A, lc.r, 520);
-    if (nav) setTimeout(nav, 100);
     var card = null, t0 = Date.now(), same = 0, lastH = 0;
-    var ready = wait(function () {
+    var ready = shrink.finished.then(function () { if (nav) nav(); }).then(function () { return wait(function () {
       if (isP(location.pathname)) return false;
       var a = [].slice.call(document.querySelectorAll('a[href]')).filter(function (x) { return pathOf(x.href) === lc.path && (x.closest('.s-product-card-vertical, .s-product-card-entry') || x).getBoundingClientRect().height > 60; })[0];
       var p = a && photoOf(a) || (a && { box: (a.closest('.s-product-card-vertical, .s-product-card-entry') || a).querySelector('.s-product-card-image') });
@@ -908,12 +910,12 @@
       var hh = document.documentElement.scrollHeight; same = (hh === lastH && Math.abs(d) <= 2) ? same + 1 : 0; lastH = hh;
       if (same >= 3 && (!p.img || p.img.complete)) { card = p; return true; }
       return false;
-    }, 2200);
-    Promise.all([ready, shrink.finished]).then(function () {
+    }, 2500); });
+    ready.then(function () {
       showNow();
       var end = card ? (card.img || card.box).getBoundingClientRect() : null;
       var pin = card && (card.img || card.box);
-      var done = function () { o.ov.remove(); H.classList.remove('pb-ovon'); busy = false; window.__pbZoomOn = false; last = null;
+      var done = function () { o.ov.remove(); H.classList.remove('pb-ovon'); busy = false; window.__pbZoomOn = false; last = null; save();
         /* for a moment after, hold the card in place if the store tries to move the page (no visible scroll); stop as soon as the user touches */
         var stop = false, off = function () { stop = true; }, t0 = Date.now();
         addEventListener('touchstart', off, { once: true, passive: true }); addEventListener('wheel', off, { once: true, passive: true });
@@ -928,7 +930,7 @@
   }
   function closeTo() {
     if (busy || !last || last.path !== location.pathname) return false;
-    closeAnim(function () { origBack(); });
+    var lc = last; closeAnim(lc.doc === DOC ? function () { origBack(); } : function () { spaGo(lc.from); }); /* after a refresh the home page isn't in this tab's memory: go there inside the app instead */
     return true;
   }
   /* back from anywhere else (Safari back button / swipe): same close, the browser already navigated */
@@ -938,6 +940,12 @@
     if (!busy && last && last.path === from && !isP(location.pathname)) closeAnim(null);
   }, true);
   ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); prevPath = location.pathname; return r; }; });
+  addEventListener('pagehide', function () { if (last && isP(location.pathname)) try { sessionStorage.setItem('pbRet', JSON.stringify(Object.assign({ t: Date.now() }, last))); } catch (e) {} });
+  (function () { try {
+    var rt = JSON.parse(sessionStorage.getItem('pbRet') || 'null'); sessionStorage.removeItem('pbRet');
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (rt && !isP(location.pathname) && rt.from === location.pathname && Date.now() - rt.t < 8000 && nav && nav.type === 'back_forward') { last = rt; closeAnim(null); }
+  } catch (e) {} })();
   history.back = function () { if (!closeTo()) origBack(); };
   window.__pbClose = closeTo;
 })();
