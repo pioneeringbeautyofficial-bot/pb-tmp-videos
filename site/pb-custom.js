@@ -798,6 +798,14 @@
   function mount() { if (!BG.isConnected && document.body) { document.body.appendChild(BG); document.body.appendChild(IM); } }
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
   var cur = null;
+  /* the product photo that belongs to the tapped link (never an icon or a logo) */
+  function good(i) { if (!i || !i.complete || !i.naturalWidth) return false; var r = i.getBoundingClientRect(), src = i.currentSrc || i.src || '';
+    return r.width >= 90 && r.height >= 90 && !/\.svg(\?|$)|^data:/.test(src) && /cdn\.salla\.sa|salla\.network|jsdelivr/.test(src); }
+  function pickImg(a) {
+    var c = [].slice.call(a.querySelectorAll('img')).filter(good)[0]; if (c) return c;
+    var box = a.closest('.s-product-card-vertical, .s-product-card-entry, .pb-alt, .it'); if (box) { c = [].slice.call(box.querySelectorAll('img')).filter(good)[0]; if (c) return c; }
+    return null;
+  }
   function cleanup() { if (!cur) return; var c = cur; cur = null; window.__pbZoomOn = false;
     var a = anim(c.im, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
     var b = anim(c.bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease', fill: 'forwards' });
@@ -809,8 +817,8 @@
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || !isP(a.href) || a.target === '_blank') return;
     if (new URL(a.href, location.href).pathname === location.pathname) return;
-    var card = a.closest('.s-product-card-vertical, .s-product-card-entry, #pb-chips, .pb-alt, .it') || a;
-    var img = card.querySelector('.s-product-card-image img, img');
+    var img = pickImg(a); if (!img) return; /* no real product photo for this link: open normally */
+    var card = img.closest('.s-product-card-vertical, .s-product-card-entry, .pb-alt, .it') || a;
     var src = img && (img.currentSrc || img.src); if (!src) return;
     var r = (img.closest('.s-product-card-image') || img).getBoundingClientRect(); if (!r.width) return;
     if (cur) { cur = null; } mount();
