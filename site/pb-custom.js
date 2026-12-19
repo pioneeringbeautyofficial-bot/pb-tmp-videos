@@ -523,7 +523,7 @@
   /* روابط أقسامنا تفتح الصفحة فتح كامل بدل تنقّل الثيم الداخلي، عشان الصفحة الرئيسية ما تفضلش فوق صفحة المنتج */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('#pb-acc a[href], #pb-chips a[href], #pb-ba a[href], #pb-rail a[href]');
-    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    if (!a || e.defaultPrevented || window.__pbZoomOn || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return; /* product opens with the zoom animation route inside the app — never force a full reload for them */
     var u = new URL(a.href, location.href); if (u.origin !== location.origin) return;
     e.preventDefault(); e.stopImmediatePropagation(); location.assign(u.href);
   }, true);
