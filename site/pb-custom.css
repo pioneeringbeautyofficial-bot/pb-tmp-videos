@@ -694,3 +694,7 @@ html.pb-ready.pb-fadein main,html.pb-ready.pb-fadein footer.store-footer{animati
 html.pb-ovon .pb-reveal{animation:none!important;transition:none!important;filter:none!important;opacity:1!important;transform:none!important}
 /* perf: the theme leaves ~33 loading placeholders pulsing forever (hidden ones too) — stop them once the page is up */
 html.pb-calm .s-skeleton-pulse{animation:none!important}
+/* perf (from the diagnostic report): the theme's loading placeholders pulse by the hundred (s-skeleton-pulse / -fade) — keep them as still grey blocks */
+[class*="s-skeleton"],[class*="s-skeleton"] *{animation:none!important}
+/* perf: while the open/close photo is on screen, the page under it builds with no animations at all */
+html.pb-ovon main,html.pb-ovon main *,html.pb-ovon footer,html.pb-ovon footer *{animation:none!important;transition:none!important}
